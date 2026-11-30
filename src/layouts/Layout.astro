@@ -3,17 +3,16 @@ import '../styles/global.css';
 import { profile, socials } from '../data/cv';
 
 interface Props { title: string; description?: string }
-const { title, description = profile.headline } = Astro.props;
+const { title, description = profile.statement } = Astro.props;
 
-// Datos estructurados (schema.org) — buen SEO para tu propio sitio.
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: profile.name,
   jobTitle: profile.role,
-  email: `mailto:${profile.email}`,
+  worksFor: { '@type': 'Organization', name: profile.studio.name, url: profile.studio.href },
   sameAs: socials.filter((s) => s.kind !== 'email').map((s) => s.href),
-  knowsAbout: ['Frontend', 'SEO', 'Google Ads', 'Inteligencia Artificial', 'TypeScript', 'Astro'],
+  knowsAbout: ['Desarrollo frontend', 'SEO', 'Google Ads', 'Inteligencia artificial', 'Astro', 'TypeScript', 'Kotlin'],
 };
 ---
 <!doctype html>
@@ -26,19 +25,15 @@ const jsonLd = {
     <meta property="og:type" content="profile" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta name="theme-color" content="#08131f" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
-    />
+    <meta name="theme-color" content="#05141f" />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     <script is:inline>
-      // Oscuro por defecto; respeta la elección guardada. Sin parpadeo.
-      try {
-        if (localStorage.getItem('theme') !== 'light') document.documentElement.classList.add('dark');
-      } catch { document.documentElement.classList.add('dark'); }
+      // Tema: elección guardada o preferencia del sistema. Sin parpadeo.
+      (() => {
+        let t = null;
+        try { t = localStorage.getItem('theme'); } catch {}
+        if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
+      })();
     </script>
   </head>
   <body class="bg-bg font-sans text-ink antialiased">

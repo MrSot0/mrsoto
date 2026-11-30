@@ -1,32 +1,27 @@
 @import "tailwindcss";
+@import "@fontsource/anton/400.css";
+@import "@fontsource-variable/figtree";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* ── Paleta "Marfil & Celeste" ────────────────────────────────
-   Base marfil (crema cálido) + azules profundos y celestes.
-   Oscuro (por defecto): noche azul con texto marfil.
-   Claro: papel marfil con tinta azul marino.                 */
+/* Paleta Marfil Labs llevada a azules y celestes — ver DESIGN.md */
 :root {
-  --bg: #f8f5ec;          /* marfil */
-  --surface: #fffdf7;     /* marfil claro */
-  --ink: #0b1a2e;         /* azul marino */
-  --muted: #4a5b70;
-  --line: #e4ddca;
-  --accent: #1565c0;      /* azul */
-  --accent-2: #0a7ea4;    /* celeste profundo */
-  --accent-ink: #fffdf7;
-  --accent-soft: #1565c014;
+  --bg: #f1f4ef;
+  --surface: #fafbf8;
+  --ink: #05141f;
+  --muted: #4b5b66;
+  --line: #d3dee6;
+  --accent: #0f6b99;
+  color-scheme: light;
 }
 .dark {
-  --bg: #08131f;          /* noche azul */
-  --surface: #0e1e31;
-  --ink: #f5f1e6;         /* marfil */
-  --muted: #9fb3c8;
-  --line: #1b3049;
-  --accent: #4cc9f0;      /* celeste */
-  --accent-2: #3a86ff;    /* azul eléctrico */
-  --accent-ink: #061220;
-  --accent-soft: #4cc9f01a;
+  --bg: #05141f;
+  --surface: #0a2030;
+  --ink: #f1f4ef;
+  --muted: #9db0bc;
+  --line: #163550;
+  --accent: #5cc8f0;
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -36,35 +31,81 @@
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-accent: var(--accent);
-  --color-accent-2: var(--accent-2);
-  --color-accent-ink: var(--accent-ink);
-  --color-accent-soft: var(--accent-soft);
-  --color-ivory: #f5f1e6;
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Space Grotesk", "Inter", ui-sans-serif, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-ivory: #f1f4ef;
+  --color-tinta: #05141f;
+  --color-navy: #003b5c;
+  --color-sky: #5cc8f0;
+  --font-sans: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Anton", Impact, "Arial Narrow", sans-serif;
 }
 
 html { scroll-behavior: smooth; }
-::selection { background: var(--accent); color: var(--accent-ink); }
+body { font-feature-settings: "ss01"; }
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+::selection { background: #5cc8f0; color: #05141f; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 
-.text-gradient {
-  background: linear-gradient(90deg, #4cc9f0, #3a86ff);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
+.display { font-family: var(--font-display); text-transform: uppercase; line-height: .9; letter-spacing: .01em; font-weight: 400; }
+
+/* ── 1. Entrada letra por letra con @starting-style ───────────── */
+.char {
+  display: inline-block;
+  transition: opacity .8s ease, translate .9s cubic-bezier(.2,.8,.2,1), filter .8s ease;
+  transition-delay: calc(var(--i, 0) * 45ms + 120ms);
+}
+@starting-style {
+  .char { opacity: 0; translate: 0 .45em; filter: blur(10px); }
 }
 
-dialog::backdrop { background: rgb(4 10 20 / 0.7); backdrop-filter: blur(4px); }
-dialog[open] { animation: pop 0.2s ease-out; }
-@keyframes pop { from { opacity: 0; transform: translateY(8px) scale(0.98); } }
+/* ── 2. Revelado al hacer scroll con animation-timeline: view() ── */
+@keyframes reveal { from { opacity: 0; translate: 0 2.5rem; filter: blur(6px); } }
+@keyframes ink-fill { from { background-position: 100% 0; } to { background-position: 0 0; } }
 
-/* ── Modo CV: al imprimir sale un currículum limpio ───────── */
-@media print {
-  :root, .dark {
-    --bg: #fff; --surface: #fff; --ink: #000; --muted: #333;
-    --line: #ccc; --accent: #1565c0; --accent-2: #0a7ea4;
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 28%;
+    }
+    /* La tinta "rellena" la frase a medida que entra en pantalla */
+    .ink-fill {
+      color: transparent;
+      background-image: linear-gradient(90deg, var(--ink) 50%, color-mix(in oklab, var(--ink) 22%, transparent) 50%);
+      background-size: 200% 100%;
+      -webkit-background-clip: text; background-clip: text;
+      animation: ink-fill linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 55%;
+    }
   }
+}
+
+/* ── 3. Collage del hero: marquesina infinita ─────────────────── */
+@keyframes marquee { to { translate: -50% 0; } }
+.marquee { animation: marquee var(--dur, 90s) linear infinite; }
+.marquee.rev { animation-direction: reverse; }
+
+/* ── 4. View Transitions: imagen de la tarjeta → modal ────────── */
+::view-transition-group(project-media) { animation-duration: .45s; animation-timing-function: cubic-bezier(.2,.8,.2,1); }
+
+dialog::backdrop { background: rgb(5 20 31 / .78); backdrop-filter: blur(6px); }
+@starting-style { dialog[open] { opacity: 0; translate: 0 12px; } }
+dialog { transition: opacity .25s ease, translate .25s ease; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .char, dialog { transition: none; }
+  .marquee { animation: none; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+
+/* ── Modo CV al imprimir ──────────────────────────────────────── */
+@media print {
+  :root, .dark { --bg: #fff; --surface: #fff; --ink: #000; --muted: #333; --line: #bbb; --accent: #003b5c; }
   @page { margin: 14mm; }
-  html { font-size: 12px; }
-  section { break-inside: avoid-page; padding-block: 0.75rem !important; }
-  .text-gradient { color: #1565c0; background: none; }
+  html { font-size: 11.5px; }
+  section { break-inside: avoid-page; padding-block: .6rem !important; }
+  .reveal, .ink-fill { animation: none !important; color: inherit !important; background: none !important; }
 }

@@ -1,19 +1,14 @@
 ---
 import SocialIcon from './SocialIcon.astro';
 import { socials } from '../data/cv';
-interface Props { variant?: 'hero' | 'plain' }
-const { variant = 'plain' } = Astro.props;
+interface Props { class?: string }
+const { class: className = '' } = Astro.props;
 ---
-<ul class="flex flex-wrap items-center justify-center gap-3">
+<ul class:list={['flex flex-wrap items-center justify-center gap-1', className]}>
   {socials.map((s) => (
     <li>
       <a href={s.href} target={s.kind === 'email' ? undefined : '_blank'} rel="noopener" aria-label={s.label} title={s.label}
-        class:list={[
-          'grid size-11 place-items-center rounded-full border transition hover:-translate-y-0.5',
-          variant === 'hero'
-            ? 'border-ivory/25 bg-ivory/5 text-ivory hover:border-[#4cc9f0] hover:bg-[#4cc9f0] hover:text-[#061220]'
-            : 'border-line text-muted hover:border-accent hover:bg-accent hover:text-accent-ink',
-        ]}>
+        class="grid size-11 place-items-center rounded-md opacity-75 transition hover:opacity-100 hover:text-sky">
         <SocialIcon kind={s.kind} />
       </a>
     </li>

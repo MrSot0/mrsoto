@@ -1,31 +1,16 @@
 ---
-import Section from './Section.astro';
-import { skills } from '../data/cv';
-
-// Logos muy oscuros (p. ej. GitHub) usan el color del texto para verse en modo oscuro.
-const isDark = (hex: string) => {
-  const n = parseInt(hex, 16);
-  const [r, g, b] = [(n >> 16) & 255, (n >> 8) & 255, n & 255];
-  return 0.299 * r + 0.587 * g + 0.114 * b < 60;
-};
+import { stack } from '../data/cv';
 ---
-<Section id="stack" eyebrow="Tecnologías" title="Mi stack">
-  <div class="mx-auto max-w-5xl space-y-12">
-    {skills.map((g) => (
-      <div>
-        <h3 class="font-mono text-xs uppercase tracking-[0.2em] text-muted">{g.label}</h3>
-        <ul class="mt-5 flex flex-wrap justify-center gap-4">
-          {g.items.map(({ name, icon }) => (
-            <li class="group flex w-28 flex-col items-center gap-3 rounded-xl border border-line bg-surface px-3 py-5 transition hover:-translate-y-1 hover:border-accent hover:shadow-[0_10px_30px_-12px_var(--accent)]">
-              <svg viewBox="0 0 24 24" class="size-10 transition group-hover:scale-110" role="img" aria-label={name}
-                fill={isDark(icon.hex) ? 'currentColor' : `#${icon.hex}`}>
-                <path d={icon.path} />
-              </svg>
-              <span class="text-xs font-medium">{name}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
+<section id="stack" class="scroll-mt-16 border-y border-line px-4 py-16 text-center sm:px-6">
+  <h2 class="reveal display text-3xl sm:text-4xl">Stack</h2>
+  <ul class="mx-auto mt-10 flex max-w-4xl flex-wrap justify-center gap-x-8 gap-y-7 sm:gap-x-10">
+    {stack.map(({ name, icon }) => (
+      <li class="reveal group flex w-16 flex-col items-center gap-2" style={`--brand:#${icon.hex}`}>
+        <svg viewBox="0 0 24 24" class="size-8 fill-muted transition duration-300 group-hover:-translate-y-1 group-hover:fill-[var(--brand)] dark:group-hover:fill-ink" aria-hidden="true">
+          <path d={icon.path} />
+        </svg>
+        <span class="text-xs font-medium text-muted transition group-hover:text-ink">{name}</span>
+      </li>
     ))}
-  </div>
-</Section>
+  </ul>
+</section>

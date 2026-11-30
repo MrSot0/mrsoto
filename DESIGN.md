@@ -1,0 +1,46 @@
+# DESIGN.md — Portafolio de Jesus Soto
+
+Base: la identidad de **Marfil Labs** (estudio de Jesus) llevada a tonos azules y celestes.
+
+## Principios
+1. **Mostrar trabajo real, no decoración.** El hero es un collage de capturas reales de proyectos.
+2. **Tipografía con carácter**: Anton condensada en mayúsculas para títulos, Figtree para leer.
+3. **Sin patrones genéricos de IA**: nada de texto con degradado, brillos, avatares con aura,
+   puntos "disponible" que parpadean, botones en degradado, emojis, tarjetas de iconos genéricas
+   ni trío de "stats" en cajitas. Separadores finos en lugar de cajas.
+4. **Todo centrado**, con medida de lectura corta (≤ 65ch).
+5. **Movimiento con CSS moderno** y siempre opcional (`prefers-reduced-motion`).
+
+## Color
+| Token | Claro | Oscuro | Uso |
+|---|---|---|---|
+| `bg` | `#F1F4EF` marfil | `#05141F` tinta | Fondo |
+| `surface` | `#FAFBF8` | `#0A2030` | Modal, superficies |
+| `ink` | `#05141F` | `#F1F4EF` | Texto principal |
+| `muted` | `#4B5B66` | `#9DB0BC` | Texto secundario |
+| `line` | `#D3DEE6` niebla azul | `#163550` | Separadores |
+| `accent` | `#0F6B99` océano | `#5CC8F0` celeste | Enlaces, acciones |
+| `navy` | `#003B5C` | `#003B5C` | Bloques de marca |
+| `sky` | `#5CC8F0` | `#5CC8F0` | Acento sobre fondos oscuros (hero) |
+
+Origen Marfil Labs → versión azul: ivory `#F1F4EF` (igual), ink `#051419` → `#05141F`,
+navy `#003B5C` (igual), teal `#00656E` → `#0F6B99`, mist `#DCE7E1` → `#D3DEE6`,
+lime `#7BA80E` → celeste `#5CC8F0`.
+
+El hero es siempre oscuro (tinta) para que el collage y el nombre se lean en ambos temas.
+
+## Tipografía
+- Display: **Anton** 400, mayúsculas, `line-height: .9`, `letter-spacing: .01em`.
+- Texto: **Figtree Variable** 400–700. `text-wrap: balance` en títulos, `pretty` en párrafos.
+- Escala: hero `clamp(4.5rem, 16vw, 13rem)`, sección `clamp(2.75rem, 7vw, 5rem)`.
+
+## Forma
+- Radio: 6px (pequeño y preciso). Sin sombras decorativas; profundidad con capas de imagen.
+- Tarjetas de proyecto **cuadradas** (1:1), imagen a sangre con título encima.
+
+## Movimiento (CSS moderno)
+- Nombre del hero: letras que entran con `@starting-style` y retraso escalonado (`--i`).
+- Títulos y bloques: `animation-timeline: view()` (revelado al hacer scroll).
+- Frase de "Sobre mí": la tinta se rellena con el scroll (`background-clip: text` + view timeline).
+- Proyecto → modal: View Transitions API (la imagen viaja de la tarjeta al modal).
+- Collage: tres filas en marquesina lenta, en sentidos alternos.

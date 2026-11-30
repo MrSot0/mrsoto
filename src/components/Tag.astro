@@ -1,8 +1,0 @@
----
-interface Props { accent?: boolean }
-const { accent = false } = Astro.props;
----
-<span class:list={[
-  'inline-block rounded border px-2 py-0.5 font-mono text-xs',
-  accent ? 'border-accent/40 bg-accent-soft text-accent' : 'border-line text-muted',
-]}><slot /></span>

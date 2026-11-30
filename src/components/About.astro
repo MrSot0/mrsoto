@@ -1,53 +1,57 @@
 ---
 import Section from './Section.astro';
-import { profile, stats, services, experience, education } from '../data/cv';
-const pct = Math.round((education.current / education.total) * 100);
+import { profile, services, experience, education, projects } from '../data/cv';
+const facts = [
+  { n: `${education.current}/${education.total}`, l: 'trimestres de Ingeniería Informática' },
+  { n: `${projects.length}`, l: 'proyectos en este portafolio' },
+  { n: '1', l: 'año en soporte técnico universitario' },
+];
 ---
-<Section id="sobre-mi" eyebrow="Conóceme" title="Sobre mí">
-  <p class="mx-auto max-w-3xl text-lg leading-relaxed text-muted">{profile.summary}</p>
+<Section id="sobre-mi" title="Sobre mí">
+  <p class="ink-fill mx-auto max-w-3xl text-[clamp(1.5rem,3.2vw,2.25rem)] font-semibold leading-snug">
+    {profile.statement}
+  </p>
 
-  <dl class="mx-auto mt-12 grid max-w-3xl grid-cols-3 gap-4 print:hidden">
-    {stats.map((s) => (
-      <div class="rounded-xl border border-line bg-surface p-5">
-        <dd class="font-display text-3xl font-bold text-accent sm:text-4xl">{s.value}</dd>
-        <dt class="mt-1 text-xs text-muted sm:text-sm">{s.label}</dt>
+  <dl class="reveal mx-auto mt-16 flex max-w-4xl flex-col divide-y divide-line border-y border-line sm:flex-row sm:divide-x sm:divide-y-0">
+    {facts.map((f) => (
+      <div class="flex-1 px-6 py-6">
+        <dt class="sr-only">{f.l}</dt>
+        <dd><span class="display block text-5xl text-accent">{f.n}</span><span class="mt-2 block text-sm text-muted">{f.l}</span></dd>
       </div>
     ))}
   </dl>
 
-  <h3 class="mt-20 font-display text-2xl font-semibold print:hidden">Qué hago</h3>
-  <div class="mx-auto mt-6 grid max-w-5xl gap-4 sm:grid-cols-2 lg:grid-cols-4 print:hidden">
+  <h3 class="reveal display mt-24 text-3xl print:mt-6">Qué hago</h3>
+  <ul class="mx-auto mt-8 grid max-w-5xl gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
     {services.map((s) => (
-      <article class="rounded-xl border border-line bg-surface p-6 transition hover:-translate-y-1 hover:border-accent">
-        <h4 class="font-display text-lg font-semibold text-accent">{s.title}</h4>
-        <p class="mt-2 text-sm text-muted">{s.description}</p>
-      </article>
+      <li class="reveal">
+        <p class="text-lg font-bold text-accent">{s.title}</p>
+        <p class="mx-auto mt-1 max-w-[30ch] text-muted">{s.text}</p>
+      </li>
     ))}
-  </div>
+  </ul>
 
-  <h3 class="mt-20 font-display text-2xl font-semibold print:mt-4">Experiencia</h3>
-  <div class="mx-auto mt-6 grid max-w-5xl gap-5 md:grid-cols-2">
-    {experience.map((job) => (
-      <article class="rounded-xl border border-line bg-surface p-7">
-        <span class="inline-block rounded-full bg-accent-soft px-3 py-1 font-mono text-xs text-accent">{job.type} · {job.period}</span>
-        <h4 class="mt-4 font-display text-xl font-semibold">{job.role}</h4>
-        <p class="text-sm text-muted">{job.company}</p>
-        <ul class="mt-4 space-y-2 text-sm text-muted">
-          {job.bullets.map((b) => <li>{b}</li>)}
-        </ul>
-      </article>
+  <h3 class="reveal display mt-24 text-3xl print:mt-6">Experiencia</h3>
+  <ol class="mx-auto mt-8 max-w-2xl divide-y divide-line border-y border-line">
+    {experience.map((j) => (
+      <li class="reveal py-8">
+        <p class="text-sm font-medium text-muted">{j.period} · {j.type}</p>
+        <p class="mt-2 text-xl font-bold">{j.role}</p>
+        <p class="font-medium text-accent">{j.org}</p>
+        <ul class="mx-auto mt-4 max-w-xl space-y-1.5 text-muted">{j.bullets.map((b) => <li>{b}</li>)}</ul>
+      </li>
     ))}
-  </div>
+  </ol>
 
-  <h3 class="mt-20 font-display text-2xl font-semibold print:mt-4">Formación</h3>
-  <article class="mx-auto mt-6 max-w-xl rounded-xl border border-line bg-surface p-7">
-    <h4 class="font-display text-xl font-semibold">{education.degree}</h4>
-    <p class="text-sm text-muted">{education.school}</p>
-    <p class="mt-4 font-mono text-sm">Trimestre {education.current} de {education.total}</p>
-    <div class="mx-auto mt-3 h-2 overflow-hidden rounded-full bg-line" role="progressbar"
-      aria-valuenow={pct} aria-valuemin="0" aria-valuemax="100" aria-label="Avance de la carrera">
-      <div class="h-full rounded-full bg-gradient-to-r from-accent-2 to-accent" style={`width:${pct}%`}></div>
+  <h3 class="reveal display mt-24 text-3xl print:mt-6">Formación</h3>
+  <div class="reveal mx-auto mt-8 max-w-md">
+    <p class="text-xl font-bold">{education.degree}</p>
+    <p class="text-muted">{education.school}</p>
+    <div class="mt-5 flex gap-1" role="img" aria-label={`Trimestre ${education.current} de ${education.total}`}>
+      {Array.from({ length: education.total }, (_, i) => (
+        <span class:list={['h-2 flex-1 rounded-sm', i < education.current ? 'bg-accent' : 'bg-line']}></span>
+      ))}
     </div>
-    <p class="mt-2 font-mono text-xs text-muted">{pct}% completado</p>
-  </article>
+    <p class="mt-2 text-sm text-muted">Trimestre {education.current} de {education.total}</p>
+  </div>
 </Section>

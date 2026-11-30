@@ -1,58 +1,43 @@
 /* ─────────────────────────────────────────────────────────────
-   Todo el contenido del portafolio/CV vive aquí.
-   Edita textos, fechas, enlaces e imágenes sin tocar componentes.
-   Imágenes: colócalas en /public y referencia su ruta.
+   Contenido del portafolio/CV. Edita aquí, no en los componentes.
+   Las capturas viven en src/assets/shots/<nombre>-<n>.jpg
    ───────────────────────────────────────────────────────────── */
 import type { SimpleIcon } from 'simple-icons';
 import {
   siKotlin, siJavascript, siTypescript, siPython, siHtml5, siCss,
-  siAstro, siTailwindcss, siNodedotjs, siAndroid,
-  siMysql, siPostgresql,
-  siFigma,
-  siGoogleads, siSemrush, siGooglesearchconsole, siGoogleanalytics, siGoogletagmanager, siLighthouse,
-  siGit, siGithub, siClaude,
+  siAstro, siTailwindcss, siNodedotjs, siAndroid, siMysql, siPostgresql, siSupabase,
+  siFigma, siGoogleads, siSemrush, siGooglesearchconsole, siGoogleanalytics, siGit, siGithub,
 } from 'simple-icons';
 
 export type SocialKind = 'github' | 'linkedin' | 'instagram' | 'whatsapp' | 'email';
 export interface Social { kind: SocialKind; label: string; href: string }
 
-export interface Job {
-  role: string;
-  company: string;
-  type: 'Freelance' | 'Part-time' | 'Full-time';
-  period: string;
-  bullets: string[];
-}
-
+export interface Job { role: string; org: string; type: string; period: string; bullets: string[] }
 export interface Tech { name: string; icon: SimpleIcon }
-export interface SkillGroup { label: string; items: Tech[] }
 
 export interface Project {
   slug: string;
   title: string;
-  category: 'Frontend' | 'SEO' | 'IA' | 'Mobile';
-  image: string;
-  summary: string;
-  details: string;
+  kind: string;          // tipo de proyecto, se muestra sobre el título
+  shot?: string;         // nombre de la captura (sin extensión). Sin captura → tarjeta tipográfica
+  summary: string;       // una línea en la tarjeta
+  details: string;       // párrafo en el modal
   highlights: string[];
   stack: string[];
   url?: string;
   repo?: string;
+  badge?: string;
 }
 
 export const profile = {
-  name: 'Mr Soto',
-  firstName: 'Mr',
-  lastName: 'Soto',
-  initials: 'MS',
-  avatar: '/avatar.svg', // ← reemplaza por /avatar.jpg con tu foto
-  role: 'Desarrollador Frontend · SEO · Software con IA',
-  headline: 'Ingeniero Informático en formación que construye sitios rápidos, los posiciona en buscadores y los potencia con IA.',
-  summary:
-    'Estudiante de Ingeniería Informática en el último año de la carrera (trimestre 11 de 12). Desde hace un año trabajo como desarrollador frontend freelance, creando sitios con Astro, TypeScript y Tailwind, realizando auditorías SEO y gestionando campañas en Google Ads. En paralelo, doy soporte técnico part-time en el laboratorio de computación de mi universidad.',
-  location: 'Tu ciudad, País',
+  name: 'Jesus Soto',
+  role: 'Desarrollador frontend · SEO · Software con IA',
+  intro: 'Ingeniero informático en formación (trimestre 11 de 12) y fundador de Marfil Labs.',
+  statement:
+    'Diseño y desarrollo sitios que cargan rápido, aparecen en Google y resuelven un problema concreto del negocio. Lo hago desde mi estudio, Marfil Labs, mientras termino Ingeniería Informática.',
+  studio: { name: 'Marfil Labs', href: 'https://marfil-labs.com' },
+  location: 'Zulia, Venezuela',
   email: 'tucorreo@ejemplo.com',
-  available: true,
 };
 
 export const socials: Social[] = [
@@ -60,108 +45,121 @@ export const socials: Social[] = [
   { kind: 'linkedin', label: 'LinkedIn', href: 'https://linkedin.com/in/tu-usuario' },
   { kind: 'instagram', label: 'Instagram', href: 'https://instagram.com/tu-usuario' },
   { kind: 'whatsapp', label: 'WhatsApp', href: 'https://wa.me/00000000000' },
-  { kind: 'email', label: 'Email', href: `mailto:${profile.email}` },
-];
-
-export const stats = [
-  { value: '11/12', label: 'Trimestres cursados' },
-  { value: '1+', label: 'Año freelance' },
-  { value: '1', label: 'Año en soporte técnico' },
+  { kind: 'email', label: 'Correo', href: `mailto:${profile.email}` },
 ];
 
 export const services = [
-  { title: 'Desarrollo Frontend', description: 'Sitios rápidos, accesibles y responsive, de Figma a producción.' },
-  { title: 'Software con IA', description: 'Apps y automatizaciones que integran modelos de lenguaje.' },
-  { title: 'Auditoría SEO', description: 'Auditorías técnicas y on-page con un plan de acción priorizado.' },
-  { title: 'Google Ads / SEM', description: 'Campañas de búsqueda medibles y orientadas a conversiones.' },
+  { title: 'Frontend', text: 'Sitios en Astro, TypeScript y Tailwind, de Figma a producción.' },
+  { title: 'SEO', text: 'Auditorías técnicas y on-page con un plan priorizado.' },
+  { title: 'Google Ads', text: 'Campañas de búsqueda medibles, orientadas a conversiones.' },
+  { title: 'IA', text: 'Software y automatizaciones que integran modelos de lenguaje.' },
 ];
 
 export const experience: Job[] = [
   {
-    role: 'Desarrollador Frontend & Consultor SEO',
-    company: 'Independiente',
+    role: 'Fundador · Desarrollador frontend y SEO',
+    org: 'Marfil Labs',
     type: 'Freelance',
-    period: '2025 — Actual',
+    period: '2025 — hoy',
     bullets: [
-      'Desarrollo de sitios web con Astro, TypeScript y Tailwind CSS a partir de diseños en Figma.',
-      'Auditorías SEO técnicas y on-page con Semrush, con informes y recomendaciones priorizadas.',
-      'Gestión y optimización de campañas de Google Ads.',
-      'Desarrollo de software y automatizaciones apoyadas en inteligencia artificial.',
+      'Sitios para empresas e instituciones del Zulia: SHIWCA, Implanmed, FCV-LUZ, BLUD.',
+      'Auditorías SEO técnicas y on-page con Semrush y Search Console.',
+      'Campañas de Google Ads y desarrollo de software apoyado en IA.',
     ],
   },
   {
-    role: 'Soporte Técnico',
-    company: 'Laboratorio de Computación · Universidad',
-    type: 'Part-time',
-    period: '2025 — Actual',
+    role: 'Soporte técnico',
+    org: 'Laboratorio de computación · Universidad',
+    type: 'Medio tiempo',
+    period: '2025 — hoy',
     bullets: [
-      'Mantenimiento preventivo y correctivo de equipos y software del laboratorio.',
-      'Instalación y configuración de sistemas operativos y herramientas para las clases.',
-      'Atención y resolución de incidencias de estudiantes y docentes.',
+      'Mantenimiento de equipos y software del laboratorio.',
+      'Instalación y configuración de sistemas para las clases.',
+      'Atención de incidencias de estudiantes y docentes.',
     ],
   },
 ];
 
-export const education = {
-  degree: 'Ingeniería Informática',
-  school: 'Nombre de tu Universidad',
-  current: 11,
-  total: 12,
-};
+export const education = { degree: 'Ingeniería Informática', school: 'Nombre de tu universidad', current: 11, total: 12 };
 
 const t = (name: string, icon: SimpleIcon): Tech => ({ name, icon });
-
-export const skills: SkillGroup[] = [
-  { label: 'Lenguajes', items: [t('TypeScript', siTypescript), t('JavaScript', siJavascript), t('Python', siPython), t('Kotlin', siKotlin), t('HTML', siHtml5), t('CSS', siCss)] },
-  { label: 'Frontend & Mobile', items: [t('Astro', siAstro), t('Tailwind CSS', siTailwindcss), t('Node.js', siNodedotjs), t('Android', siAndroid)] },
-  { label: 'Bases de datos', items: [t('MySQL', siMysql), t('PostgreSQL', siPostgresql)] },
-  { label: 'Diseño', items: [t('Figma', siFigma)] },
-  { label: 'SEO & Marketing', items: [t('Semrush', siSemrush), t('Google Ads', siGoogleads), t('Search Console', siGooglesearchconsole), t('Analytics 4', siGoogleanalytics), t('Tag Manager', siGoogletagmanager), t('Lighthouse', siLighthouse)] },
-  { label: 'IA & Herramientas', items: [t('IA / LLMs', siClaude), t('Git', siGit), t('GitHub', siGithub)] },
+export const stack: Tech[] = [
+  t('TypeScript', siTypescript), t('JavaScript', siJavascript), t('Python', siPython), t('Kotlin', siKotlin),
+  t('HTML', siHtml5), t('CSS', siCss), t('Astro', siAstro), t('Tailwind', siTailwindcss),
+  t('Node.js', siNodedotjs), t('Android', siAndroid), t('MySQL', siMysql), t('PostgreSQL', siPostgresql),
+  t('Supabase', siSupabase), t('Figma', siFigma), t('Semrush', siSemrush), t('Google Ads', siGoogleads),
+  t('Search Console', siGooglesearchconsole), t('Analytics', siGoogleanalytics), t('Git', siGit), t('GitHub', siGithub),
 ];
 
 export const projects: Project[] = [
   {
-    slug: 'sitio-cliente',
-    title: 'Sitio web para cliente',
-    category: 'Frontend',
-    image: '/projects/frontend.svg',
-    summary: 'Sitio corporativo rápido y optimizado para buscadores, construido desde un diseño en Figma.',
-    details: 'Describe aquí el contexto del cliente, el problema que tenía y cómo lo resolviste. Añade decisiones técnicas importantes y el resultado final.',
-    highlights: ['Lighthouse 95+ en todas las categorías', 'Diseño responsive desde Figma', 'SEO técnico desde el primer día'],
-    stack: ['Astro', 'TypeScript', 'Tailwind'],
-    url: '#',
+    slug: 'marfil-labs', title: 'Marfil Labs', kind: 'Mi estudio', shot: 'marfillabs-0',
+    summary: 'Estudio de ingeniería y desarrollo web.',
+    details: 'El sitio de mi estudio: presenta servicios, proceso de trabajo y preguntas frecuentes. Genera sus propias imágenes para redes sociales al compilar.',
+    highlights: ['Imágenes Open Graph generadas con Satori', 'Sitemap y SEO técnico', 'Diseño y marca propios'],
+    stack: ['Astro', 'Tailwind', 'Satori'], url: 'https://marfil-labs.com',
   },
   {
-    slug: 'auditoria-seo',
-    title: 'Auditoría SEO',
-    category: 'SEO',
-    image: '/projects/seo.svg',
-    summary: 'Auditoría técnica y on-page con un plan de mejoras priorizado por impacto.',
-    details: 'Explica el estado inicial del sitio, los problemas encontrados (indexación, rendimiento, contenido) y las mejoras obtenidas tras aplicar los cambios.',
-    highlights: ['Diagnóstico de indexación y rastreo', 'Optimización de Core Web Vitals', 'Informe con acciones priorizadas'],
-    stack: ['Semrush', 'Search Console', 'Lighthouse'],
+    slug: 'shiwca', title: 'SHIWCA', kind: 'Sitio corporativo', shot: 'shiwca-0',
+    summary: 'Ingeniería hidráulica industrial, petrolera y marina.',
+    details: 'Sitio corporativo de Sistemas Hidráulicos Wilko, C.A., empresa de ingeniería hidráulica con sede en San Francisco, Zulia.',
+    highlights: ['Desplegado en Cloudflare Workers', 'Generación de PDF en el navegador', 'Ubicación con coordenadas técnicas'],
+    stack: ['Astro', 'Tailwind', 'Cloudflare', 'jsPDF'], url: 'https://shiwca.online',
   },
   {
-    slug: 'herramienta-ia',
-    title: 'Herramienta con IA',
-    category: 'IA',
-    image: '/projects/ia.svg',
-    summary: 'Aplicación que usa modelos de lenguaje para automatizar una tarea repetitiva.',
-    details: 'Cuenta qué hace la herramienta, para quién es y cómo integra la IA. Menciona cuánto tiempo ahorra o qué mejora aporta.',
-    highlights: ['Integración con API de LLM', 'Automatización de flujo de trabajo', 'Interfaz simple para usuarios no técnicos'],
-    stack: ['Python', 'LLM API', 'PostgreSQL'],
-    repo: '#',
+    slug: 'blud', title: 'BLUD', kind: 'Plataforma social', shot: 'blud-0',
+    summary: 'Red de donación de sangre en tiempo real.',
+    details: 'Conecta donantes voluntarios con pacientes, bancos de sangre y centros de salud de Maracaibo y San Francisco.',
+    highlights: ['Solicitudes urgentes en tiempo real', 'Test de elegibilidad de 20 preguntas', 'Mapa de centros de donación y códigos QR'],
+    stack: ['Astro', 'Tailwind', 'Supabase', 'Vercel'], url: 'https://blud-alpha.vercel.app', repo: 'https://github.com/MrSot0/blud',
   },
   {
-    slug: 'app-android',
-    title: 'App Android',
-    category: 'Mobile',
-    image: '/projects/mobile.svg',
-    summary: 'Aplicación móvil nativa desarrollada en Kotlin como proyecto de la carrera.',
-    details: 'Describe el objetivo de la app, sus pantallas principales y lo que aprendiste construyéndola.',
-    highlights: ['Kotlin nativo', 'Persistencia de datos local', 'Interfaz con Material Design'],
-    stack: ['Kotlin', 'Android', 'MySQL'],
-    repo: '#',
+    slug: 'fcv-luz', title: 'FCV-LUZ', kind: 'Sitio institucional', shot: 'fcvet-0',
+    summary: 'Facultad de Ciencias Veterinarias, Universidad del Zulia.',
+    details: 'Sitio multipágina de la Facultad de Ciencias Veterinarias de LUZ, con información para estudiantes, investigación y ubicación.',
+    highlights: ['Arquitectura multipágina', 'Mapas interactivos con Leaflet', 'TypeScript en todo el sitio'],
+    stack: ['Astro', 'Tailwind', 'TypeScript', 'Leaflet'], url: 'https://fcvet.vercel.app',
+  },
+  {
+    slug: 'implanmed', title: 'Implanmed', kind: 'Catálogo médico', shot: 'implanmed-0',
+    summary: 'Implantes médicos y quirúrgicos en Maracaibo.',
+    details: 'Catálogo de implantes de columna, traumatología y maxilofacial, con servicios y formulario de presupuesto.',
+    highlights: ['Catálogo por especialidad', 'Formulario de cotización', 'Contacto directo por WhatsApp'],
+    stack: ['Astro'], url: 'https://mrsot0.github.io/implanmed/', repo: 'https://github.com/MrSot0/implanmed',
+  },
+  {
+    slug: 'holy-mochi', title: 'Holy Mochi', kind: 'Landing de marca', shot: 'holy-mochi-0',
+    summary: 'Mochis que pican, mochis que retan.',
+    details: 'Landing para una marca de mochis dulces y picantes con retos, con su propio sistema de diseño.',
+    highlights: ['Ruleta del reto interactiva', 'Sección de pago móvil', 'Sistema de diseño documentado'],
+    stack: ['Astro', 'Tailwind', 'TypeScript'], url: 'https://holy-mochi.vercel.app', repo: 'https://github.com/MrSot0/holy-mochi',
+  },
+  {
+    slug: 'alcamunero', title: 'Alcamunero', kind: 'Periódico digital', shot: 'alcamunero-0',
+    summary: 'Periódico del Colegio Aplicación, Táchira.',
+    details: 'Periódico digital de la U.E. Colegio Aplicación (Palo Gordo, Táchira), con secciones de noticias y portada editorial.',
+    highlights: ['Portada editorial por secciones', 'Sitio institucional en preparación', 'SEO con sitemap'],
+    stack: ['Astro', 'Tailwind'], url: 'https://alcamunero.vercel.app', repo: 'https://github.com/MrSot0/alcamunero',
+  },
+  {
+    slug: 'dropgames', title: 'DropGames', kind: 'Portal de contenido', shot: 'dropgames-0',
+    summary: 'Juegos para PC, emuladores y tutoriales.',
+    details: 'Portal de descargas con categorías, requisitos y tutoriales, monetizado con publicidad.',
+    highlights: ['Catálogo por categorías', 'Modo claro y oscuro', 'Monetización con anuncios'],
+    stack: ['Astro'], url: 'https://mrsot0.github.io/dropgames/', repo: 'https://github.com/MrSot0/dropgames',
+  },
+  {
+    slug: 'test-empanadas', title: '¿Qué empanada eres?', kind: 'Test interactivo', shot: 'test-empanadas-0',
+    summary: '10 preguntas, 19 empanadas venezolanas.',
+    details: 'Test de personalidad rápido que te dice cuál de las 19 empanadas venezolanas eres.',
+    highlights: ['10 preguntas, unos 90 segundos', 'Sin frameworks', 'Pensado para compartir'],
+    stack: ['HTML', 'CSS', 'JavaScript'], url: 'https://mrsot0.github.io/test-empanadas/', repo: 'https://github.com/MrSot0/test-empanadas',
+  },
+  {
+    slug: 'staker', title: 'Staker', kind: 'App Android', badge: 'Web en camino',
+    summary: 'YouTube, descargas y letras sincronizadas.',
+    details: 'App Android para navegar YouTube con tu cuenta, descargar música (MP3) y video, y reproducirlos con letras sincronizadas en español e inglés.',
+    highlights: ['Jetpack Compose y Material 3', 'Reproducción con libVLC', 'Letras traducidas con ML Kit'],
+    stack: ['Kotlin', 'Jetpack Compose', 'libVLC'],
   },
 ];
