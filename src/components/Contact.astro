@@ -3,8 +3,7 @@ import Socials from './Socials.astro';
 import { profile } from '../data/cv';
 ---
 <section id="contacto" class="scroll-mt-16 bg-navy px-4 py-28 text-center text-ivory sm:px-6 sm:py-36 print:hidden">
-  <p class="reveal text-sm font-semibold uppercase tracking-[0.3em] text-sky">Contacto</p>
-  <h2 class="reveal display mx-auto mt-4 max-w-4xl text-[clamp(3rem,9vw,7rem)]">¿Tienes un proyecto en mente?</h2>
+  <h2 class="reveal display mx-auto max-w-4xl text-[clamp(3rem,9vw,7rem)]">¿Tienes un proyecto en mente?</h2>
   <p class="reveal mx-auto mt-6 max-w-md text-ivory/75">Sitios, auditorías SEO, campañas de Google Ads o software con IA. Cuéntame qué necesitas.</p>
   <a href={`mailto:${profile.email}`} class="reveal mt-10 inline-block text-xl font-bold underline decoration-sky decoration-2 underline-offset-8 hover:text-sky sm:text-3xl">{profile.email}</a>
   <Socials class="reveal mt-10" />

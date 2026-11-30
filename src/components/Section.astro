@@ -4,6 +4,6 @@ const { id, title, lead, class: className = '' } = Astro.props;
 ---
 <section id={id} class:list={['scroll-mt-16 px-4 py-24 text-center sm:px-6 sm:py-32', className]}>
   <h2 class="reveal display text-[clamp(2.75rem,7vw,5rem)]">{title}</h2>
-  {lead && <p class="reveal mx-auto mt-4 max-w-xl text-muted">{lead}</p>}
+  {lead && <p class="reveal mx-auto mt-4 max-w-[52ch] text-muted">{lead}</p>}
   <div class="mt-14"><slot /></div>
 </section>

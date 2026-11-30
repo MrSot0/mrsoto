@@ -12,64 +12,68 @@ const items = await Promise.all(
     wide: p.shot ? await getImage({ src: shot(p.shot), width: 1200, format: 'webp', quality: 75 }) : null,
   })),
 );
+const withShot = items.filter((p) => p.card);
+const extras = items.filter((p) => !p.card);
 const host = (u: string) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
 ---
-<Section id="proyectos" title="Proyectos" lead="Sitios y apps que he diseñado y desarrollado. Toca una tarjeta para ver los detalles.">
-  <ul class="mx-auto flex max-w-6xl flex-wrap justify-center gap-4 print:hidden">
-    {items.map((p) => (
-      <li class="reveal w-full sm:w-[calc(50%-0.5rem)] lg:w-[calc(33.333%-0.7rem)]">
+<Section id="proyectos" title="Proyectos" lead="Sitios y apps que he diseñado y desarrollado para empresas, instituciones y marcas del Zulia.">
+  <ul class="mx-auto grid max-w-6xl gap-4 sm:grid-cols-2 lg:grid-cols-3 print:hidden">
+    {withShot.map((p) => (
+      <li class="reveal">
         <button type="button" data-open={p.slug} aria-haspopup="dialog"
-          class="group relative block aspect-square w-full overflow-hidden rounded-md bg-navy text-left text-ivory">
-          {p.card ? (
-            <img data-media src={p.card.src} alt="" width="720" height="450" loading="lazy" decoding="async"
-              class="absolute inset-0 size-full object-cover object-top transition duration-700 group-hover:scale-[1.04]" />
-          ) : (
-            <div data-media class="absolute inset-0 grid place-items-center bg-navy">
-              <svg viewBox="0 0 24 24" class="size-24 fill-sky/80" aria-hidden="true"><path d={siKotlin.path} /></svg>
-            </div>
-          )}
-          <span class="absolute inset-0 bg-gradient-to-t from-tinta via-tinta/55 to-transparent to-65%"></span>
-          {p.badge && <span class="absolute right-4 top-4 rounded-sm bg-sky px-2 py-1 text-xs font-bold text-tinta">{p.badge}</span>}
-          <span class="absolute inset-x-0 bottom-0 flex flex-col items-center p-6 text-center">
+          class="group relative block aspect-square w-full overflow-hidden rounded-md bg-navy text-ivory dark:bg-surface">
+          <img data-media src={p.card!.src} alt="" width="720" height="450" loading="lazy" decoding="async"
+            class="absolute inset-x-0 top-0 aspect-[16/10] w-full origin-top object-cover object-top transition duration-700 group-hover:scale-[1.03]" />
+          <span class="absolute inset-x-0 bottom-0 top-[62.5%] flex flex-col items-center justify-center bg-navy px-5 text-center dark:bg-surface dark:text-ink">
             <span class="text-xs font-semibold uppercase tracking-[0.2em] text-sky">{p.kind}</span>
-            <span class="display mt-2 text-4xl">{p.title}</span>
-            <span class="mt-2 text-sm text-ivory/80">{p.summary}</span>
-            <span class="mt-4 text-sm font-semibold underline decoration-sky decoration-2 underline-offset-4 opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100">Ver proyecto</span>
+            <span class="display mt-1.5 text-[2rem]">{p.title}</span>
+            <span class="mt-1 text-sm opacity-75">{p.summary}</span>
           </span>
         </button>
-
-        <dialog id={`dlg-${p.slug}`} aria-labelledby={`t-${p.slug}`}
-          class="m-auto max-h-[92svh] w-[min(94vw,52rem)] overflow-y-auto rounded-md border border-line bg-surface p-0 text-center text-ink">
-          <div class="sticky top-0 z-10 flex h-0 justify-end">
-            <button type="button" data-close autofocus aria-label="Cerrar"
-              class="m-3 grid size-11 place-items-center rounded-md bg-tinta/80 text-ivory backdrop-blur hover:bg-tinta">
-              <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
-            </button>
-          </div>
-          {p.wide ? (
-            <img data-media src={p.wide.src} alt={`Captura de ${p.title}`} width="1200" height="750" class="aspect-[16/9] w-full object-cover object-top" />
-          ) : (
-            <div data-media class="grid aspect-[16/9] w-full place-items-center bg-navy">
-              <svg viewBox="0 0 24 24" class="size-28 fill-sky/80" aria-hidden="true"><path d={siKotlin.path} /></svg>
-            </div>
-          )}
-          <div class="px-6 py-10 sm:px-12">
-            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-accent">{p.kind}{p.badge && ` · ${p.badge}`}</p>
-            <h3 id={`t-${p.slug}`} class="display mt-3 text-5xl">{p.title}</h3>
-            <p class="mx-auto mt-5 max-w-xl text-lg text-muted">{p.details}</p>
-            <ul class="mx-auto mt-8 max-w-md divide-y divide-line border-y border-line">
-              {p.highlights.map((h) => <li class="py-3">{h}</li>)}
-            </ul>
-            <p class="mt-6 text-sm font-medium text-muted">{p.stack.join(' · ')}</p>
-            <div class="mt-8 flex flex-wrap justify-center gap-3">
-              {p.url && <a href={p.url} target="_blank" rel="noopener" class="rounded-md bg-accent px-5 py-3 font-semibold text-bg hover:opacity-90">Visitar {host(p.url)} ↗</a>}
-              {p.repo && <a href={p.repo} target="_blank" rel="noopener" class="rounded-md border border-line px-5 py-3 font-semibold hover:border-ink">Código ↗</a>}
-            </div>
-          </div>
-        </dialog>
       </li>
     ))}
   </ul>
+
+  {extras.map((p) => (
+    <p class="reveal mt-10 text-muted print:hidden">
+      También: <button type="button" data-open={p.slug} aria-haspopup="dialog" class="font-semibold text-accent underline decoration-2 underline-offset-4 hover:text-ink">{p.title}</button>,
+      {p.kind.toLowerCase()}{p.badge && ` · ${p.badge.toLowerCase()}`}.
+    </p>
+  ))}
+
+  {items.map((p) => (
+    <dialog id={`dlg-${p.slug}`} aria-labelledby={`t-${p.slug}`}
+      class="m-auto max-h-[92svh] w-[min(94vw,52rem)] overflow-y-auto rounded-md border border-line bg-surface p-0 text-center text-ink">
+      <div class="sticky top-0 z-10 flex h-0 justify-end">
+        <button type="button" data-close autofocus aria-label="Cerrar"
+          class="m-3 grid size-11 place-items-center rounded-md bg-tinta/80 text-ivory backdrop-blur hover:bg-tinta">
+          <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      {p.wide ? (
+        <img data-media src={p.wide.src} alt={`Captura de ${p.title}`} width="1200" height="750" class="aspect-[16/9] max-h-[42svh] w-full object-cover object-top" />
+      ) : (
+        <div data-media class="grid aspect-[16/5] w-full place-items-center bg-navy">
+          <svg viewBox="0 0 24 24" class="size-16 fill-sky/80" aria-hidden="true"><path d={siKotlin.path} /></svg>
+        </div>
+      )}
+      <div class="px-6 py-8 sm:px-12">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-accent">{p.kind}{p.badge && ` · ${p.badge}`}</p>
+        <h3 id={`t-${p.slug}`} class="display mt-3 text-5xl">{p.title}</h3>
+        <p class="mx-auto mt-5 max-w-xl text-lg text-muted">{p.details}</p>
+        <ul class="mx-auto mt-6 max-w-md divide-y divide-line border-y border-line">
+          {p.highlights.map((h) => <li class="py-3">{h}</li>)}
+        </ul>
+        <p class="mt-6 text-sm font-medium text-muted">{p.stack.join(' · ')}</p>
+        {(p.url || p.repo) && (
+          <div class="mt-8 flex flex-wrap justify-center gap-3">
+            {p.url && <a href={p.url} target="_blank" rel="noopener" class="rounded-md bg-accent px-5 py-3 font-semibold text-bg hover:opacity-90">Visitar {host(p.url)} ↗</a>}
+            {p.repo && <a href={p.repo} target="_blank" rel="noopener" class="rounded-md border border-line px-5 py-3 font-semibold hover:border-ink">Código ↗</a>}
+          </div>
+        )}
+      </div>
+    </dialog>
+  ))}
 
   <!-- Versión CV impresa: lista compacta -->
   <ul class="hidden text-left print:block">

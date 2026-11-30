@@ -1,28 +1,16 @@
 ---
 import Section from './Section.astro';
-import { profile, services, experience, education, projects } from '../data/cv';
-const facts = [
-  { n: `${education.current}/${education.total}`, l: 'trimestres de Ingeniería Informática' },
-  { n: `${projects.length}`, l: 'proyectos en este portafolio' },
-  { n: '1', l: 'año en soporte técnico universitario' },
-];
+import { profile, services, projects } from '../data/cv';
+const published = projects.filter((p) => p.url).length;
 ---
 <Section id="sobre-mi" title="Sobre mí">
   <p class="ink-fill mx-auto max-w-3xl text-[clamp(1.5rem,3.2vw,2.25rem)] font-semibold leading-snug">
     {profile.statement}
   </p>
+  <p class="reveal mt-8 text-sm font-medium text-muted">{published} sitios publicados · 1 año en soporte técnico universitario</p>
 
-  <dl class="reveal mx-auto mt-16 flex max-w-4xl flex-col divide-y divide-line border-y border-line sm:flex-row sm:divide-x sm:divide-y-0">
-    {facts.map((f) => (
-      <div class="flex-1 px-6 py-6">
-        <dt class="sr-only">{f.l}</dt>
-        <dd><span class="display block text-5xl text-accent">{f.n}</span><span class="mt-2 block text-sm text-muted">{f.l}</span></dd>
-      </div>
-    ))}
-  </dl>
-
-  <h3 class="reveal display mt-24 text-3xl print:mt-6">Qué hago</h3>
-  <ul class="mx-auto mt-8 grid max-w-5xl gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+  <h3 class="reveal display mt-20 text-[clamp(2rem,4vw,3rem)] print:mt-6">Qué hago</h3>
+  <ul class="mx-auto mt-10 grid max-w-5xl gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
     {services.map((s) => (
       <li class="reveal">
         <p class="text-lg font-bold text-accent">{s.title}</p>
@@ -30,28 +18,4 @@ const facts = [
       </li>
     ))}
   </ul>
-
-  <h3 class="reveal display mt-24 text-3xl print:mt-6">Experiencia</h3>
-  <ol class="mx-auto mt-8 max-w-2xl divide-y divide-line border-y border-line">
-    {experience.map((j) => (
-      <li class="reveal py-8">
-        <p class="text-sm font-medium text-muted">{j.period} · {j.type}</p>
-        <p class="mt-2 text-xl font-bold">{j.role}</p>
-        <p class="font-medium text-accent">{j.org}</p>
-        <ul class="mx-auto mt-4 max-w-xl space-y-1.5 text-muted">{j.bullets.map((b) => <li>{b}</li>)}</ul>
-      </li>
-    ))}
-  </ol>
-
-  <h3 class="reveal display mt-24 text-3xl print:mt-6">Formación</h3>
-  <div class="reveal mx-auto mt-8 max-w-md">
-    <p class="text-xl font-bold">{education.degree}</p>
-    <p class="text-muted">{education.school}</p>
-    <div class="mt-5 flex gap-1" role="img" aria-label={`Trimestre ${education.current} de ${education.total}`}>
-      {Array.from({ length: education.total }, (_, i) => (
-        <span class:list={['h-2 flex-1 rounded-sm', i < education.current ? 'bg-accent' : 'bg-line']}></span>
-      ))}
-    </div>
-    <p class="mt-2 text-sm text-muted">Trimestre {education.current} de {education.total}</p>
-  </div>
 </Section>

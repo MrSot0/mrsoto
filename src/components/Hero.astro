@@ -16,7 +16,7 @@ const collage = await Promise.all(
 );
 const names = projects.filter((p) => p.shot).map((p) => p.title).slice(0, 6).join(', ');
 ---
-<section id="inicio" class="relative isolate grid min-h-svh place-items-center overflow-hidden bg-tinta px-4 pb-20 pt-28 text-center text-ivory print:min-h-0 print:bg-white print:p-0 print:text-black">
+<section id="inicio" class="relative isolate grid min-h-svh dark:border-b dark:border-line place-items-center overflow-hidden bg-tinta px-4 pb-20 pt-28 text-center text-ivory print:min-h-0 print:bg-white print:p-0 print:text-black">
   <div class="absolute inset-0 -z-10 print:hidden" aria-hidden="true">
     <div class="absolute left-1/2 top-1/2 flex w-[180%] -translate-x-1/2 -translate-y-1/2 -rotate-[7deg] flex-col gap-4 sm:w-[140%]">
       {collage.map((row, ri) => (
@@ -24,18 +24,17 @@ const names = projects.filter((p) => p.shot).map((p) => p.title).slice(0, 6).joi
           <div class:list={['marquee flex w-max shrink-0 gap-4', ri % 2 === 1 && 'rev']} style={`--dur:${110 + ri * 25}s`}>
             {[...row, ...row].map((img) => (
               <img src={img.src} alt="" width="520" height="325" loading="eager" decoding="async"
-                class="aspect-[16/10] w-[260px] shrink-0 rounded-md object-cover object-top sm:w-[360px]" />
+                class="aspect-[16/10] w-[340px] shrink-0 rounded-md object-cover object-top sm:w-[360px]" />
             ))}
           </div>
         </div>
       ))}
     </div>
-    <div class="absolute inset-0 bg-tinta/70"></div>
+    <div class="absolute inset-0 bg-tinta/60 sm:bg-tinta/70"></div>
     <div class="absolute inset-0 bg-[radial-gradient(ellipse_60%_55%_at_50%_50%,rgb(5_20_31/0.85),transparent)]"></div>
   </div>
 
   <div class="flex flex-col items-center">
-    <p class="mb-6 text-sm font-medium uppercase tracking-[0.3em] text-sky print:hidden">Portafolio · CV</p>
     <h1 class="display text-[clamp(4.5rem,16vw,13rem)] text-ivory print:text-black">
       <SplitText text={profile.name} />
     </h1>
@@ -45,7 +44,6 @@ const names = projects.filter((p) => p.shot).map((p) => p.title).slice(0, 6).joi
 
     <div class="mt-10 flex flex-wrap justify-center gap-3 print:hidden">
       <a href="#proyectos" class="rounded-md bg-sky px-6 py-3 font-semibold text-tinta transition hover:bg-ivory">Ver proyectos</a>
-      <button data-print type="button" class="rounded-md border border-ivory/35 px-6 py-3 font-semibold transition hover:border-ivory">Descargar CV</button>
     </div>
     <Socials class="mt-8 print:hidden" />
   </div>
