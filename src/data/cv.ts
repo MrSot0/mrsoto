@@ -31,7 +31,6 @@ export interface Project {
 
 export const profile = {
   name: 'Jesus Soto',
-  avatar: '/avatar.svg', // ← cambia por '/avatar.jpg' cuando subas tu foto a /public
   role: 'Desarrollador frontend · SEO · Software con IA',
   // Frases que se escriben en el hero, una tras otra
   typed: [
@@ -82,7 +81,7 @@ export const experience: Job[] = [
   },
   {
     role: 'Soporte técnico',
-    org: 'Laboratorio de computación · Universidad',
+    org: 'Laboratorio de computación · URBE',
     type: 'Medio tiempo',
     period: '2025 — hoy',
     icon: 'support',
@@ -97,7 +96,7 @@ export const experience: Job[] = [
 
 export const education = {
   degree: 'Ingeniería Informática',
-  school: 'Nombre de tu universidad', // ← pon el nombre real
+  school: 'Universidad Rafael Belloso Chacín (URBE)',
   current: 11,
   total: 12,
   status: 'En curso · último año',
