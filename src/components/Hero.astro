@@ -1,9 +1,12 @@
 ---
 import { getImage } from 'astro:assets';
 import Socials from './Socials.astro';
-import { profile, projects } from '../data/cv';
+import { useI18n } from '../i18n/ui';
 import { shot } from '../lib/shots';
 import avatarSrc from '../assets/avatar.jpg';
+
+const { t, cv } = useI18n(Astro.currentLocale);
+const { profile, projects } = cv;
 
 // Collage: capturas reales de los proyectos, en tres filas.
 const rows = [
@@ -42,9 +45,9 @@ const longest = profile.typed.reduce((a, b) => (b.length > a.length ? b : a));
       class="size-36 rounded-full border-4 border-sky/80 object-cover object-top sm:size-44 print:hidden" />
 
     <h1 class="typer display mt-8 text-[clamp(2.5rem,7.5vw,6rem)] print:text-black">
-      <span class="typer-ghost" aria-hidden="true">Hola, soy <span class="text-sky">{profile.name}</span><span class="caret caret-thin"></span></span>
-      <span class="typer-live" aria-hidden="true"><span data-seg="Hola, soy "></span><span class="text-sky" data-seg={profile.name}></span><span class="caret caret-thin text-sky" data-caret="h1"></span></span>
-      <span class="sr-only">Hola, soy {profile.name}</span>
+      <span class="typer-ghost" aria-hidden="true">{t.hello} <span class="text-sky">{profile.name}</span><span class="caret caret-thin"></span></span>
+      <span class="typer-live" aria-hidden="true"><span data-seg={`${t.hello} `}></span><span class="text-sky" data-seg={profile.name}></span><span class="caret caret-thin text-sky" data-caret="h1"></span></span>
+      <span class="sr-only">{t.hello} {profile.name}</span>
     </h1>
 
     <p class="typer typer-sub mt-5 font-mono text-base text-ivory/90 sm:text-xl print:hidden">
@@ -57,14 +60,14 @@ const longest = profile.typed.reduce((a, b) => (b.length > a.length ? b : a));
     <p class="mt-6 max-w-md text-ivory/75 print:text-black">{profile.intro}</p>
     <p class="mt-2 hidden text-sm print:block">{profile.email} · {profile.location} · github.com/MrSot0</p>
 
-    <a href="#proyectos" class="mt-10 rounded-md bg-sky px-6 py-3 font-semibold text-tinta transition hover:bg-ivory print:hidden">Ver proyectos</a>
+    <a href="#proyectos" class="mt-10 rounded-md bg-sky px-6 py-3 font-semibold text-tinta transition hover:bg-ivory print:hidden">{t.seeProjects}</a>
     <Socials class="mt-8 print:hidden" />
   </div>
 
-  <button id="collage-toggle" type="button" aria-pressed="false" aria-label="Pausar animación de fondo"
+  <button id="collage-toggle" type="button" aria-pressed="false" aria-label={t.pauseBg}
     class="absolute bottom-14 left-4 grid size-11 place-items-center rounded-md bg-tinta/70 text-ivory hover:bg-tinta sm:bottom-4 sm:left-6 print:hidden">
     <svg class="size-4 [[aria-pressed=true]_&]:hidden" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg>
     <svg class="hidden size-4 [[aria-pressed=true]_&]:block" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
   </button>
-  <p class="absolute inset-x-20 bottom-5 hidden font-mono text-xs text-ivory/80 sm:block print:hidden">// de fondo, proyectos reales: {names}…</p>
+  <p class="absolute inset-x-20 bottom-5 hidden font-mono text-xs text-ivory/80 sm:block print:hidden">{t.bgNote} {names}…</p>
 </section>

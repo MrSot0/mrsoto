@@ -1,6 +1,8 @@
 ---
 import '../styles/global.css';
-import { profile, socials } from '../data/cv';
+import { useI18n, langs, homePath } from '../i18n/ui';
+const { lang, cv } = useI18n(Astro.currentLocale);
+const { profile, socials } = cv;
 
 interface Props { title: string; description?: string }
 const { title, description = profile.statement } = Astro.props;
@@ -12,11 +14,14 @@ const jsonLd = {
   jobTitle: profile.role,
   worksFor: { '@type': 'Organization', name: profile.studio.name, url: profile.studio.href },
   sameAs: socials.filter((s) => s.kind !== 'email').map((s) => s.href),
-  knowsAbout: ['Desarrollo frontend', 'SEO', 'Google Ads', 'Inteligencia artificial', 'Astro', 'TypeScript', 'Kotlin'],
+  alumniOf: { '@type': 'CollegeOrUniversity', name: cv.education.school },
+  knowsAbout: ['Frontend', 'SEO', 'Google Ads', 'AI', 'Astro', 'TypeScript', 'Kotlin'],
 };
+// hreflang: URLs absolutas cuando `site` está configurado en astro.config.mjs
+const abs = (p: string) => (Astro.site ? new URL(p, Astro.site).href : p);
 ---
 <!doctype html>
-<html lang="es">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -25,7 +30,11 @@ const jsonLd = {
     <meta property="og:type" content="profile" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'es_VE'} />
     <meta name="theme-color" content="#05141f" />
+    {langs.map((l) => <link rel="alternate" hreflang={l} href={abs(homePath(l))} />)}
+    <link rel="alternate" hreflang="x-default" href={abs(homePath('es'))} />
+    {Astro.site && <link rel="canonical" href={abs(homePath(lang))} />}
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     <script is:inline>
       // Tema: elección guardada o preferencia del sistema. Sin parpadeo.

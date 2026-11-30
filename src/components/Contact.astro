@@ -1,19 +1,21 @@
 ---
 import Section from './Section.astro';
 import SocialIcon from './SocialIcon.astro';
-import { profile, services } from '../data/cv';
+import { useI18n } from '../i18n/ui';
+const { t, cv } = useI18n(Astro.currentLocale);
+const { profile, services } = cv;
 
 // Formulario sin servidor propio: FormSubmit reenvía los mensajes al correo.
 // La primera vez que alguien envíe el formulario, FormSubmit manda un correo de activación a esta dirección.
 const endpoint = `https://formsubmit.co/${profile.email}`;
 const field = 'mt-1.5 w-full rounded-md border border-line bg-bg px-4 py-3 text-ink placeholder:text-muted/70 focus:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/40';
 const channels = [
-  { kind: 'email' as const, label: 'Correo', value: profile.email, href: `mailto:${profile.email}` },
+  { kind: 'email' as const, label: t.email, value: profile.email, href: `mailto:${profile.email}` },
   { kind: 'whatsapp' as const, label: 'WhatsApp', value: profile.phone, href: profile.whatsapp },
-  { kind: 'phone' as const, label: 'Teléfono', value: profile.phone, href: `tel:${profile.phoneIntl}` },
+  { kind: 'phone' as const, label: t.phone, value: profile.phone, href: `tel:${profile.phoneIntl}` },
 ];
 ---
-<Section id="contacto" title="Contacto" lead="¿Un sitio, una auditoría SEO, una campaña o software con IA? Cuéntame qué necesitas y te respondo pronto." class="bg-surface print:hidden">
+<Section id="contacto" title={t.contactTitle} lead={t.contactLead} class="bg-surface print:hidden">
   <ul class="mx-auto grid max-w-3xl gap-3 sm:grid-cols-3">
     {channels.map((c) => (
       <li class="reveal">
@@ -33,32 +35,32 @@ const channels = [
 
   <form id="contact-form" action={endpoint} method="POST" data-endpoint={`https://formsubmit.co/ajax/${profile.email}`}
     class="reveal mx-auto mt-10 max-w-3xl rounded-lg border border-line bg-bg p-6 text-left sm:p-10">
-    <input type="hidden" name="_subject" value="Nuevo mensaje desde el portafolio" />
+    <input type="hidden" name="_subject" value={t.subject} />
     <input type="hidden" name="_template" value="table" />
     <input type="hidden" name="_captcha" value="false" />
     <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
 
     <div class="grid gap-5 sm:grid-cols-2">
-      <label class="block text-sm font-semibold">Nombre
-        <input name="nombre" required autocomplete="name" class={field} placeholder="Tu nombre" />
+      <label class="block text-sm font-semibold">{t.name}
+        <input name="nombre" required autocomplete="name" class={field} placeholder={t.namePh} />
       </label>
-      <label class="block text-sm font-semibold">Correo
-        <input name="email" type="email" required autocomplete="email" class={field} placeholder="tu@correo.com" />
+      <label class="block text-sm font-semibold">{t.email}
+        <input name="email" type="email" required autocomplete="email" class={field} placeholder={t.emailPh} />
       </label>
-      <label class="block text-sm font-semibold sm:col-span-2">¿Qué necesitas?
+      <label class="block text-sm font-semibold sm:col-span-2">{t.need}
         <select name="servicio" class={field}>
           {services.map((s) => <option>{s.title}</option>)}
-          <option>Otro</option>
+          <option>{t.other}</option>
         </select>
       </label>
-      <label class="block text-sm font-semibold sm:col-span-2">Mensaje
-        <textarea name="mensaje" required rows="5" class={field} placeholder="Cuéntame sobre tu proyecto, plazos y presupuesto aproximado."></textarea>
+      <label class="block text-sm font-semibold sm:col-span-2">{t.message}
+        <textarea name="mensaje" required rows="5" class={field} placeholder={t.messagePh}></textarea>
       </label>
     </div>
 
     <div class="mt-6 flex flex-col items-center gap-3 text-center">
       <button type="submit" class="w-full rounded-md bg-accent px-6 py-3.5 font-semibold text-bg transition hover:bg-navy disabled:opacity-60 sm:w-auto dark:hover:bg-sky dark:hover:text-tinta">
-        Enviar mensaje
+        {t.send}
       </button>
       <p data-status role="status" aria-live="polite" class="min-h-6 text-sm font-medium"></p>
     </div>

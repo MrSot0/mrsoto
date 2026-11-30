@@ -40,6 +40,9 @@ El hero es siempre oscuro (tinta) para que el collage y el nombre se lean en amb
 - Proyectos: filas horizontales a todo el ancho; captura a la izquierda, panel azul (navy/océano alternos) a la derecha.
 - El azul domina: header al hacer scroll, banda del stack, paneles de proyectos, contacto y footer en navy/océano; Trayectoria en niebla azul.
 
+## Idiomas
+- Español en `/` e inglés en `/en/` (Astro i18n). Textos de interfaz en `src/i18n/ui.ts`; contenido en `src/data/cv.ts` (es) y `src/data/cv.en.ts` (en).
+
 ## Movimiento (CSS moderno)
 - Hero: máquina de escribir "Hola, soy Jesus Soto" y frases rotativas (texto real en el DOM, sin saltos de layout).
 - Títulos y bloques: `animation-timeline: view()` (revelado al hacer scroll).

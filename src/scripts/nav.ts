@@ -1,3 +1,10 @@
+const EN = document.documentElement.lang === 'en';
+const T = EN
+  ? { open: 'Open menu', close: 'Close menu', pause: 'Pause background animation', resume: 'Resume background animation',
+      sending: 'Sending…', ok: 'Thanks! Your message arrived. I’ll reply soon.', fail: 'Couldn’t send it. Message me on WhatsApp or by email.' }
+  : { open: 'Abrir menú', close: 'Cerrar menú', pause: 'Pausar animación de fondo', resume: 'Reanudar animación de fondo',
+      sending: 'Enviando…', ok: '¡Gracias! Tu mensaje llegó. Te respondo pronto.', fail: 'No se pudo enviar. Escríbeme por WhatsApp o a mi correo.' };
+
 // Header al hacer scroll, sección activa, modales con View Transitions y "Descargar CV".
 const header = document.getElementById('site-header');
 const toTop = document.getElementById('to-top');
@@ -69,7 +76,7 @@ if (menu) {
   menu.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.open) { menu.open = false; summary.focus(); } });
   menu.addEventListener('focusout', (e) => { if (!menu.contains(e.relatedTarget as Node)) menu.open = false; });
   document.addEventListener('click', (e) => { if (menu.open && !menu.contains(e.target as Node)) menu.open = false; });
-  menu.addEventListener('toggle', () => summary.setAttribute('aria-label', menu.open ? 'Cerrar menú' : 'Abrir menú'));
+  menu.addEventListener('toggle', () => summary.setAttribute('aria-label', menu.open ? T.close : T.open));
 }
 
 // Pausar/reanudar el collage del hero (WCAG 2.2.2).
@@ -77,7 +84,7 @@ const toggle = document.getElementById('collage-toggle');
 toggle?.addEventListener('click', () => {
   const paused = toggle.getAttribute('aria-pressed') !== 'true';
   toggle.setAttribute('aria-pressed', String(paused));
-  toggle.setAttribute('aria-label', paused ? 'Reanudar animación de fondo' : 'Pausar animación de fondo');
+  toggle.setAttribute('aria-label', paused ? T.resume : T.pause);
   document.getElementById('inicio')?.classList.toggle('paused', paused);
 });
 
@@ -97,7 +104,7 @@ form?.addEventListener('submit', async (e) => {
     status.className = `min-h-6 text-sm font-medium ${ok ? 'text-accent' : 'text-red-600 dark:text-red-400'}`;
   };
   button.disabled = true;
-  say('Enviando…', true);
+  say(T.sending, true);
   try {
     const res = await fetch(form.dataset.endpoint!, {
       method: 'POST',
@@ -107,9 +114,9 @@ form?.addEventListener('submit', async (e) => {
     const data = await res.json().catch(() => ({}));
     if (!res.ok || String(data.success) !== 'true') throw new Error(data.message || 'Error');
     form.reset();
-    say('¡Gracias! Tu mensaje llegó. Te respondo pronto.', true);
+    say(T.ok, true);
   } catch {
-    say('No se pudo enviar. Escríbeme por WhatsApp o a mi correo.', false);
+    say(T.fail, false);
   } finally {
     button.disabled = false;
   }

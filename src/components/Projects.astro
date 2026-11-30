@@ -1,7 +1,9 @@
 ---
 import { getImage } from 'astro:assets';
 import Section from './Section.astro';
-import { projects } from '../data/cv';
+import { useI18n } from '../i18n/ui';
+const { t, cv } = useI18n(Astro.currentLocale);
+const { projects } = cv;
 import { shot } from '../lib/shots';
 import { siKotlin } from 'simple-icons';
 
@@ -14,7 +16,7 @@ const items = await Promise.all(
 );
 const host = (u: string) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
 ---
-<Section id="proyectos" full title="Proyectos" lead="Sitios y apps que he diseñado y desarrollado para empresas, instituciones y marcas del Zulia.">
+<Section id="proyectos" full title={t.projTitle} lead={t.projLead}>
   <ul class="flex flex-col border-t border-line print:hidden">
     {items.map((p, i) => (
       <li class="reveal">
@@ -36,7 +38,7 @@ const host = (u: string) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
             <span id={`d-${p.slug}`} class="mt-4 max-w-[40ch] text-lg text-muted">{p.summary}</span>
             <span aria-hidden="true" class="mt-5 font-mono text-xs text-muted">{p.stack.join(' · ')}</span>
             <span aria-hidden="true" class="mt-7 inline-flex items-center gap-2 rounded-md border border-accent px-4 py-2 text-sm font-semibold text-accent transition group-hover:bg-accent group-hover:text-bg">
-              Ver detalles
+              {t.details}
               <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </span>
           </div>
@@ -49,13 +51,13 @@ const host = (u: string) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
     <dialog id={`dlg-${p.slug}`} aria-labelledby={`t-${p.slug}`}
       class="m-auto max-h-[92svh] w-[min(94vw,52rem)] overflow-y-auto rounded-md border border-line bg-surface p-0 text-center text-ink">
       <div class="sticky top-0 z-10 flex h-0 justify-end">
-        <button type="button" data-close autofocus aria-label="Cerrar"
+        <button type="button" data-close autofocus aria-label={t.close}
           class="m-3 grid size-11 place-items-center rounded-md bg-tinta/80 text-ivory backdrop-blur hover:bg-tinta">
           <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
         </button>
       </div>
       {p.wide ? (
-        <img data-media src={p.wide.src} alt={`Captura de ${p.title}`} width="1200" height="750" loading="lazy" decoding="async" class="aspect-[16/9] max-h-[42svh] w-full object-cover object-top" />
+        <img data-media src={p.wide.src} alt={`${t.shotOf} ${p.title}`} width="1200" height="750" loading="lazy" decoding="async" class="aspect-[16/9] max-h-[42svh] w-full object-cover object-top" />
       ) : (
         <div data-media class="grid aspect-[16/5] w-full place-items-center bg-navy">
           <svg viewBox="0 0 24 24" class="size-16 fill-sky/80" aria-hidden="true"><path d={siKotlin.path} /></svg>
@@ -71,8 +73,8 @@ const host = (u: string) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
         <p class="mt-6 text-sm font-medium text-muted">{p.stack.join(' · ')}</p>
         {(p.url || p.repo) && (
           <div class="mt-8 flex flex-wrap justify-center gap-3">
-            {p.url && <a href={p.url} target="_blank" rel="noopener" class="rounded-md bg-accent px-5 py-3 font-semibold text-bg hover:opacity-90">Visitar {host(p.url)} <span aria-hidden="true">↗</span><span class="sr-only"> (se abre en una pestaña nueva)</span></a>}
-            {p.repo && <a href={p.repo} target="_blank" rel="noopener" class="rounded-md border border-line px-5 py-3 font-semibold hover:border-ink">Código <span aria-hidden="true">↗</span><span class="sr-only"> (se abre en una pestaña nueva)</span></a>}
+            {p.url && <a href={p.url} target="_blank" rel="noopener" class="rounded-md bg-accent px-5 py-3 font-semibold text-bg hover:opacity-90">{t.visit} {host(p.url)} <span aria-hidden="true">↗</span><span class="sr-only"> {t.newTab}</span></a>}
+            {p.repo && <a href={p.repo} target="_blank" rel="noopener" class="rounded-md border border-line px-5 py-3 font-semibold hover:border-ink">{t.code} <span aria-hidden="true">↗</span><span class="sr-only"> {t.newTab}</span></a>}
           </div>
         )}
       </div>

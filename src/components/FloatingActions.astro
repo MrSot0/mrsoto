@@ -1,15 +1,17 @@
 ---
 import SocialIcon from './SocialIcon.astro';
-import { profile } from '../data/cv';
+import { useI18n } from '../i18n/ui';
+const { t, cv } = useI18n(Astro.currentLocale);
+const { profile } = cv;
 ---
-<aside aria-label="Accesos rápidos" class="fixed bottom-5 right-5 z-40 flex flex-col items-center gap-3 print:hidden">
-  <a id="to-top" href="#inicio" aria-label="Ir arriba" tabindex="-1" data-hidden
+<aside aria-label={t.quick} class="fixed bottom-5 right-5 z-40 flex flex-col items-center gap-3 print:hidden">
+  <a id="to-top" href="#inicio" aria-label={t.toTop} tabindex="-1" data-hidden
     class="grid size-12 place-items-center rounded-full border border-line bg-surface text-ink shadow-lg transition duration-300 hover:border-accent hover:text-accent data-[hidden]:pointer-events-none data-[hidden]:translate-y-3 data-[hidden]:opacity-0">
     <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
   </a>
-  <a href={profile.whatsapp} target="_blank" rel="noopener" aria-label="Escríbeme por WhatsApp (pestaña nueva)"
+  <a href={profile.whatsapp} target="_blank" rel="noopener" aria-label={t.waLabel}
     class="group relative grid size-14 place-items-center rounded-full bg-[#25D366] text-white shadow-lg transition hover:scale-105">
     <SocialIcon kind="whatsapp" class="size-7" />
-    <span class="pointer-events-none absolute right-full mr-3 whitespace-nowrap rounded-md bg-tinta px-3 py-1.5 text-sm font-medium text-ivory opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100">¿Hablamos?</span>
+    <span class="pointer-events-none absolute right-full mr-3 whitespace-nowrap rounded-md bg-tinta px-3 py-1.5 text-sm font-medium text-ivory opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100">{t.waTip}</span>
   </a>
 </aside>

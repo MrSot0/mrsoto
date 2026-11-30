@@ -1,0 +1,33 @@
+---
+// Página completa; la usan / (español) y /en/ (inglés).
+import Layout from '../layouts/Layout.astro';
+import Header from './Header.astro';
+import Hero from './Hero.astro';
+import About from './About.astro';
+import Trajectory from './Trajectory.astro';
+import Studies from './Studies.astro';
+import Stack from './Stack.astro';
+import Projects from './Projects.astro';
+import Contact from './Contact.astro';
+import FloatingActions from './FloatingActions.astro';
+import { useI18n } from '../i18n/ui';
+const { t, cv } = useI18n(Astro.currentLocale);
+const { profile } = cv;
+---
+<Layout title={`${profile.name} — ${profile.role}`} description={profile.statement}>
+  <a href="#sobre-mi" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-sky focus:px-4 focus:py-2 focus:text-tinta">{t.skip}</a>
+  <Header />
+  <main>
+    <Hero />
+    <About />
+    <Trajectory />
+    <Studies />
+    <Stack />
+    <Projects />
+    <Contact />
+  </main>
+  <footer class="bg-navy py-8 text-center text-sm text-ivory/80 print:hidden">
+    © {new Date().getFullYear()} {profile.name} · <a class="underline underline-offset-4 hover:text-ivory" href={profile.studio.href}>{profile.studio.name}</a>
+  </footer>
+  <FloatingActions />
+</Layout>

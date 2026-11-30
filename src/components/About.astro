@@ -1,15 +1,17 @@
 ---
 import Section from './Section.astro';
-import { profile, services, projects } from '../data/cv';
+import { useI18n } from '../i18n/ui';
+const { t, cv } = useI18n(Astro.currentLocale);
+const { profile, services, projects } = cv;
 const published = projects.filter((p) => p.url).length;
 ---
-<Section id="sobre-mi" title="Sobre mí">
+<Section id="sobre-mi" title={t.aboutTitle}>
   <p class="ink-fill mx-auto max-w-3xl text-[clamp(1.5rem,3.2vw,2.25rem)] font-semibold leading-snug">
     {profile.statement}
   </p>
-  <p class="reveal mt-8 text-sm font-medium text-muted">{published} sitios publicados · 1 año en soporte técnico universitario</p>
+  <p class="reveal mt-8 text-sm font-medium text-muted">{t.published(published)}</p>
 
-  <h3 class="reveal display mt-20 text-[clamp(2rem,4vw,3rem)] print:mt-6">Qué hago</h3>
+  <h3 class="reveal display mt-20 text-[clamp(2rem,4vw,3rem)] print:mt-6">{t.whatIDo}</h3>
   <ul class="mx-auto mt-10 grid max-w-5xl gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
     {services.map((s) => (
       <li class="reveal">

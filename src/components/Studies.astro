@@ -1,9 +1,11 @@
 ---
 import Section from './Section.astro';
-import { education, courses } from '../data/cv';
+import { useI18n } from '../i18n/ui';
+const { t, cv } = useI18n(Astro.currentLocale);
+const { education, courses } = cv;
 const pct = Math.round((education.current / education.total) * 100);
 ---
-<Section id="estudios" title="Estudios" class="bg-tint">
+<Section id="estudios" title={t.studiesTitle} class="bg-tint">
   <article class="reveal mx-auto max-w-3xl rounded-lg border border-line bg-surface p-8 sm:p-12">
     <svg class="mx-auto size-10 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5zM6 12v5c3 2 9 2 12 0v-5"/></svg>
     <h3 class="display mt-4 text-[clamp(2rem,4.5vw,3rem)] text-navy dark:text-ink">{education.degree}</h3>
@@ -11,7 +13,7 @@ const pct = Math.round((education.current / education.total) * 100);
     <p class="mt-1 font-mono text-sm text-accent">{education.status}</p>
 
     <!-- Avance por trimestre -->
-    <ol class="mt-10 grid grid-cols-6 gap-2 sm:grid-cols-12" aria-label={`Trimestre ${education.current} de ${education.total} (${pct}%)`}>
+    <ol class="mt-10 grid grid-cols-6 gap-2 sm:grid-cols-12" aria-label={`${t.termOf(education.current, education.total)} (${pct}%)`}>
       {Array.from({ length: education.total }, (_, i) => {
         const n = i + 1;
         const state = n < education.current ? 'done' : n === education.current ? 'now' : 'next';
@@ -23,17 +25,17 @@ const pct = Math.round((education.current / education.total) * 100);
               state === 'now' && 'bg-navy text-ivory ring-2 ring-accent ring-offset-2 ring-offset-surface dark:bg-sky dark:text-tinta',
               state === 'next' && 'border border-dashed border-muted/50 text-muted',
             ]}>{n}</span>
-            {state === 'now' && <span class="font-mono text-[10px] text-accent">hoy</span>}
+            {state === 'now' && <span class="font-mono text-[10px] text-accent">{t.now}</span>}
           </li>
         );
       })}
     </ol>
-    <p class="mt-6 text-muted"><strong class="text-ink">{pct}%</strong> de la carrera completado</p>
+    <p class="mt-6 text-muted"><strong class="text-ink">{pct}%</strong> {t.completed}</p>
   </article>
 
   {courses.length > 0 && (
     <div class="mx-auto mt-14 max-w-3xl">
-      <h3 class="reveal display text-[clamp(1.75rem,3.5vw,2.5rem)] text-navy dark:text-ink">Cursos y certificaciones</h3>
+      <h3 class="reveal display text-[clamp(1.75rem,3.5vw,2.5rem)] text-navy dark:text-ink">{t.courses}</h3>
       <ul class="mt-8 grid gap-4 sm:grid-cols-2">
         {courses.map((c) => (
           <li class="reveal rounded-lg border border-line bg-surface p-6">

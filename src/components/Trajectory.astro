@@ -1,6 +1,8 @@
 ---
 import Section from './Section.astro';
-import { experience, education } from '../data/cv';
+import { useI18n } from '../i18n/ui';
+const { t, cv } = useI18n(Astro.currentLocale);
+const { experience, education } = cv;
 
 const icons = {
   code: 'M8 7 3 12l5 5M16 7l5 5-5 5M14 4l-4 16',
@@ -11,18 +13,18 @@ const icons = {
 const steps = [
   ...experience.map((j) => ({ ...j, future: false })),
   {
-    role: 'Graduación',
+    role: t.gradRole,
     org: education.degree,
-    type: 'Próximo paso',
-    period: `Trimestre ${education.total}`,
+    type: t.gradType,
+    period: `${t.term} ${education.total}`,
     icon: 'next' as const,
-    bullets: [`Voy por el trimestre ${education.current} de ${education.total}. El siguiente cierra la carrera.`],
+    bullets: [t.gradText(education.current, education.total)],
     tags: [],
     future: true,
   },
 ];
 ---
-<Section id="trayectoria" title="Trayectoria" lead="Dónde he trabajado y hacia dónde voy." class="bg-surface">
+<Section id="trayectoria" title={t.trajTitle} lead={t.trajLead} class="bg-surface">
   <ol class="relative mx-auto max-w-5xl">
     <!-- Línea vertical: a la izquierda en móvil, centrada en escritorio -->
     <span class="absolute bottom-6 left-6 top-6 w-0.5 bg-gradient-to-b from-accent via-accent to-line md:left-1/2 md:-translate-x-1/2" aria-hidden="true"></span>
@@ -46,7 +48,7 @@ const steps = [
           <p class="font-medium text-muted">{s.org} · {s.type}</p>
           <p class="mx-auto mt-4 max-w-[48ch] text-muted">{s.bullets.join(' ')}</p>
           {s.tags.length > 0 && (
-            <ul class="mt-5 flex flex-wrap justify-center gap-2" aria-label="Relacionado">
+            <ul class="mt-5 flex flex-wrap justify-center gap-2" aria-label={t.related}>
               {s.tags.map((t) => <li class="rounded-md border border-line bg-surface px-2.5 py-1 font-mono text-xs">{t}</li>)}
             </ul>
           )}
