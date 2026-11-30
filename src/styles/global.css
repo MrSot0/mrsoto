@@ -49,6 +49,7 @@ h1, h2, h3 { text-wrap: balance; }
 p, li { text-wrap: pretty; }
 ::selection { background: #5cc8f0; color: #05141f; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+:is(.bg-navy, .bg-tinta, .bg-ocean, #site-header) :focus-visible, :is(.bg-navy, .bg-tinta, .bg-ocean):focus-visible { outline-color: #5cc8f0; }
 
 .display { font-family: var(--font-display); line-height: 1; letter-spacing: -0.035em; font-weight: 700; }
 
@@ -82,7 +83,7 @@ p, li { text-wrap: pretty; }
     /* La tinta "rellena" la frase a medida que entra en pantalla */
     .ink-fill {
       color: transparent;
-      background-image: linear-gradient(90deg, var(--ink) 50%, color-mix(in oklab, var(--ink) 22%, transparent) 50%);
+      background-image: linear-gradient(90deg, var(--ink) 50%, color-mix(in oklab, var(--ink) 60%, transparent) 50%);
       background-size: 200% 100%;
       -webkit-background-clip: text; background-clip: text;
       animation: ink-fill linear both;
@@ -96,6 +97,7 @@ p, li { text-wrap: pretty; }
 @keyframes marquee { to { translate: -50% 0; } }
 .marquee { animation: marquee var(--dur, 90s) linear infinite; }
 .marquee.rev { animation-direction: reverse; }
+#inicio.paused .marquee { animation-play-state: paused; }
 
 /* ── 4. View Transitions: imagen de la tarjeta → modal ────────── */
 ::view-transition-group(project-media) { animation-duration: .45s; animation-timing-function: cubic-bezier(.2,.8,.2,1); }

@@ -7,7 +7,7 @@ const { class: className = '' } = Astro.props;
 <ul class:list={['flex flex-wrap items-center justify-center gap-1', className]}>
   {socials.map((s) => (
     <li>
-      <a href={s.href} target={s.kind === 'email' ? undefined : '_blank'} rel="noopener" aria-label={s.label} title={s.label}
+      <a href={s.href} target={s.kind === 'email' ? undefined : '_blank'} rel="noopener" aria-label={s.kind === 'email' ? s.label : `${s.label} (pestaña nueva)`} title={s.label}
         class="grid size-11 place-items-center rounded-md opacity-75 transition hover:opacity-100 hover:text-sky">
         <SocialIcon kind={s.kind} />
       </a>

@@ -56,6 +56,25 @@ document.querySelectorAll<HTMLButtonElement>('[data-open]').forEach((btn) => {
   dialog.addEventListener('cancel', (e) => { e.preventDefault(); close(); });
 });
 
+// Menú móvil: Esc, clic fuera y salida del foco lo cierran; la etiqueta refleja el estado.
+const menu = document.querySelector<HTMLDetailsElement>('header details');
+if (menu) {
+  const summary = menu.querySelector('summary')!;
+  menu.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.open) { menu.open = false; summary.focus(); } });
+  menu.addEventListener('focusout', (e) => { if (!menu.contains(e.relatedTarget as Node)) menu.open = false; });
+  document.addEventListener('click', (e) => { if (menu.open && !menu.contains(e.target as Node)) menu.open = false; });
+  menu.addEventListener('toggle', () => summary.setAttribute('aria-label', menu.open ? 'Cerrar menú' : 'Abrir menú'));
+}
+
+// Pausar/reanudar el collage del hero (WCAG 2.2.2).
+const toggle = document.getElementById('collage-toggle');
+toggle?.addEventListener('click', () => {
+  const paused = toggle.getAttribute('aria-pressed') !== 'true';
+  toggle.setAttribute('aria-pressed', String(paused));
+  toggle.setAttribute('aria-label', paused ? 'Reanudar animación de fondo' : 'Pausar animación de fondo');
+  document.getElementById('inicio')?.classList.toggle('paused', paused);
+});
+
 document.querySelectorAll<HTMLAnchorElement>('details nav a').forEach((a) =>
   a.addEventListener('click', () => a.closest('details')?.removeAttribute('open')),
 );

@@ -18,7 +18,7 @@ const host = (u: string) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
   <ul class="flex flex-col print:hidden">
     {items.map((p, i) => (
       <li class="reveal">
-        <button type="button" data-open={p.slug} aria-haspopup="dialog"
+        <button type="button" data-open={p.slug} aria-haspopup="dialog" aria-labelledby={`c-${p.slug}`} aria-describedby={`d-${p.slug}`}
           class:list={['group flex w-full flex-col text-center text-ivory md:flex-row', i % 2 ? 'bg-ocean dark:bg-[#0b3f5f]' : 'bg-navy']}>
           <div class="relative overflow-hidden md:w-1/2 md:shrink-0">
             {p.card ? (
@@ -31,11 +31,11 @@ const host = (u: string) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
             )}
           </div>
           <div class="flex flex-1 flex-col items-center justify-center px-6 py-12 sm:px-12">
-            <span class:list={['font-mono text-xs', i % 2 ? 'text-ivory/90' : 'text-sky']}>{String(i + 1).padStart(2, '0')} / {p.kind}{p.badge && ` · ${p.badge}`}</span>
-            <span class="display mt-3 text-[clamp(2.25rem,4.5vw,3.75rem)] transition group-hover:text-sky">{p.title}</span>
-            <span class="mt-4 max-w-[40ch] text-lg text-ivory/80">{p.summary}</span>
-            <span class="mt-5 font-mono text-xs text-ivory/70">{p.stack.join(' · ')}</span>
-            <span class="mt-7 inline-flex items-center gap-2 rounded-md border border-ivory/30 px-4 py-2 text-sm font-semibold transition group-hover:border-sky group-hover:bg-sky group-hover:text-tinta">
+            <span aria-hidden="true" class:list={['font-mono text-xs', i % 2 ? 'text-ivory/90' : 'text-sky']}>{String(i + 1).padStart(2, '0')} / {p.kind}{p.badge && ` · ${p.badge}`}</span>
+            <span id={`c-${p.slug}`} class="display mt-3 text-[clamp(2.25rem,4.5vw,3.75rem)] transition group-hover:text-sky">{p.title}</span>
+            <span id={`d-${p.slug}`} class="mt-4 max-w-[40ch] text-lg text-ivory/90">{p.summary}</span>
+            <span aria-hidden="true" class="mt-5 font-mono text-xs text-ivory/90">{p.stack.join(' · ')}</span>
+            <span aria-hidden="true" class="mt-7 inline-flex items-center gap-2 rounded-md border border-ivory/30 px-4 py-2 text-sm font-semibold transition group-hover:border-sky group-hover:bg-sky group-hover:text-tinta">
               Ver detalles
               <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </span>
@@ -55,7 +55,7 @@ const host = (u: string) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
         </button>
       </div>
       {p.wide ? (
-        <img data-media src={p.wide.src} alt={`Captura de ${p.title}`} width="1200" height="750" class="aspect-[16/9] max-h-[42svh] w-full object-cover object-top" />
+        <img data-media src={p.wide.src} alt={`Captura de ${p.title}`} width="1200" height="750" loading="lazy" decoding="async" class="aspect-[16/9] max-h-[42svh] w-full object-cover object-top" />
       ) : (
         <div data-media class="grid aspect-[16/5] w-full place-items-center bg-navy">
           <svg viewBox="0 0 24 24" class="size-16 fill-sky/80" aria-hidden="true"><path d={siKotlin.path} /></svg>
@@ -71,8 +71,8 @@ const host = (u: string) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
         <p class="mt-6 text-sm font-medium text-muted">{p.stack.join(' · ')}</p>
         {(p.url || p.repo) && (
           <div class="mt-8 flex flex-wrap justify-center gap-3">
-            {p.url && <a href={p.url} target="_blank" rel="noopener" class="rounded-md bg-accent px-5 py-3 font-semibold text-bg hover:opacity-90">Visitar {host(p.url)} ↗</a>}
-            {p.repo && <a href={p.repo} target="_blank" rel="noopener" class="rounded-md border border-line px-5 py-3 font-semibold hover:border-ink">Código ↗</a>}
+            {p.url && <a href={p.url} target="_blank" rel="noopener" class="rounded-md bg-accent px-5 py-3 font-semibold text-bg hover:opacity-90">Visitar {host(p.url)} <span aria-hidden="true">↗</span><span class="sr-only"> (se abre en una pestaña nueva)</span></a>}
+            {p.repo && <a href={p.repo} target="_blank" rel="noopener" class="rounded-md border border-line px-5 py-3 font-semibold hover:border-ink">Código <span aria-hidden="true">↗</span><span class="sr-only"> (se abre en una pestaña nueva)</span></a>}
           </div>
         )}
       </div>
