@@ -120,6 +120,7 @@ export const education = {
 export const skills: SkillGroup[] = [
   { label: 'Lenguajes', items: ['TypeScript', 'JavaScript', 'Python', 'Kotlin', 'HTML', 'CSS'] },
   { label: 'Frontend', items: ['Astro', 'Tailwind CSS', 'Diseño responsive', 'Accesibilidad'] },
+  { label: 'Bases de datos', items: ['MySQL', 'PostgreSQL', 'SQL'] },
   { label: 'Diseño', items: ['Figma', 'UI / UX', 'Prototipado'] },
   { label: 'SEO & Marketing', items: ['Semrush', 'Google Ads', 'Search Console', 'Google Analytics 4', 'Lighthouse'] },
   { label: 'IA', items: ['Integración de LLMs', 'Prompt engineering', 'Desarrollo asistido por IA'] },
