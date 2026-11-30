@@ -31,6 +31,7 @@ export interface Project {
 
 export const profile = {
   name: 'Jesus Soto',
+  avatar: '/avatar.svg', // ← cambia por '/avatar.jpg' cuando subas tu foto a /public
   role: 'Desarrollador frontend · SEO · Software con IA',
   intro: 'Ingeniero informático en formación (trimestre 11 de 12) y fundador de Marfil Labs.',
   statement:

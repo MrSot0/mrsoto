@@ -35,10 +35,12 @@ const names = projects.filter((p) => p.shot).map((p) => p.title).slice(0, 6).joi
   </div>
 
   <div class="flex flex-col items-center">
-    <h1 class="display text-[clamp(4.5rem,16vw,13rem)] text-ivory print:text-black">
+    <img src={profile.avatar} alt={`Foto de ${profile.name}`} width="176" height="176"
+      class="size-36 rounded-full border-4 border-ivory/90 object-cover sm:size-44 print:hidden" />
+    <h1 class="display mt-8 text-[clamp(3.5rem,11vw,8rem)] text-ivory print:text-black">
       <SplitText text={profile.name} />
     </h1>
-    <p class="mt-6 text-lg font-semibold sm:text-2xl">{profile.role}</p>
+    <p class="mt-4 text-lg font-semibold sm:text-2xl">{profile.role}</p>
     <p class="mt-3 max-w-md text-ivory/75 print:text-black">{profile.intro}</p>
     <p class="mt-2 hidden text-sm print:block">{profile.email} · {profile.location} · github.com/MrSot0</p>
 
