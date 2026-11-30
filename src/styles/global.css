@@ -2,33 +2,31 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* ── Paleta "Ingeniería de precisión" ─────────────────────────
-   Claro: papel técnico · Oscuro: tinta/terminal
-   accent = verde señal (éxito, "build passing")
-   signal = ámbar (indicadores, estado)                       */
+/* ── Paleta "Marfil & Celeste" ────────────────────────────────
+   Base marfil (crema cálido) + azules profundos y celestes.
+   Oscuro (por defecto): noche azul con texto marfil.
+   Claro: papel marfil con tinta azul marino.                 */
 :root {
-  --bg: #f6f5f1;
-  --surface: #ffffff;
-  --ink: #12161c;
-  --muted: #56606c;
-  --line: #e2e0d8;
-  --accent: #0b7a53;
-  --accent-ink: #ffffff;
-  --accent-soft: #0b7a5314;
-  --signal: #9a5b0b;
-  --grid: #12161c0a;
+  --bg: #f8f5ec;          /* marfil */
+  --surface: #fffdf7;     /* marfil claro */
+  --ink: #0b1a2e;         /* azul marino */
+  --muted: #4a5b70;
+  --line: #e4ddca;
+  --accent: #1565c0;      /* azul */
+  --accent-2: #0a7ea4;    /* celeste profundo */
+  --accent-ink: #fffdf7;
+  --accent-soft: #1565c014;
 }
 .dark {
-  --bg: #0a0e13;
-  --surface: #10161d;
-  --ink: #e6edf3;
-  --muted: #8b96a3;
-  --line: #1e2731;
-  --accent: #3ddc97;
-  --accent-ink: #04120b;
-  --accent-soft: #3ddc971a;
-  --signal: #f5b14c;
-  --grid: #e6edf308;
+  --bg: #08131f;          /* noche azul */
+  --surface: #0e1e31;
+  --ink: #f5f1e6;         /* marfil */
+  --muted: #9fb3c8;
+  --line: #1b3049;
+  --accent: #4cc9f0;      /* celeste */
+  --accent-2: #3a86ff;    /* azul eléctrico */
+  --accent-ink: #061220;
+  --accent-soft: #4cc9f01a;
 }
 
 @theme inline {
@@ -38,9 +36,10 @@
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
   --color-accent-ink: var(--accent-ink);
   --color-accent-soft: var(--accent-soft);
-  --color-signal: var(--signal);
+  --color-ivory: #f5f1e6;
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Space Grotesk", "Inter", ui-sans-serif, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
@@ -49,21 +48,23 @@
 html { scroll-behavior: smooth; }
 ::selection { background: var(--accent); color: var(--accent-ink); }
 
-.bg-blueprint {
-  background-image:
-    linear-gradient(var(--grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 32px 32px;
+.text-gradient {
+  background: linear-gradient(90deg, #4cc9f0, #3a86ff);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
 }
+
+dialog::backdrop { background: rgb(4 10 20 / 0.7); backdrop-filter: blur(4px); }
+dialog[open] { animation: pop 0.2s ease-out; }
+@keyframes pop { from { opacity: 0; transform: translateY(8px) scale(0.98); } }
 
 /* ── Modo CV: al imprimir sale un currículum limpio ───────── */
 @media print {
   :root, .dark {
     --bg: #fff; --surface: #fff; --ink: #000; --muted: #333;
-    --line: #ccc; --accent: #0b7a53; --signal: #000; --grid: transparent;
+    --line: #ccc; --accent: #1565c0; --accent-2: #0a7ea4;
   }
   @page { margin: 14mm; }
   html { font-size: 12px; }
   section { break-inside: avoid-page; padding-block: 0.75rem !important; }
-  a { text-decoration: none; }
+  .text-gradient { color: #1565c0; background: none; }
 }

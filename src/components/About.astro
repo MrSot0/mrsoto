@@ -1,0 +1,53 @@
+---
+import Section from './Section.astro';
+import { profile, stats, services, experience, education } from '../data/cv';
+const pct = Math.round((education.current / education.total) * 100);
+---
+<Section id="sobre-mi" eyebrow="Conóceme" title="Sobre mí">
+  <p class="mx-auto max-w-3xl text-lg leading-relaxed text-muted">{profile.summary}</p>
+
+  <dl class="mx-auto mt-12 grid max-w-3xl grid-cols-3 gap-4 print:hidden">
+    {stats.map((s) => (
+      <div class="rounded-xl border border-line bg-surface p-5">
+        <dd class="font-display text-3xl font-bold text-accent sm:text-4xl">{s.value}</dd>
+        <dt class="mt-1 text-xs text-muted sm:text-sm">{s.label}</dt>
+      </div>
+    ))}
+  </dl>
+
+  <h3 class="mt-20 font-display text-2xl font-semibold print:hidden">Qué hago</h3>
+  <div class="mx-auto mt-6 grid max-w-5xl gap-4 sm:grid-cols-2 lg:grid-cols-4 print:hidden">
+    {services.map((s) => (
+      <article class="rounded-xl border border-line bg-surface p-6 transition hover:-translate-y-1 hover:border-accent">
+        <h4 class="font-display text-lg font-semibold text-accent">{s.title}</h4>
+        <p class="mt-2 text-sm text-muted">{s.description}</p>
+      </article>
+    ))}
+  </div>
+
+  <h3 class="mt-20 font-display text-2xl font-semibold print:mt-4">Experiencia</h3>
+  <div class="mx-auto mt-6 grid max-w-5xl gap-5 md:grid-cols-2">
+    {experience.map((job) => (
+      <article class="rounded-xl border border-line bg-surface p-7">
+        <span class="inline-block rounded-full bg-accent-soft px-3 py-1 font-mono text-xs text-accent">{job.type} · {job.period}</span>
+        <h4 class="mt-4 font-display text-xl font-semibold">{job.role}</h4>
+        <p class="text-sm text-muted">{job.company}</p>
+        <ul class="mt-4 space-y-2 text-sm text-muted">
+          {job.bullets.map((b) => <li>{b}</li>)}
+        </ul>
+      </article>
+    ))}
+  </div>
+
+  <h3 class="mt-20 font-display text-2xl font-semibold print:mt-4">Formación</h3>
+  <article class="mx-auto mt-6 max-w-xl rounded-xl border border-line bg-surface p-7">
+    <h4 class="font-display text-xl font-semibold">{education.degree}</h4>
+    <p class="text-sm text-muted">{education.school}</p>
+    <p class="mt-4 font-mono text-sm">Trimestre {education.current} de {education.total}</p>
+    <div class="mx-auto mt-3 h-2 overflow-hidden rounded-full bg-line" role="progressbar"
+      aria-valuenow={pct} aria-valuemin="0" aria-valuemax="100" aria-label="Avance de la carrera">
+      <div class="h-full rounded-full bg-gradient-to-r from-accent-2 to-accent" style={`width:${pct}%`}></div>
+    </div>
+    <p class="mt-2 font-mono text-xs text-muted">{pct}% completado</p>
+  </article>
+</Section>

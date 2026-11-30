@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { profile } from '../data/cv';
+import { profile, socials } from '../data/cv';
 
 interface Props { title: string; description?: string }
 const { title, description = profile.headline } = Astro.props;
@@ -12,7 +12,7 @@ const jsonLd = {
   name: profile.name,
   jobTitle: profile.role,
   email: `mailto:${profile.email}`,
-  sameAs: profile.links.map((l) => l.href),
+  sameAs: socials.filter((s) => s.kind !== 'email').map((s) => s.href),
   knowsAbout: ['Frontend', 'SEO', 'Google Ads', 'Inteligencia Artificial', 'TypeScript', 'Astro'],
 };
 ---
@@ -26,7 +26,7 @@ const jsonLd = {
     <meta property="og:type" content="profile" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta name="theme-color" content="#0a0e13" />
+    <meta name="theme-color" content="#08131f" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

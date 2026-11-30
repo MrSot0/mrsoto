@@ -1,32 +1,40 @@
 /* ─────────────────────────────────────────────────────────────
    Todo el contenido del portafolio/CV vive aquí.
-   Edita textos, fechas y enlaces sin tocar los componentes.
+   Edita textos, fechas, enlaces e imágenes sin tocar componentes.
+   Imágenes: colócalas en /public y referencia su ruta.
    ───────────────────────────────────────────────────────────── */
+import type { SimpleIcon } from 'simple-icons';
+import {
+  siKotlin, siJavascript, siTypescript, siPython, siHtml5, siCss,
+  siAstro, siTailwindcss, siNodedotjs, siAndroid,
+  siMysql, siPostgresql,
+  siFigma,
+  siGoogleads, siSemrush, siGooglesearchconsole, siGoogleanalytics, siGoogletagmanager, siLighthouse,
+  siGit, siGithub, siClaude,
+} from 'simple-icons';
 
-export interface Link { label: string; href: string }
-
-export interface Service {
-  code: string;
-  title: string;
-  description: string;
-  tools: string[];
-}
+export type SocialKind = 'github' | 'linkedin' | 'instagram' | 'whatsapp' | 'email';
+export interface Social { kind: SocialKind; label: string; href: string }
 
 export interface Job {
   role: string;
   company: string;
   type: 'Freelance' | 'Part-time' | 'Full-time';
   period: string;
-  current: boolean;
   bullets: string[];
 }
 
-export interface SkillGroup { label: string; items: string[] }
+export interface Tech { name: string; icon: SimpleIcon }
+export interface SkillGroup { label: string; items: Tech[] }
 
 export interface Project {
+  slug: string;
   title: string;
   category: 'Frontend' | 'SEO' | 'IA' | 'Mobile';
-  description: string;
+  image: string;
+  summary: string;
+  details: string;
+  highlights: string[];
   stack: string[];
   url?: string;
   repo?: string;
@@ -34,7 +42,10 @@ export interface Project {
 
 export const profile = {
   name: 'Mr Soto',
+  firstName: 'Mr',
+  lastName: 'Soto',
   initials: 'MS',
+  avatar: '/avatar.svg', // ← reemplaza por /avatar.jpg con tu foto
   role: 'Desarrollador Frontend · SEO · Software con IA',
   headline: 'Ingeniero Informático en formación que construye sitios rápidos, los posiciona en buscadores y los potencia con IA.',
   summary:
@@ -42,11 +53,15 @@ export const profile = {
   location: 'Tu ciudad, País',
   email: 'tucorreo@ejemplo.com',
   available: true,
-  links: [
-    { label: 'GitHub', href: 'https://github.com/MrSot0' },
-    { label: 'LinkedIn', href: 'https://linkedin.com/in/tu-usuario' },
-  ] satisfies Link[],
 };
+
+export const socials: Social[] = [
+  { kind: 'github', label: 'GitHub', href: 'https://github.com/MrSot0' },
+  { kind: 'linkedin', label: 'LinkedIn', href: 'https://linkedin.com/in/tu-usuario' },
+  { kind: 'instagram', label: 'Instagram', href: 'https://instagram.com/tu-usuario' },
+  { kind: 'whatsapp', label: 'WhatsApp', href: 'https://wa.me/00000000000' },
+  { kind: 'email', label: 'Email', href: `mailto:${profile.email}` },
+];
 
 export const stats = [
   { value: '11/12', label: 'Trimestres cursados' },
@@ -54,31 +69,11 @@ export const stats = [
   { value: '1', label: 'Año en soporte técnico' },
 ];
 
-export const services: Service[] = [
-  {
-    code: 'FE',
-    title: 'Desarrollo Frontend',
-    description: 'Sitios y landing pages rápidas, accesibles y responsive, desde el diseño en Figma hasta producción.',
-    tools: ['Astro', 'TypeScript', 'Tailwind'],
-  },
-  {
-    code: 'AI',
-    title: 'Software con IA',
-    description: 'Aplicaciones y automatizaciones que integran modelos de lenguaje para resolver problemas reales.',
-    tools: ['Python', 'APIs de LLM', 'TypeScript'],
-  },
-  {
-    code: 'SEO',
-    title: 'Auditoría SEO',
-    description: 'Auditorías técnicas y on-page: rendimiento, indexación, estructura y contenido, con un plan de acción priorizado.',
-    tools: ['Semrush', 'Search Console', 'Lighthouse'],
-  },
-  {
-    code: 'ADS',
-    title: 'Google Ads / SEM',
-    description: 'Configuración, optimización y medición de campañas de búsqueda orientadas a conversiones.',
-    tools: ['Google Ads', 'GA4', 'Tag Manager'],
-  },
+export const services = [
+  { title: 'Desarrollo Frontend', description: 'Sitios rápidos, accesibles y responsive, de Figma a producción.' },
+  { title: 'Software con IA', description: 'Apps y automatizaciones que integran modelos de lenguaje.' },
+  { title: 'Auditoría SEO', description: 'Auditorías técnicas y on-page con un plan de acción priorizado.' },
+  { title: 'Google Ads / SEM', description: 'Campañas de búsqueda medibles y orientadas a conversiones.' },
 ];
 
 export const experience: Job[] = [
@@ -87,7 +82,6 @@ export const experience: Job[] = [
     company: 'Independiente',
     type: 'Freelance',
     period: '2025 — Actual',
-    current: true,
     bullets: [
       'Desarrollo de sitios web con Astro, TypeScript y Tailwind CSS a partir de diseños en Figma.',
       'Auditorías SEO técnicas y on-page con Semrush, con informes y recomendaciones priorizadas.',
@@ -100,7 +94,6 @@ export const experience: Job[] = [
     company: 'Laboratorio de Computación · Universidad',
     type: 'Part-time',
     period: '2025 — Actual',
-    current: true,
     bullets: [
       'Mantenimiento preventivo y correctivo de equipos y software del laboratorio.',
       'Instalación y configuración de sistemas operativos y herramientas para las clases.',
@@ -112,47 +105,63 @@ export const experience: Job[] = [
 export const education = {
   degree: 'Ingeniería Informática',
   school: 'Nombre de tu Universidad',
-  period: 'En curso',
   current: 11,
   total: 12,
 };
 
+const t = (name: string, icon: SimpleIcon): Tech => ({ name, icon });
+
 export const skills: SkillGroup[] = [
-  { label: 'Lenguajes', items: ['TypeScript', 'JavaScript', 'Python', 'Kotlin', 'HTML', 'CSS'] },
-  { label: 'Frontend', items: ['Astro', 'Tailwind CSS', 'Diseño responsive', 'Accesibilidad'] },
-  { label: 'Bases de datos', items: ['MySQL', 'PostgreSQL', 'SQL'] },
-  { label: 'Diseño', items: ['Figma', 'UI / UX', 'Prototipado'] },
-  { label: 'SEO & Marketing', items: ['Semrush', 'Google Ads', 'Search Console', 'Google Analytics 4', 'Lighthouse'] },
-  { label: 'IA', items: ['Integración de LLMs', 'Prompt engineering', 'Desarrollo asistido por IA'] },
-  { label: 'Herramientas', items: ['Git', 'GitHub', 'VS Code', 'Soporte de hardware y redes'] },
+  { label: 'Lenguajes', items: [t('TypeScript', siTypescript), t('JavaScript', siJavascript), t('Python', siPython), t('Kotlin', siKotlin), t('HTML', siHtml5), t('CSS', siCss)] },
+  { label: 'Frontend & Mobile', items: [t('Astro', siAstro), t('Tailwind CSS', siTailwindcss), t('Node.js', siNodedotjs), t('Android', siAndroid)] },
+  { label: 'Bases de datos', items: [t('MySQL', siMysql), t('PostgreSQL', siPostgresql)] },
+  { label: 'Diseño', items: [t('Figma', siFigma)] },
+  { label: 'SEO & Marketing', items: [t('Semrush', siSemrush), t('Google Ads', siGoogleads), t('Search Console', siGooglesearchconsole), t('Analytics 4', siGoogleanalytics), t('Tag Manager', siGoogletagmanager), t('Lighthouse', siLighthouse)] },
+  { label: 'IA & Herramientas', items: [t('IA / LLMs', siClaude), t('Git', siGit), t('GitHub', siGithub)] },
 ];
 
 export const projects: Project[] = [
   {
+    slug: 'sitio-cliente',
     title: 'Sitio web para cliente',
     category: 'Frontend',
-    description: 'Describe el problema, tu solución y un resultado medible (p. ej. "Lighthouse 98").',
-    stack: ['Astro', 'Tailwind', 'TypeScript'],
+    image: '/projects/frontend.svg',
+    summary: 'Sitio corporativo rápido y optimizado para buscadores, construido desde un diseño en Figma.',
+    details: 'Describe aquí el contexto del cliente, el problema que tenía y cómo lo resolviste. Añade decisiones técnicas importantes y el resultado final.',
+    highlights: ['Lighthouse 95+ en todas las categorías', 'Diseño responsive desde Figma', 'SEO técnico desde el primer día'],
+    stack: ['Astro', 'TypeScript', 'Tailwind'],
     url: '#',
   },
   {
+    slug: 'auditoria-seo',
     title: 'Auditoría SEO',
     category: 'SEO',
-    description: 'Resumen de una auditoría: qué encontraste y qué mejoró tras aplicar los cambios.',
-    stack: ['Semrush', 'Search Console'],
+    image: '/projects/seo.svg',
+    summary: 'Auditoría técnica y on-page con un plan de mejoras priorizado por impacto.',
+    details: 'Explica el estado inicial del sitio, los problemas encontrados (indexación, rendimiento, contenido) y las mejoras obtenidas tras aplicar los cambios.',
+    highlights: ['Diagnóstico de indexación y rastreo', 'Optimización de Core Web Vitals', 'Informe con acciones priorizadas'],
+    stack: ['Semrush', 'Search Console', 'Lighthouse'],
   },
   {
+    slug: 'herramienta-ia',
     title: 'Herramienta con IA',
     category: 'IA',
-    description: 'Una app o automatización que usa modelos de lenguaje. Qué hace y para quién.',
-    stack: ['Python', 'LLM API'],
+    image: '/projects/ia.svg',
+    summary: 'Aplicación que usa modelos de lenguaje para automatizar una tarea repetitiva.',
+    details: 'Cuenta qué hace la herramienta, para quién es y cómo integra la IA. Menciona cuánto tiempo ahorra o qué mejora aporta.',
+    highlights: ['Integración con API de LLM', 'Automatización de flujo de trabajo', 'Interfaz simple para usuarios no técnicos'],
+    stack: ['Python', 'LLM API', 'PostgreSQL'],
     repo: '#',
   },
   {
+    slug: 'app-android',
     title: 'App Android',
     category: 'Mobile',
-    description: 'Proyecto de la carrera o personal hecho con Kotlin.',
-    stack: ['Kotlin', 'Android'],
+    image: '/projects/mobile.svg',
+    summary: 'Aplicación móvil nativa desarrollada en Kotlin como proyecto de la carrera.',
+    details: 'Describe el objetivo de la app, sus pantallas principales y lo que aprendiste construyéndola.',
+    highlights: ['Kotlin nativo', 'Persistencia de datos local', 'Interfaz con Material Design'],
+    stack: ['Kotlin', 'Android', 'MySQL'],
     repo: '#',
   },
 ];

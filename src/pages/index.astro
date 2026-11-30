@@ -2,8 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
-import Services from '../components/Services.astro';
-import Experience from '../components/Experience.astro';
+import About from '../components/About.astro';
 import Stack from '../components/Stack.astro';
 import Projects from '../components/Projects.astro';
 import Contact from '../components/Contact.astro';
@@ -11,13 +10,14 @@ import { profile } from '../data/cv';
 ---
 <Layout title={`${profile.name} — ${profile.role}`}>
   <Header />
-  <main class="mx-auto max-w-5xl px-4 sm:px-6">
+  <main>
     <Hero />
-    <Services />
-    <Experience />
-    <Stack />
-    <Projects />
-    <Contact />
+    <div class="mx-auto max-w-6xl px-4 sm:px-6"><About /></div>
+    <div class="bg-surface/40"><div class="mx-auto max-w-6xl px-4 sm:px-6"><Stack /></div></div>
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <Projects />
+      <Contact />
+    </div>
   </main>
   <footer class="border-t border-line py-8 text-center font-mono text-xs text-muted print:hidden">
     © {new Date().getFullYear()} {profile.name} · Hecho con Astro + Tailwind
