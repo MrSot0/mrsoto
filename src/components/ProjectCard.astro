@@ -1,0 +1,15 @@
+---
+import type { Project } from '../data/portfolio';
+const { title, description, tags, url, repo } = Astro.props as Project;
+---
+<article class="flex flex-col rounded-xl border border-slate-200 p-5 transition hover:-translate-y-1 hover:shadow-lg dark:border-slate-800">
+  <h3 class="text-lg font-semibold">{title}</h3>
+  <p class="mt-2 flex-1 text-sm text-slate-600 dark:text-slate-400">{description}</p>
+  <ul class="mt-4 flex flex-wrap gap-2">
+    {tags.map((t) => <li class="rounded-full bg-accent/10 px-2.5 py-0.5 text-xs text-accent">{t}</li>)}
+  </ul>
+  <div class="mt-4 flex gap-4 text-sm font-medium">
+    {url && <a href={url} class="text-accent hover:underline">Ver sitio →</a>}
+    {repo && <a href={repo} class="text-accent hover:underline">Código →</a>}
+  </div>
+</article>
