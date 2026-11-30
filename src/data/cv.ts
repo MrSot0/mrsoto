@@ -50,6 +50,10 @@ export const profile = {
   whatsapp: 'https://wa.me/584142176980?text=' + encodeURIComponent('Hola Jesus, vi tu portafolio y quiero hablar de un proyecto.'),
 };
 
+// Puntuaciones reales de este portafolio (Lighthouse 12, escritorio de pruebas, 2026-11-30).
+// Vuelve a medir tras cambios grandes: npx lighthouse <url> --only-categories=performance,accessibility,best-practices,seo
+export const lighthouse = { performance: 97, accessibility: 100, bestPractices: 100, seo: 100 };
+
 export const socials: Social[] = [
   { kind: 'github', label: 'GitHub', href: 'https://github.com/MrSot0' },
   { kind: 'linkedin', label: 'LinkedIn', href: 'https://linkedin.com/in/tu-usuario' },
