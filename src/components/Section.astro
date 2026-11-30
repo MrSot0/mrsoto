@@ -1,9 +1,9 @@
 ---
-interface Props { id: string; title: string; lead?: string; class?: string }
-const { id, title, lead, class: className = '' } = Astro.props;
+interface Props { id: string; title: string; lead?: string; class?: string; full?: boolean }
+const { id, title, lead, class: className = '', full = false } = Astro.props;
 ---
-<section id={id} class:list={['scroll-mt-16 px-4 py-24 text-center sm:px-6 sm:py-32', className]}>
-  <h2 class="reveal display text-[clamp(2.75rem,7vw,5rem)]">{title}</h2>
-  {lead && <p class="reveal mx-auto mt-4 max-w-[52ch] text-muted">{lead}</p>}
+<section id={id} class:list={['scroll-mt-16 py-24 text-center sm:py-32', !full && 'px-4 sm:px-6', className]}>
+  <h2 class="reveal display px-4 text-[clamp(2.75rem,7vw,5rem)] text-navy dark:text-ink">{title}</h2>
+  {lead && <p class="reveal mx-auto mt-4 max-w-[52ch] px-4 text-muted">{lead}</p>}
   <div class="mt-14"><slot /></div>
 </section>

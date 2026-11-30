@@ -1,6 +1,6 @@
 @import "tailwindcss";
-@import "@fontsource/anton/400.css";
-@import "@fontsource-variable/figtree";
+@import "@fontsource-variable/space-grotesk";
+@import "@fontsource-variable/jetbrains-mono";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -12,6 +12,7 @@
   --muted: #4b5b66;
   --line: #d3dee6;
   --accent: #0f6b99;
+  --tint: #e2ecf2;        /* niebla azul para bandas */
   color-scheme: light;
 }
 .dark {
@@ -21,6 +22,7 @@
   --muted: #9db0bc;
   --line: #163550;
   --accent: #5cc8f0;
+  --tint: #0a2030;
   color-scheme: dark;
 }
 
@@ -31,32 +33,40 @@
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-accent: var(--accent);
+  --color-tint: var(--tint);
+  --color-ocean: #0f6b99;
   --color-ivory: #f1f4ef;
   --color-tinta: #05141f;
   --color-navy: #003b5c;
   --color-sky: #5cc8f0;
-  --font-sans: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Anton", Impact, "Arial Narrow", sans-serif;
+  --font-sans: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
 }
 
 html { scroll-behavior: smooth; }
-body { font-feature-settings: "ss01"; }
 h1, h2, h3 { text-wrap: balance; }
 p, li { text-wrap: pretty; }
 ::selection { background: #5cc8f0; color: #05141f; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 
-.display { font-family: var(--font-display); text-transform: uppercase; line-height: .9; letter-spacing: .01em; font-weight: 400; }
+.display { font-family: var(--font-display); line-height: 1; letter-spacing: -0.035em; font-weight: 700; }
 
-/* ── 1. Entrada letra por letra con @starting-style ───────────── */
-.char {
-  display: inline-block;
-  transition: opacity .8s ease, translate .9s cubic-bezier(.2,.8,.2,1), filter .8s ease;
-  transition-delay: calc(var(--i, 0) * 45ms + 120ms);
+/* ── 1. Máquina de escribir del hero (texto real en el DOM; ver scripts/typewriter.ts) ── */
+.typer { display: grid; }
+.typer > * { grid-area: 1 / 1; }          /* el texto completo invisible reserva el espacio: sin saltos de layout */
+/* Sin JS se ve el texto completo; con JS se escribe encima */
+.typer-live { visibility: hidden; }
+.js .typer-ghost { visibility: hidden; }
+.js .typer-live { visibility: visible; }
+.caret {
+  display: inline-block; width: .55ch; height: 1em; margin-left: .08em;
+  translate: 0 .12em; background: currentColor; animation: blink 1s steps(1) infinite;
 }
-@starting-style {
-  .char { opacity: 0; translate: 0 .45em; filter: blur(10px); }
-}
+.caret-thin { width: .07em; margin-left: .06em; }
+@keyframes blink { 50% { opacity: 0; } }
+@starting-style { .typer-sub { opacity: 0; translate: 0 .5rem; } }
+.typer-sub { transition: opacity .6s ease .2s, translate .6s ease .2s; }
 
 /* ── 2. Revelado al hacer scroll con animation-timeline: view() ── */
 @keyframes reveal { from { opacity: 0; translate: 0 2.5rem; filter: blur(6px); } }
@@ -96,7 +106,8 @@ dialog { transition: opacity .25s ease, translate .25s ease; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .char, dialog { transition: none; }
+  dialog, .typer-sub { transition: none; }
+  .caret { animation: none; }
   .marquee { animation: none; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }

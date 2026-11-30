@@ -1,6 +1,5 @@
 ---
 import { getImage } from 'astro:assets';
-import SplitText from './SplitText.astro';
 import Socials from './Socials.astro';
 import { profile, projects } from '../data/cv';
 import { shot } from '../lib/shots';
@@ -15,8 +14,9 @@ const collage = await Promise.all(
   rows.map((r) => Promise.all(r.map((n) => getImage({ src: shot(n), width: 520, format: 'webp', quality: 60 })))),
 );
 const names = projects.filter((p) => p.shot).map((p) => p.title).slice(0, 6).join(', ');
+const longest = profile.typed.reduce((a, b) => (b.length > a.length ? b : a));
 ---
-<section id="inicio" class="relative isolate grid min-h-svh dark:border-b dark:border-line place-items-center overflow-hidden bg-tinta px-4 pb-20 pt-28 text-center text-ivory print:min-h-0 print:bg-white print:p-0 print:text-black">
+<section id="inicio" class="relative isolate grid min-h-svh place-items-center overflow-hidden bg-tinta px-4 pb-20 pt-28 text-center text-ivory dark:border-b dark:border-line print:min-h-0 print:bg-white print:p-0 print:text-black">
   <div class="absolute inset-0 -z-10 print:hidden" aria-hidden="true">
     <div class="absolute left-1/2 top-1/2 flex w-[180%] -translate-x-1/2 -translate-y-1/2 -rotate-[7deg] flex-col gap-4 sm:w-[140%]">
       {collage.map((row, ri) => (
@@ -30,25 +30,34 @@ const names = projects.filter((p) => p.shot).map((p) => p.title).slice(0, 6).joi
         </div>
       ))}
     </div>
-    <div class="absolute inset-0 bg-tinta/60 sm:bg-tinta/70"></div>
-    <div class="absolute inset-0 bg-[radial-gradient(ellipse_60%_55%_at_50%_50%,rgb(5_20_31/0.85),transparent)]"></div>
+    <!-- Velo azul: tinta + navy para que domine el azul de la marca -->
+    <div class="absolute inset-0 bg-gradient-to-b from-tinta/80 via-navy/70 to-tinta/90"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_60%_55%_at_50%_50%,rgb(5_20_31/0.75),transparent)]"></div>
   </div>
 
-  <div class="flex flex-col items-center">
+  <div class="flex w-full max-w-4xl flex-col items-center">
     <img src={profile.avatar} alt={`Foto de ${profile.name}`} width="176" height="176"
-      class="size-36 rounded-full border-4 border-ivory/90 object-cover sm:size-44 print:hidden" />
-    <h1 class="display mt-8 text-[clamp(3.5rem,11vw,8rem)] text-ivory print:text-black">
-      <SplitText text={profile.name} />
+      class="size-36 rounded-full border-4 border-sky/80 object-cover sm:size-44 print:hidden" />
+
+    <h1 class="typer display mt-8 text-[clamp(2.5rem,7.5vw,6rem)] print:text-black">
+      <span class="typer-ghost" aria-hidden="true">Hola, soy <span class="text-sky">{profile.name}</span><span class="caret caret-thin"></span></span>
+      <span class="typer-live" aria-hidden="true"><span data-seg="Hola, soy "></span><span class="text-sky" data-seg={profile.name}></span><span class="caret caret-thin text-sky" data-caret="h1"></span></span>
+      <span class="sr-only">Hola, soy {profile.name}</span>
     </h1>
-    <p class="mt-4 text-lg font-semibold sm:text-2xl">{profile.role}</p>
-    <p class="mt-3 max-w-md text-ivory/75 print:text-black">{profile.intro}</p>
+
+    <p class="typer typer-sub mt-5 font-mono text-base text-ivory/90 sm:text-xl print:hidden">
+      <span class="typer-ghost" aria-hidden="true"><span class="text-sky">&gt;</span> {longest}<span class="caret"></span></span>
+      <span class="typer-live" aria-hidden="true"><span class="text-sky">&gt;</span> <span data-rotate={JSON.stringify(profile.typed)}></span><span class="caret hidden" data-caret="sub"></span></span>
+      <span class="sr-only">{profile.role}</span>
+    </p>
+    <p class="mt-2 hidden text-lg font-semibold print:block">{profile.role}</p>
+
+    <p class="mt-6 max-w-md text-ivory/75 print:text-black">{profile.intro}</p>
     <p class="mt-2 hidden text-sm print:block">{profile.email} · {profile.location} · github.com/MrSot0</p>
 
-    <div class="mt-10 flex flex-wrap justify-center gap-3 print:hidden">
-      <a href="#proyectos" class="rounded-md bg-sky px-6 py-3 font-semibold text-tinta transition hover:bg-ivory">Ver proyectos</a>
-    </div>
+    <a href="#proyectos" class="mt-10 rounded-md bg-sky px-6 py-3 font-semibold text-tinta transition hover:bg-ivory print:hidden">Ver proyectos</a>
     <Socials class="mt-8 print:hidden" />
   </div>
 
-  <p class="absolute bottom-5 inset-x-4 text-xs text-ivory/55 print:hidden">De fondo, proyectos reales: {names}…</p>
+  <p class="absolute inset-x-4 bottom-5 font-mono text-xs text-ivory/55 print:hidden">// de fondo, proyectos reales: {names}…</p>
 </section>

@@ -1,15 +1,15 @@
 ---
 import { stack } from '../data/cv';
 ---
-<section id="stack" class="scroll-mt-16 border-y border-line px-4 py-16 text-center sm:px-6">
+<section id="stack" class="scroll-mt-16 bg-ocean px-4 py-16 text-center text-ivory sm:px-6 dark:bg-navy">
   <h2 class="reveal display text-3xl sm:text-4xl">Stack</h2>
   <ul class="mx-auto mt-10 flex max-w-5xl flex-wrap justify-center gap-x-6 gap-y-7 sm:gap-x-10">
     {stack.map(({ name, icon }) => (
       <li class="reveal group flex w-20 flex-col items-center gap-2" style={`--brand:#${icon.hex}`}>
-        <svg viewBox="0 0 24 24" class:list={[name === 'MySQL' ? 'size-10 -my-1' : 'size-8', 'fill-muted transition duration-300 group-hover:-translate-y-1 group-hover:fill-[var(--brand)] dark:group-hover:fill-ink']} aria-hidden="true">
+        <svg viewBox="0 0 24 24" class:list={[name === 'MySQL' ? 'size-10 -my-1' : 'size-8', 'fill-ivory/75 transition duration-300 group-hover:-translate-y-1 group-hover:fill-ivory']} aria-hidden="true">
           <path d={icon.path} />
         </svg>
-        <span class="whitespace-nowrap text-xs font-medium text-muted transition group-hover:text-ink">{name}</span>
+        <span class="whitespace-nowrap font-mono text-[11px] text-ivory/90 transition group-hover:text-ivory">{name}</span>
       </li>
     ))}
   </ul>

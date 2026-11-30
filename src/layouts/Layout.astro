@@ -29,6 +29,7 @@ const jsonLd = {
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     <script is:inline>
       // Tema: elección guardada o preferencia del sistema. Sin parpadeo.
+      document.documentElement.classList.add('js');
       (() => {
         let t = null;
         try { t = localStorage.getItem('theme'); } catch {}
@@ -41,6 +42,7 @@ const jsonLd = {
     <script>
       import '../scripts/theme.js';
       import '../scripts/nav.ts';
+      import '../scripts/typewriter.ts';
     </script>
   </body>
 </html>

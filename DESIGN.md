@@ -30,16 +30,18 @@ lime `#7BA80E` → celeste `#5CC8F0`.
 El hero es siempre oscuro (tinta) para que el collage y el nombre se lean en ambos temas.
 
 ## Tipografía
-- Display: **Anton** 400, mayúsculas, `line-height: .9`, `letter-spacing: .01em`.
-- Texto: **Figtree Variable** 400–700. `text-wrap: balance` en títulos, `pretty` en párrafos.
-- Escala: hero `clamp(4.5rem, 16vw, 13rem)`, sección `clamp(2.75rem, 7vw, 5rem)`.
+- Display y texto: **Space Grotesk** 700/400, `letter-spacing: -0.035em` en títulos.
+- Mono: **JetBrains Mono** para la máquina de escribir, etiquetas y el logo `jesus.soto_`.
+- `text-wrap: balance` en títulos, `pretty` en párrafos.
+- Escala: hero `clamp(2.5rem, 7.5vw, 6rem)`, sección `clamp(2.75rem, 7vw, 5rem)`.
 
 ## Forma
 - Radio: 6px (pequeño y preciso). Sin sombras decorativas; profundidad con capas de imagen.
-- Tarjetas de proyecto **cuadradas** (1:1), imagen a sangre con título encima.
+- Proyectos: filas horizontales a todo el ancho; captura a la izquierda, panel azul (navy/océano alternos) a la derecha.
+- El azul domina: header al hacer scroll, banda del stack, paneles de proyectos, contacto y footer en navy/océano; Trayectoria en niebla azul.
 
 ## Movimiento (CSS moderno)
-- Nombre del hero: letras que entran con `@starting-style` y retraso escalonado (`--i`).
+- Hero: máquina de escribir "Hola, soy Jesus Soto" y frases rotativas (texto real en el DOM, sin saltos de layout).
 - Títulos y bloques: `animation-timeline: view()` (revelado al hacer scroll).
 - Frase de "Sobre mí": la tinta se rellena con el scroll (`background-clip: text` + view timeline).
 - Proyecto → modal: View Transitions API (la imagen viaja de la tarjeta al modal).
