@@ -1,44 +1,25 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
-import ProjectCard from '../components/ProjectCard.astro';
-import { profile, skills, projects } from '../data/portfolio';
+import Hero from '../components/Hero.astro';
+import Services from '../components/Services.astro';
+import Experience from '../components/Experience.astro';
+import Stack from '../components/Stack.astro';
+import Projects from '../components/Projects.astro';
+import Contact from '../components/Contact.astro';
+import { profile } from '../data/cv';
 ---
-<Layout title={`${profile.name} · ${profile.role}`} description={profile.tagline}>
+<Layout title={`${profile.name} — ${profile.role}`}>
   <Header />
-  <main class="mx-auto max-w-4xl px-6">
-    <section class="py-24 sm:py-32">
-      <p class="text-sm font-medium text-accent">Hola, soy</p>
-      <h1 class="mt-2 text-4xl font-bold tracking-tight sm:text-6xl">{profile.name}</h1>
-      <p class="mt-2 text-xl text-slate-500 dark:text-slate-400">{profile.role}</p>
-      <p class="mt-6 max-w-xl text-lg">{profile.tagline}</p>
-      <a href="#proyectos" class="mt-8 inline-block rounded-lg bg-accent px-5 py-2.5 font-medium text-white hover:opacity-90">Ver proyectos</a>
-    </section>
-
-    <section id="sobre-mi" class="scroll-mt-20 py-16">
-      <h2 class="text-2xl font-bold">Sobre mí</h2>
-      <p class="mt-4 max-w-2xl text-slate-600 dark:text-slate-400">{profile.about}</p>
-      <ul class="mt-6 flex flex-wrap gap-2">
-        {skills.map((s) => <li class="rounded-md border border-slate-200 px-3 py-1 text-sm dark:border-slate-800">{s}</li>)}
-      </ul>
-    </section>
-
-    <section id="proyectos" class="scroll-mt-20 py-16">
-      <h2 class="text-2xl font-bold">Proyectos</h2>
-      <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {projects.map((p) => <ProjectCard {...p} />)}
-      </div>
-    </section>
-
-    <section id="contacto" class="scroll-mt-20 py-16">
-      <h2 class="text-2xl font-bold">Contacto</h2>
-      <p class="mt-4">¿Hablamos? Escríbeme a <a class="text-accent hover:underline" href={`mailto:${profile.email}`}>{profile.email}</a></p>
-      <ul class="mt-4 flex gap-5">
-        {profile.links.map((l) => <li><a class="hover:text-accent" href={l.href} target="_blank" rel="noopener">{l.label}</a></li>)}
-      </ul>
-    </section>
+  <main class="mx-auto max-w-5xl px-4 sm:px-6">
+    <Hero />
+    <Services />
+    <Experience />
+    <Stack />
+    <Projects />
+    <Contact />
   </main>
-  <footer class="border-t border-slate-200 py-8 text-center text-sm text-slate-500 dark:border-slate-800">
-    © {new Date().getFullYear()} {profile.name}
+  <footer class="border-t border-line py-8 text-center font-mono text-xs text-muted print:hidden">
+    © {new Date().getFullYear()} {profile.name} · Hecho con Astro + Tailwind
   </footer>
 </Layout>

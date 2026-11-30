@@ -1,29 +1,51 @@
 ---
 import '../styles/global.css';
+import { profile } from '../data/cv';
 
 interface Props { title: string; description?: string }
-const { title, description = 'Portafolio personal' } = Astro.props;
+const { title, description = profile.headline } = Astro.props;
+
+// Datos estructurados (schema.org) — buen SEO para tu propio sitio.
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  jobTitle: profile.role,
+  email: `mailto:${profile.email}`,
+  sameAs: profile.links.map((l) => l.href),
+  knowsAbout: ['Frontend', 'SEO', 'Google Ads', 'Inteligencia Artificial', 'TypeScript', 'Astro'],
+};
 ---
 <!doctype html>
 <html lang="es">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={description} />
     <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta name="theme-color" content="#0a0e13" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
+    />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     <script is:inline>
-      // Evita parpadeo: aplica el tema antes de pintar.
+      // Oscuro por defecto; respeta la elección guardada. Sin parpadeo.
       try {
-        const t = localStorage.getItem('theme');
-        if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches))
-          document.documentElement.classList.add('dark');
-      } catch {}
+        if (localStorage.getItem('theme') !== 'light') document.documentElement.classList.add('dark');
+      } catch { document.documentElement.classList.add('dark'); }
     </script>
   </head>
-  <body class="bg-white font-sans text-slate-800 antialiased dark:bg-slate-950 dark:text-slate-200">
+  <body class="bg-bg font-sans text-ink antialiased">
     <slot />
     <script>
       import '../scripts/theme.js';
+      import '../scripts/nav.ts';
     </script>
   </body>
 </html>
