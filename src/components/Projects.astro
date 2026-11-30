@@ -15,11 +15,11 @@ const items = await Promise.all(
 const host = (u: string) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
 ---
 <Section id="proyectos" full title="Proyectos" lead="Sitios y apps que he diseñado y desarrollado para empresas, instituciones y marcas del Zulia.">
-  <ul class="flex flex-col print:hidden">
+  <ul class="flex flex-col border-t border-line print:hidden">
     {items.map((p, i) => (
       <li class="reveal">
         <button type="button" data-open={p.slug} aria-haspopup="dialog" aria-labelledby={`c-${p.slug}`} aria-describedby={`d-${p.slug}`}
-          class:list={['group flex w-full flex-col text-center text-ivory md:flex-row', i % 2 ? 'bg-ocean dark:bg-[#0b3f5f]' : 'bg-navy']}>
+          class:list={['group flex w-full flex-col border-b border-line text-center text-ink md:flex-row', i % 2 ? 'bg-bg' : 'bg-surface']}>
           <div class="relative overflow-hidden md:w-1/2 md:shrink-0">
             {p.card ? (
               <img data-media src={p.card.src} alt="" width="800" height="500" loading="lazy" decoding="async"
@@ -31,11 +31,11 @@ const host = (u: string) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
             )}
           </div>
           <div class="flex flex-1 flex-col items-center justify-center px-6 py-12 sm:px-12">
-            <span aria-hidden="true" class:list={['font-mono text-xs', i % 2 ? 'text-ivory/90' : 'text-sky']}>{String(i + 1).padStart(2, '0')} / {p.kind}{p.badge && ` · ${p.badge}`}</span>
-            <span id={`c-${p.slug}`} class="display mt-3 text-[clamp(2.25rem,4.5vw,3.75rem)] transition group-hover:text-sky">{p.title}</span>
-            <span id={`d-${p.slug}`} class="mt-4 max-w-[40ch] text-lg text-ivory/90">{p.summary}</span>
-            <span aria-hidden="true" class="mt-5 font-mono text-xs text-ivory/90">{p.stack.join(' · ')}</span>
-            <span aria-hidden="true" class="mt-7 inline-flex items-center gap-2 rounded-md border border-ivory/30 px-4 py-2 text-sm font-semibold transition group-hover:border-sky group-hover:bg-sky group-hover:text-tinta">
+            <span aria-hidden="true" class="font-mono text-xs font-semibold text-accent">{String(i + 1).padStart(2, '0')} / {p.kind}{p.badge && ` · ${p.badge}`}</span>
+            <span id={`c-${p.slug}`} class="display mt-3 text-[clamp(2.25rem,4.5vw,3.75rem)] text-navy transition group-hover:text-accent dark:text-ink">{p.title}</span>
+            <span id={`d-${p.slug}`} class="mt-4 max-w-[40ch] text-lg text-muted">{p.summary}</span>
+            <span aria-hidden="true" class="mt-5 font-mono text-xs text-muted">{p.stack.join(' · ')}</span>
+            <span aria-hidden="true" class="mt-7 inline-flex items-center gap-2 rounded-md border border-accent px-4 py-2 text-sm font-semibold text-accent transition group-hover:bg-accent group-hover:text-bg">
               Ver detalles
               <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </span>

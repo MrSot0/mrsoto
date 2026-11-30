@@ -1,6 +1,12 @@
 // Header al hacer scroll, sección activa, modales con View Transitions y "Descargar CV".
 const header = document.getElementById('site-header');
-const onScroll = () => header?.toggleAttribute('data-scrolled', window.scrollY > window.innerHeight * 0.85);
+const toTop = document.getElementById('to-top');
+const onScroll = () => {
+  const past = window.scrollY > window.innerHeight * 0.85;
+  header?.toggleAttribute('data-scrolled', past);
+  toTop?.toggleAttribute('data-hidden', !past);
+  toTop?.setAttribute('tabindex', past ? '0' : '-1');
+};
 onScroll();
 window.addEventListener('scroll', onScroll, { passive: true });
 
@@ -79,3 +85,32 @@ document.querySelectorAll<HTMLAnchorElement>('details nav a').forEach((a) =>
   a.addEventListener('click', () => a.closest('details')?.removeAttribute('open')),
 );
 document.querySelectorAll<HTMLButtonElement>('[data-print]').forEach((b) => b.addEventListener('click', () => window.print()));
+
+// Formulario de contacto: envío con fetch a FormSubmit; sin JS funciona como POST normal.
+const form = document.getElementById('contact-form') as HTMLFormElement | null;
+form?.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const status = form.querySelector<HTMLElement>('[data-status]')!;
+  const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+  const say = (msg: string, ok: boolean) => {
+    status.textContent = msg;
+    status.className = `min-h-6 text-sm font-medium ${ok ? 'text-accent' : 'text-red-600 dark:text-red-400'}`;
+  };
+  button.disabled = true;
+  say('Enviando…', true);
+  try {
+    const res = await fetch(form.dataset.endpoint!, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(Object.fromEntries(new FormData(form))),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || String(data.success) !== 'true') throw new Error(data.message || 'Error');
+    form.reset();
+    say('¡Gracias! Tu mensaje llegó. Te respondo pronto.', true);
+  } catch {
+    say('No se pudo enviar. Escríbeme por WhatsApp o a mi correo.', false);
+  } finally {
+    button.disabled = false;
+  }
+});

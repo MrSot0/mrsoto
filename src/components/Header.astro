@@ -2,17 +2,19 @@
 import { profile } from '../data/cv';
 const nav = [
   { href: '#sobre-mi', label: 'Sobre mí' },
+  { href: '#trayectoria', label: 'Trayectoria' },
+  { href: '#estudios', label: 'Estudios' },
   { href: '#stack', label: 'Stack' },
   { href: '#proyectos', label: 'Proyectos' },
   { href: '#contacto', label: 'Contacto' },
 ];
 ---
 <header id="site-header"
-  class="fixed inset-x-0 top-0 z-30 text-ivory transition-[background-color,color,border-color] duration-300 border-b border-transparent data-[scrolled]:border-sky/20 data-[scrolled]:bg-navy/95 data-[scrolled]:backdrop-blur-md print:hidden">
+  class="fixed inset-x-0 top-0 z-30 text-ivory transition-[background-color,color,border-color] duration-300 border-b border-transparent data-[scrolled]:border-line data-[scrolled]:bg-surface/90 data-[scrolled]:text-ink data-[scrolled]:backdrop-blur-md print:hidden">
   <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-    <a href="#inicio" class="font-mono text-lg font-semibold">jesus<span class="text-sky">.</span>soto<span class="text-sky">_</span></a>
+    <a href="#inicio" class="font-mono text-lg font-semibold">jesus<span class="text-sky [[data-scrolled]_&]:text-accent">.</span>soto<span class="text-sky [[data-scrolled]_&]:text-accent">_</span></a>
 
-    <nav aria-label="Principal" class="hidden items-center gap-7 text-sm font-medium md:flex">
+    <nav aria-label="Principal" class="hidden items-center gap-6 text-sm font-medium lg:flex">
       {nav.map((n) => (
         <a data-nav href={n.href} class="relative py-3 opacity-80 transition hover:opacity-100 aria-[current]:opacity-100 after:absolute after:inset-x-0 after:bottom-2 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform aria-[current]:after:scale-x-100">{n.label}</a>
       ))}
@@ -27,7 +29,7 @@ const nav = [
       <button data-print type="button" class="hidden rounded-md border border-current/30 px-3.5 py-2.5 text-sm font-semibold hover:border-current sm:block">
         Descargar CV
       </button>
-      <details class="relative md:hidden">
+      <details class="relative lg:hidden">
         <summary class="grid size-11 cursor-pointer list-none place-items-center rounded-md [&::-webkit-details-marker]:hidden" aria-label="Abrir menú">
           <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
         </summary>

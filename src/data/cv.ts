@@ -12,7 +12,7 @@ import {
 export type SocialKind = 'github' | 'linkedin' | 'instagram' | 'whatsapp' | 'email';
 export interface Social { kind: SocialKind; label: string; href: string }
 
-export interface Job { role: string; org: string; type: string; period: string; bullets: string[] }
+export interface Job { role: string; org: string; type: string; period: string; icon: 'code' | 'support'; bullets: string[]; tags: string[] }
 export interface Tech { name: string; icon: SimpleIcon }
 
 export interface Project {
@@ -45,14 +45,17 @@ export const profile = {
     'Diseño y desarrollo sitios que cargan rápido, aparecen en Google y resuelven un problema concreto del negocio. Lo hago desde mi estudio, Marfil Labs, mientras termino Ingeniería Informática.',
   studio: { name: 'Marfil Labs', href: 'https://marfil-labs.com' },
   location: 'Zulia, Venezuela',
-  email: 'tucorreo@ejemplo.com',
+  email: 'mrsoto.dev@gmail.com',
+  phone: '0414-217-6980',
+  phoneIntl: '+584142176980',
+  whatsapp: 'https://wa.me/584142176980?text=' + encodeURIComponent('Hola Jesus, vi tu portafolio y quiero hablar de un proyecto.'),
 };
 
 export const socials: Social[] = [
   { kind: 'github', label: 'GitHub', href: 'https://github.com/MrSot0' },
   { kind: 'linkedin', label: 'LinkedIn', href: 'https://linkedin.com/in/tu-usuario' },
   { kind: 'instagram', label: 'Instagram', href: 'https://instagram.com/tu-usuario' },
-  { kind: 'whatsapp', label: 'WhatsApp', href: 'https://wa.me/00000000000' },
+  { kind: 'whatsapp', label: 'WhatsApp', href: 'https://wa.me/584142176980' },
   { kind: 'email', label: 'Correo', href: `mailto:${profile.email}` },
 ];
 
@@ -69,6 +72,8 @@ export const experience: Job[] = [
     org: 'Marfil Labs',
     type: 'Freelance',
     period: '2025 — hoy',
+    icon: 'code',
+    tags: ['Marfil Labs', 'SHIWCA', 'BLUD', 'FCV-LUZ', 'Implanmed', 'Holy Mochi', 'Alcamunero'],
     bullets: [
       'Sitios para empresas e instituciones del Zulia: SHIWCA, Implanmed, FCV-LUZ, BLUD.',
       'Auditorías SEO técnicas y on-page con Semrush y Search Console.',
@@ -80,6 +85,8 @@ export const experience: Job[] = [
     org: 'Laboratorio de computación · Universidad',
     type: 'Medio tiempo',
     period: '2025 — hoy',
+    icon: 'support',
+    tags: ['Hardware', 'Sistemas operativos', 'Redes', 'Atención a usuarios'],
     bullets: [
       'Mantenimiento de equipos y software del laboratorio.',
       'Instalación y configuración de sistemas para las clases.',
@@ -88,7 +95,17 @@ export const experience: Job[] = [
   },
 ];
 
-export const education = { degree: 'Ingeniería Informática', school: 'Nombre de tu universidad', current: 11, total: 12 };
+export const education = {
+  degree: 'Ingeniería Informática',
+  school: 'Nombre de tu universidad', // ← pon el nombre real
+  current: 11,
+  total: 12,
+  status: 'En curso · último año',
+};
+
+// Cursos y certificaciones. Añade los tuyos; la lista solo se muestra si tiene elementos.
+// Ejemplo: { title: 'Google Ads Search', org: 'Google Skillshop', year: '2025' }
+export const courses: { title: string; org: string; year: string }[] = [];
 
 const t = (name: string, icon: SimpleIcon): Tech => ({ name, icon });
 export const stack: Tech[] = [
