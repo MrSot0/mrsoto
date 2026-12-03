@@ -9,36 +9,43 @@
 .sheet{width:148mm;height:210mm}
 .sheet>section{flex:none}
 
-.hero{height:74mm;padding-top:7mm}
+.hero{height:79mm;padding-top:7mm}
 .hero .bar{padding-bottom:2.2mm}
 .logo{font-size:11.5pt}
 .hero .bar .label{font-size:7.5pt}
-.hero h1{font-size:40pt;margin-top:4.5mm}
-.hero .sub{font-size:10pt;width:53mm;margin-top:4mm}
+.hero h1{font-size:38pt;margin-top:4mm}
+.hero .sub{font-size:9.5pt;width:62mm;margin-top:3.5mm}
 .win .wbar{height:4mm;padding:0 1.8mm;font-size:6.5pt}
-.w1{width:58mm;left:82mm;top:38mm;transform:rotate(-3deg);z-index:2}
-.w2{width:38mm;left:66mm;top:53mm;transform:rotate(2.5deg);z-index:3;box-shadow:0 0 0 .8mm var(--tinta)}
+.w1{width:56mm;left:80mm;top:42mm;transform:rotate(-3deg);z-index:2}
+.mob{z-index:3;width:19mm;height:38mm;left:121mm;top:33mm;transform:rotate(5deg);box-shadow:0 0 0 .8mm var(--tinta);padding:1mm;border-radius:3.6mm}
+.mob .screen{border-radius:2.7mm}
+.mob .tagm{bottom:-3.4mm;font-size:6.5pt;padding:.4mm 1.2mm}
+.caption{font-family:"SG";font-weight:400;font-size:7pt;width:66mm;margin-top:3mm;line-height:1.35}
+.caption .label{color:var(--sky);font-size:6.8pt;margin-right:1.2mm}
+.hero{--tw:34mm;--cg:2.6mm}
 
-.main{padding-top:9mm;flex:1 0 auto !important}
+.main{padding-top:7mm;flex:1 0 auto !important}
 .head{padding-top:1.8mm}
 .head .label{font-size:7.5pt}
 .head .t{font-size:10pt}
 .list{margin-top:1.5mm}
-.row{display:grid;grid-template-columns:52mm 1fr;align-items:baseline;gap:3mm;padding:1.35mm 0;border-top:.25mm solid var(--line)}
+.row{display:grid;grid-template-columns:46mm 1fr;align-items:baseline;gap:3mm;padding:1.5mm 0;border-top:.25mm solid var(--line)}
 .row:first-child{border-top:0}
 .row h3{font-size:9.5pt;font-weight:700;letter-spacing:-.01em;display:flex;gap:1.8mm;align-items:baseline;line-height:1.15}
-.row h3 .num{font-size:7.5pt}
+.row h3 .ico{width:4.2mm;height:4.2mm;align-self:center;flex:none}
 .row p{font-size:8.5pt;color:var(--muted);line-height:1.25}
 
-.process{margin-top:3mm}
-.steps{margin-top:1.8mm;display:flex;justify-content:space-between}
+.process{margin-top:2.6mm;padding-top:2mm;border-top:.3mm solid var(--tinta);display:flex;align-items:baseline;gap:4mm}
+.process>.label{font-size:7.5pt;color:var(--oceano)}
+.steps{flex:1;display:flex;justify-content:space-between}
 .steps::before{display:none}
 .step{display:flex;gap:1.2mm;align-items:baseline;white-space:nowrap}
-.step .dot{display:inline;border:0;background:none !important;color:var(--oceano) !important;font-size:7.5pt;width:auto;height:auto}
-.step b{font-size:8.3pt}
+.step .dot{display:inline;border:0;background:none !important;color:var(--oceano) !important;font-size:7pt;width:auto;height:auto}
+.step b{font-size:8pt}
 
 .proof{margin-top:4mm;padding-top:3mm;padding-bottom:3mm}
 .proof .head{border-top:0;padding-top:0}
+.proof .grid{align-items:start}
 .proof .head .t{font-size:8.5pt;font-weight:500;color:var(--muted)}
 .proof .grid{grid-template-columns:1.65fr 1fr;column-gap:4mm;margin-top:1.8mm}
 .proof .k{font-size:7pt;color:var(--navy);margin-bottom:1.2mm}
@@ -48,7 +55,7 @@
 .ctr .n{font-size:15pt}
 .ctr p{font-size:7.5pt;margin-top:.8mm}
 
-.cta{padding-top:5mm;padding-bottom:6mm;gap:5mm;align-items:center}
+.cta{padding-top:4.5mm;padding-bottom:5.5mm;gap:5mm;align-items:center}
 .qr{width:30mm;height:30mm}
 .cta .txt{flex:1}
 .cta h2{font-size:13pt}
@@ -65,25 +72,28 @@
 <body>
 <div class="sheet">
   <section class="hero px">
+    <div class="bg"><div class="collage" data-rows="5" data-per="6" data-start="3"></div><div class="veil"></div></div>
     <div class="cols"></div>
     <div class="bar"><div class="logo">jesus<b>.</b>soto<b>_</b></div><div class="label">Jesús Soto · Desarrollador full stack</div></div>
     <h1>Tu negocio,<br><em>en Google.</em></h1>
-    <p class="sub">Diseño, programo y posiciono <strong>sitios web a la medida</strong> para negocios del Zulia.</p>
+    <p class="sub">Diseño, programo y posiciono <strong>sitios web y tiendas en línea</strong> para negocios del Zulia.</p>
+    <p class="caption"><span class="label">Al fondo</span>Marfil Labs, SHIWCA, BLUD, FCV-LUZ, Implanmed, Holy Mochi, Alcamunero, DropGames y Test de empanadas.</p>
     <figure class="win w1"><div class="wbar"><span>SHIWCA</span><span>sitio corporativo</span></div><img src="assets/shiwca-0.jpg" alt=""></figure>
-    <figure class="win w2"><div class="wbar"><span>Holy Mochi</span><span>catálogo</span></div><img src="assets/holy-mochi-0.jpg" alt=""></figure>
+    <figure class="mob"><div class="screen"><img src="assets/holy-mochi-1.jpg" alt=""></div><span class="tagm">Holy Mochi · catálogo</span></figure>
   </section>
 
   <section class="main px">
     <div class="head"><span class="label">Servicios</span><span class="t">Lo que hago por tu negocio</span></div>
     <div class="list">
-      <div class="row"><h3><span class="num">01</span>Sitio web, landing o catálogo</h3><p>A tu medida, con cotización por WhatsApp.</p></div>
-      <div class="row"><h3><span class="num">02</span>SEO</h3><p>Para que te encuentren cuando te buscan.</p></div>
-      <div class="row"><h3><span class="num">03</span>Campañas de Google Ads</h3><p>Anuncios que llevan gente a tu WhatsApp.</p></div>
-      <div class="row"><h3><span class="num">04</span>Automatizaciones con IA</h3><p>Menos tareas repetitivas en tu negocio.</p></div>
+      <div class="row"><h3><i class="ico" data-icon="web"></i>Sitio web o landing</h3><p>Presenta tu negocio y recibe contactos.</p></div>
+      <div class="row"><h3><i class="ico" data-icon="store"></i>Tienda en línea</h3><p>Catálogo, carrito y pedidos por WhatsApp.</p></div>
+      <div class="row"><h3><i class="ico" data-icon="seo"></i>SEO</h3><p>Para que te encuentren cuando te buscan.</p></div>
+      <div class="row"><h3><i class="ico" data-icon="ads"></i>Google Ads</h3><p>Anuncios que llevan gente a tu WhatsApp.</p></div>
+      <div class="row"><h3><i class="ico" data-icon="ai"></i>Automatiza con IA</h3><p>Menos tareas repetitivas en tu negocio.</p></div>
     </div>
 
     <div class="process">
-      <div class="head"><span class="label">Proceso</span><span class="t">Cuatro pasos, sin enredos</span></div>
+      <span class="label">Proceso</span>
       <div class="steps">
         <div class="step"><div class="dot">01</div><b>Hablamos</b></div>
         <div class="step"><div class="dot">02</div><b>Diseño en Figma</b></div>
@@ -94,22 +104,15 @@
   </section>
 
   <section class="proof px">
-    <div class="head"><span class="label">Caso real</span><span class="t">SHIWCA, ingeniería hidráulica</span></div>
+    <div class="head"><span class="label">Caso real</span><span class="t">SHIWCA · PageSpeed en móvil y Google Ads</span></div>
     <div class="grid">
-      <div>
-        <div class="label k">PageSpeed en móvil</div>
-        <div class="scores">
-          <div class="score"><div class="n">96</div><div class="l">Rendimiento</div></div>
-          <div class="score"><div class="n">100</div><div class="l">Accesibilidad</div></div>
-          <div class="score"><div class="n">100</div><div class="l">Buenas prácticas</div></div>
-          <div class="score"><div class="n">100</div><div class="l">SEO</div></div>
-        </div>
+      <div class="scores">
+        <div class="score"><div class="n">96</div><div class="l">Rendimiento</div></div>
+        <div class="score"><div class="n">100</div><div class="l">Accesibilidad</div></div>
+        <div class="score"><div class="n">100</div><div class="l">Buenas prácticas</div></div>
+        <div class="score"><div class="n">100</div><div class="l">SEO</div></div>
       </div>
-      <div class="ctr">
-        <div class="label k">Google Ads</div>
-        <div class="n">9,35 %</div>
-        <p>de quienes vieron el anuncio <strong>hicieron clic</strong> (CTR).</p>
-      </div>
+      <div class="ctr"><div class="n">9,35 %</div><p>de quienes vieron el anuncio <strong>hicieron clic</strong> (CTR).</p></div>
     </div>
   </section>
 
@@ -123,5 +126,7 @@
     </div>
   </section>
 </div>
+<script src="assets/icons.js"></script>
+<script src="assets/collage.js"></script>
 </body>
 </html>

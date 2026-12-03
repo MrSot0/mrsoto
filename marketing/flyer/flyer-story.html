@@ -12,7 +12,7 @@ html{zoom:1.36073}
 .sheet{width:210mm;height:373.3mm}
 .sheet>section{flex:none}
 
-.hero{height:166mm;padding-top:32mm}
+.hero{height:204mm;padding-top:32mm}
 .hero .bar{padding-bottom:3mm}
 .logo{font-size:17pt}
 .hero .bar .label{font-size:12pt}
@@ -20,15 +20,27 @@ html{zoom:1.36073}
 .hero .sub{font-size:16pt;width:150mm;margin-top:6mm}
 .win .wbar{height:6.4mm;padding:0 2.6mm;font-size:10pt}
 .w1{width:104mm;left:92mm;top:114mm;transform:rotate(-3deg);z-index:2}
-.w2{width:70mm;left:24mm;top:126mm;transform:rotate(2.5deg);z-index:3;box-shadow:0 0 0 1.2mm var(--tinta)}
+.mob{z-index:3;width:38mm;height:76mm;left:20mm;top:136mm;transform:rotate(-4deg);box-shadow:0 0 0 1.2mm var(--tinta)}
+.mob .tagm{bottom:-5.4mm;font-size:10pt;padding:.6mm 1.8mm}
+.w1{left:70mm !important;width:120mm !important;top:140mm !important}
+.caption{font-family:"SG";font-weight:400;font-size:13pt;margin-top:4mm}
+.caption .label{color:var(--sky);font-size:12pt;margin-right:2mm}
+.hero{--tw:62mm;--cg:5mm}
+.who{font-size:14pt;color:var(--on-dark);margin-top:5mm}
+.who b{color:var(--marfil)}
 
-.svcs{padding-top:20mm}
-.svcs .row{display:grid;grid-template-columns:auto 1fr;column-gap:3mm;padding:2mm 0;border-top:.3mm solid var(--line)}
-.svcs .num{font-size:12pt;grid-row:span 2}
+.svcs{padding-top:26mm;flex:1 0 auto !important}
+.tiles{grid-template-columns:1fr 1fr}
+.tile{display:flex;gap:3mm;align-items:center;padding:3.4mm 3mm 3.4mm 0;font-weight:700;font-size:15pt;letter-spacing:-.015em;line-height:1.15}
+.tile:nth-child(even){padding-left:4mm}
+.tile .ico{width:7.5mm;height:7.5mm;flex:none}
+.tile.go{padding-left:4mm;font-weight:500}
+.svcs .row{display:grid;grid-template-columns:7mm 1fr;column-gap:4mm;padding:2mm 0;border-top:.3mm solid var(--line)}
+.svcs .ico{width:7mm;height:7mm;grid-row:span 2;margin-top:.6mm}
 .svcs h3{font-size:16pt;font-weight:700;letter-spacing:-.015em;line-height:1.15}
 .svcs p{font-size:14pt;color:var(--muted);line-height:1.25;margin-top:.6mm}
 
-.proof{margin-top:3mm;padding-top:4.4mm;padding-bottom:5mm;display:grid;grid-template-columns:auto 1fr;column-gap:7mm;row-gap:1.4mm;align-items:baseline}
+.proof{margin-top:0;padding-top:4.4mm;padding-bottom:5mm;display:grid;grid-template-columns:auto 1fr;column-gap:7mm;row-gap:1.4mm;align-items:baseline}
 .proof .k{grid-column:1/-1;font-size:12pt;color:var(--oceano)}
 .proof .it{font-size:14pt;color:var(--muted)}
 .proof .it b{font-size:20pt;font-weight:700;color:var(--navy);letter-spacing:-.03em;margin-right:1.4mm}
@@ -44,19 +56,25 @@ html{zoom:1.36073}
 <body>
 <div class="sheet">
   <section class="hero px">
+    <div class="bg"><div class="collage" data-rows="8" data-per="5" data-start="2"></div><div class="veil"></div></div>
     <div class="cols"></div>
     <div class="bar"><div class="logo">jesus<b>.</b>soto<b>_</b></div><div class="label">Desarrollo web · Zulia</div></div>
     <h1>Tu negocio,<br><em>en Google.</em></h1>
-    <p class="sub">Diseño, programo y posiciono <strong>sitios web a la medida</strong> para negocios del Zulia.</p>
+    <p class="sub">Diseño, programo y posiciono <strong>sitios web y tiendas en línea</strong> para negocios del Zulia.</p>
+    <p class="caption"><span class="label">Al fondo</span>9 proyectos reales</p>
     <figure class="win w1"><div class="wbar"><span>SHIWCA</span><span>sitio corporativo</span></div><img src="assets/shiwca-0.jpg" alt=""></figure>
-    <figure class="win w2"><div class="wbar"><span>Holy Mochi</span><span>catálogo</span></div><img src="assets/holy-mochi-0.jpg" alt=""></figure>
+    <figure class="mob"><div class="screen"><img src="assets/holy-mochi-1.jpg" alt=""></div><span class="tagm">Holy Mochi · catálogo</span></figure>
   </section>
 
   <section class="svcs px">
-    <div class="row"><span class="num">01</span><h3>Sitio web, landing o catálogo</h3><p>A tu medida, con cotización por WhatsApp.</p></div>
-    <div class="row"><span class="num">02</span><h3>SEO</h3><p>Para que te encuentren cuando te buscan.</p></div>
-    <div class="row"><span class="num">03</span><h3>Campañas de Google Ads</h3><p>Anuncios que llevan gente a tu WhatsApp.</p></div>
-    <div class="row"><span class="num">04</span><h3>Automatizaciones con IA</h3><p>Menos tareas repetitivas en tu negocio.</p></div>
+    <div class="tiles">
+      <div class="tile"><i class="ico" data-icon="web"></i>Sitios web y landings</div>
+      <div class="tile"><i class="ico" data-icon="store"></i>Tiendas en línea</div>
+      <div class="tile"><i class="ico" data-icon="seo"></i>SEO para salir en Google</div>
+      <div class="tile"><i class="ico" data-icon="ads"></i>Campañas de Google Ads</div>
+      <div class="tile"><i class="ico" data-icon="ai"></i>Automatiza con IA</div>
+      <div class="tile go"><i class="ico" data-icon="arrow"></i>Revisión sin compromiso</div>
+    </div>
   </section>
 
   <section class="proof px">
@@ -68,11 +86,10 @@ html{zoom:1.36073}
   <section class="cta px">
     <h2>Mira mis proyectos en <span class="url">mrsoto.vercel.app</span></h2>
     <div class="phone"><span class="label">WhatsApp</span>0414-217-6981</div>
-    <div class="me" style="gap:3.4mm;margin-top:6mm">
-      <div class="avatar" style="width:17mm;height:17mm"><img src="assets/avatar.jpg" alt="Jesús Soto"></div>
-      <div><b style="font-size:16pt">Jesús Soto</b><span style="font-size:14pt">Desarrollador full stack · Marfil Labs</span></div>
-    </div>
+    <p class="who"><b>Jesús Soto</b> · Desarrollador full stack · Marfil Labs</p>
   </section>
 </div>
+<script src="assets/icons.js"></script>
+<script src="assets/collage.js"></script>
 </body>
 </html>

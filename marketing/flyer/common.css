@@ -136,7 +136,7 @@ img{display:block}
 .crow img{flex:none;width:var(--tw,52mm);aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:1.4mm}
 /* velo: fuerte donde va el texto (arriba/izquierda), algo más abierto hacia las capturas destacadas */
 .veil{position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(100deg, rgba(5,20,31,.94) 0%, rgba(5,20,31,.90) 45%, rgba(5,20,31,.78) 100%)}
+  background:linear-gradient(100deg, rgba(5,20,31,.94) 0%, rgba(5,20,31,.91) 55%, rgba(5,20,31,.76) 100%)}
 .hero .bg{position:absolute;inset:0;overflow:hidden;z-index:0}
 .hero .bar,.hero h1,.hero .sub,.hero .tech,.hero .caption{position:relative;z-index:1}
 .caption{font-family:"JBM";font-weight:500;color:var(--on-dark);letter-spacing:.02em}

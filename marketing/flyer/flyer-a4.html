@@ -8,46 +8,47 @@
 .sheet{width:calc(210mm + 2*var(--b));height:calc(297mm + 2*var(--b))}
 
 .sheet>section{flex:none}
-.hero{height:calc(110mm + var(--b));padding-top:calc(10mm + var(--b))}
+.hero{height:calc(108mm + var(--b));padding-top:calc(10mm + var(--b))}
 .hero .bar{padding-bottom:3mm}
 .logo{font-size:15pt}
 .hero .bar .label{font-size:9pt}
-.hero h1{font-size:60pt;margin-top:8mm}
-.hero .sub{font-size:13pt;width:72mm;margin-top:8mm}
+.hero h1{font-size:60pt;margin-top:7mm}
+.hero .sub{font-size:13pt;width:86mm;margin-top:6mm}
 .tech{gap:3mm 3.6mm;width:72mm;margin-top:6mm}
 .tech .label{width:100%;font-size:8.5pt;color:var(--on-dark)}
 .tech img{width:4.6mm;height:4.6mm}
-.caption{font-size:7.5pt;width:76mm;margin-top:5mm;line-height:1.35}
+.caption{font-family:"SG";font-weight:400;font-size:9pt;width:92mm;margin-top:5mm;line-height:1.35}
+.caption .label{color:var(--sky);font-size:8pt;margin-right:1.6mm}
 .hero{--tw:46mm;--cg:3.5mm}
 
 .win .wbar{height:5mm;padding:0 2.2mm;font-size:7.5pt}
-.w1{width:90mm;left:calc(96mm + var(--b));top:calc(54mm + var(--b));transform:rotate(-3deg);z-index:2}
-.mob{width:31mm;height:62mm;left:calc(166mm + var(--b));top:calc(50mm + var(--b));transform:rotate(4deg);z-index:3;box-shadow:0 0 0 1mm var(--tinta)}
+.w1{width:74mm;left:calc(114mm + var(--b));top:calc(58mm + var(--b));transform:rotate(-3deg);z-index:2}
+.mob{width:27mm;height:54mm;left:calc(170mm + var(--b));top:calc(44mm + var(--b));transform:rotate(5deg);z-index:3;box-shadow:0 0 0 1mm var(--tinta)}
 .mob .tagm{bottom:-4.2mm;font-size:7.5pt;padding:.6mm 1.6mm}
 
-.main{padding-top:12mm;flex:1 0 auto !important}
+.main{padding-top:8mm;flex:1 0 auto !important}
 .head{padding-top:2.2mm}
 .head .label{font-size:9pt}
 .head .t{font-size:12.5pt}
 .tiles{grid-template-columns:repeat(3,1fr);margin-top:3mm}
-.tile{padding:3.4mm 3.4mm 3.8mm 0}
+.tile{padding:3.2mm 3.4mm 3.4mm 0;display:grid;grid-template-columns:7mm 1fr;column-gap:3mm;align-items:start;align-content:start}
 .tile:nth-child(3n+2),.tile:nth-child(3n){padding-left:3.4mm}
-.tile .ico{width:7mm;height:7mm}
-.tile .num{top:3.4mm;right:3.4mm;font-size:8.5pt}
-.tile h3{font-size:11.5pt;margin-top:2.4mm}
-.tile p{font-size:9.3pt;margin-top:1mm}
+.tile .ico{width:7mm;height:7mm;grid-row:span 2;margin-top:.4mm}
+.tile .num{top:3.4mm;right:3.4mm;font-size:8pt}
+.tile h3{font-size:11.5pt}
+.tile p{font-size:9.3pt;margin-top:.8mm}
 .tile.go{padding-left:3.4mm}
 
-.process{margin-top:5mm}
-.steps{margin-top:3.6mm}
+.process{margin-top:4mm}
+.steps{margin-top:3mm}
 .steps::before{top:3.25mm}
 .step .dot{width:6.5mm;height:6.5mm;font-size:8.5pt}
 .step b{font-size:10.5pt;margin-top:2mm;padding-right:3mm}
 
-.proof{margin-top:6mm;padding-top:4.6mm;padding-bottom:5mm}
+.proof{margin-top:5mm;padding-top:4mm;padding-bottom:4.4mm}
 .proof .head{border-top:0;padding-top:0}
 .proof .head .t{font-size:11pt;font-weight:500;color:var(--muted)}
-.proof .grid{column-gap:9mm;margin-top:3.4mm}
+.proof .grid{column-gap:9mm;margin-top:2.6mm}
 .proof .k{font-size:8.5pt;color:var(--navy);margin-bottom:1.8mm}
 .score{padding:0 2.4mm}
 .score .n{font-size:22pt}
@@ -58,11 +59,11 @@
 .cta{padding-top:8mm;padding-bottom:calc(9mm + var(--b));gap:8mm}
 .qr{width:34mm;height:34mm}
 .cta .txt{flex:1}
-.cta h2{font-size:19pt}
+.cta h2{font-size:17pt;white-space:nowrap}
 .cta .url{font-size:14pt;margin-top:1.4mm}
 .cta .phone{font-size:16pt;margin-top:3.6mm;padding-top:3mm;border-top:.25mm solid var(--rule-dark)}
 .cta .phone .label{font-size:8.5pt;display:block;margin-bottom:.8mm}
-.sign{align-self:stretch;display:flex;flex-direction:column;justify-content:center;padding-left:6mm;width:52mm}
+.sign{align-self:stretch;display:flex;flex-direction:column;justify-content:center;padding-left:6mm;width:46mm}
 .sign b{font-size:12.5pt}
 .sign span{font-size:9.5pt;margin-top:.6mm}
 .sign .mono{font-size:8.8pt;margin-top:3mm}
@@ -71,13 +72,12 @@
 <body>
 <div class="sheet">
   <section class="hero px">
-    <div class="bg"><div class="collage" data-rows="5" data-per="7"></div><div class="veil"></div></div>
+    <div class="bg"><div class="collage" data-rows="5" data-per="7" data-start="4"></div><div class="veil"></div></div>
     <div class="cols"></div>
     <div class="bar"><div class="logo">jesus<b>.</b>soto<b>_</b></div><div class="label">Desarrollo web · Zulia, Venezuela</div></div>
     <h1>Tu negocio,<br><em>en Google.</em></h1>
     <p class="sub">Diseño, programo y posiciono <strong>sitios web y tiendas en línea</strong> a la medida para negocios del Zulia.</p>
-    <div class="tech" id="tech"><span class="label">Hecho con</span></div>
-    <p class="caption">Proyectos reales al fondo: Marfil Labs, SHIWCA, BLUD, FCV-LUZ, Implanmed, Holy Mochi, Alcamunero, DropGames, Test de empanadas.</p>
+        <p class="caption"><span class="label">Al fondo</span>proyectos reales: Marfil Labs, SHIWCA, BLUD, FCV-LUZ, Implanmed, Holy Mochi, Alcamunero, DropGames y Test de empanadas.</p>
     <figure class="win w1"><div class="wbar"><span>SHIWCA</span><span>sitio corporativo</span></div><img src="assets/shiwca-0.jpg" alt=""></figure>
     <figure class="mob"><div class="screen"><img src="assets/holy-mochi-1.jpg" alt=""></div><span class="tagm">Holy Mochi · catálogo</span></figure>
   </section>
@@ -85,11 +85,11 @@
   <section class="main px">
     <div class="head"><span class="label">Servicios</span><span class="t">Lo que hago por tu negocio</span></div>
     <div class="tiles">
-      <div class="tile"><i class="ico" data-icon="web"></i><span class="num">01</span><h3>Sitio web o landing</h3><p>Presenta tu negocio y recibe contactos por WhatsApp.</p></div>
-      <div class="tile"><i class="ico" data-icon="store"></i><span class="num">02</span><h3>Tienda en línea</h3><p>Vende por internet: catálogo, carrito y pedidos por WhatsApp.</p></div>
-      <div class="tile"><i class="ico" data-icon="seo"></i><span class="num">03</span><h3>SEO</h3><p>Para que te encuentren en Google cuando te buscan.</p></div>
-      <div class="tile"><i class="ico" data-icon="ads"></i><span class="num">04</span><h3>Campañas de Google Ads</h3><p>Anuncios que llevan gente a tu web o a tu WhatsApp.</p></div>
-      <div class="tile"><i class="ico" data-icon="ai"></i><span class="num">05</span><h3>Automatizaciones con IA</h3><p>Menos tareas repetitivas en tu negocio.</p></div>
+      <div class="tile"><i class="ico" data-icon="web"></i><h3>Sitio web o landing</h3><p>Presenta tu negocio y recibe contactos por WhatsApp.</p></div>
+      <div class="tile"><i class="ico" data-icon="store"></i><h3>Tienda en línea</h3><p>Vende por internet: catálogo, carrito y pedidos por WhatsApp.</p></div>
+      <div class="tile"><i class="ico" data-icon="seo"></i><h3>SEO</h3><p>Para que te encuentren en Google cuando te buscan.</p></div>
+      <div class="tile"><i class="ico" data-icon="ads"></i><h3>Google Ads</h3><p>Anuncios que llevan gente a tu web o a tu WhatsApp.</p></div>
+      <div class="tile"><i class="ico" data-icon="ai"></i><h3>Automatiza con IA</h3><p>Menos tareas repetitivas en tu negocio.</p></div>
       <div class="tile go"><i class="ico" data-icon="arrow"></i><h3>¿Tienes una idea?</h3><p>Reviso tu sitio actual o tu idea, sin compromiso.</p></div>
     </div>
 
