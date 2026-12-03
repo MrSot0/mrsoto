@@ -22,7 +22,7 @@ const names = projects.filter((p) => p.shot).map((p) => p.title).slice(0, 6).joi
 const longest = profile.typed.reduce((a, b) => (b.length > a.length ? b : a));
 ---
 <section id="inicio" class="relative isolate grid min-h-svh place-items-center overflow-hidden bg-tinta px-4 pb-20 pt-28 text-center text-ivory dark:border-b dark:border-line print:min-h-0 print:bg-white print:p-0 print:text-black">
-  <div class="absolute inset-0 -z-10 print:hidden" aria-hidden="true">
+  <div class="hero-bg absolute inset-0 -z-10 print:hidden" aria-hidden="true">
     <div class="absolute left-1/2 top-1/2 flex w-[180%] -translate-x-1/2 -translate-y-1/2 -rotate-[7deg] flex-col gap-4 sm:w-[140%]">
       {collage.map((row, ri) => (
         <div class="flex overflow-hidden">
@@ -42,7 +42,7 @@ const longest = profile.typed.reduce((a, b) => (b.length > a.length ? b : a));
 
   <div class="flex w-full max-w-4xl flex-col items-center">
     <img src={avatar.src} alt="" fetchpriority="high" width="176" height="176"
-      class="size-36 rounded-full border-4 border-sky/80 object-cover object-top sm:size-44 print:hidden" />
+      class="hero-in hero-avatar size-36 rounded-full border-4 border-sky/80 object-cover object-top sm:size-44 print:hidden" />
 
     <h1 class="typer display mt-8 text-[clamp(2.5rem,7.5vw,6rem)] print:text-black">
       <span class="typer-ghost" aria-hidden="true">{t.hello} <span class="text-sky">{profile.name}</span><span class="caret caret-thin"></span></span>
@@ -57,11 +57,11 @@ const longest = profile.typed.reduce((a, b) => (b.length > a.length ? b : a));
     </p>
     <p class="mt-2 hidden text-lg font-semibold print:block">{profile.role}</p>
 
-    <p class="mt-6 max-w-md text-ivory/75 print:text-black">{profile.intro}</p>
+    <p class="hero-in mt-6 max-w-md text-ivory/75 print:text-black" style="--d:1.1s">{profile.intro}</p>
     <p class="mt-2 hidden text-sm print:block">{profile.email} · {profile.location} · github.com/MrSot0</p>
 
-    <a href="#proyectos" class="mt-10 rounded-md bg-sky px-6 py-3 font-semibold text-tinta transition hover:bg-ivory print:hidden">{t.seeProjects}</a>
-    <Socials class="mt-8 print:hidden" />
+    <a href="#proyectos" style="--d:1.3s" class="hero-in mt-10 rounded-md bg-sky px-6 py-3 font-semibold text-tinta transition hover:bg-ivory print:hidden">{t.seeProjects}</a>
+    <Socials class="mt-8 print:hidden" data-stagger="pop" />
   </div>
 
   <button id="collage-toggle" type="button" aria-pressed="false" aria-label={t.pauseBg}

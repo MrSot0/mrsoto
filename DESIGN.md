@@ -52,4 +52,7 @@ El hero es siempre oscuro (tinta) para que el collage y el nombre se lean en amb
 - Frase de "Sobre mí": la tinta se rellena con el scroll (`background-clip: text` + view timeline).
 - Proyecto → modal: View Transitions API (la imagen viaja de la tarjeta al modal).
 - Trayectoria: la línea central se dibuja con el scroll, los nodos aparecen con un pulso, las imágenes se abren desde la costura y el texto sube en cascada.
+- Títulos de sección: las palabras suben una tras otra al entrar en pantalla (`[data-split]`, scripts/animate.ts).
+- Listas (stack, contacto, trimestres, etiquetas, datos, texto de proyectos): aparecen en cascada (`[data-stagger]`, "pop" con escala).
+- Hero: foto, texto, botón y redes entran en secuencia al cargar; capturas de proyectos se abren al hacer scroll.
 - Collage: tres filas en marquesina lenta, en sentidos alternos.

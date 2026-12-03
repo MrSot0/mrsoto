@@ -3,10 +3,10 @@ import SocialIcon from './SocialIcon.astro';
 import { useI18n } from '../i18n/ui';
 const { t, cv } = useI18n(Astro.currentLocale);
 const { socials } = cv;
-interface Props { class?: string }
-const { class: className = '' } = Astro.props;
+interface Props { class?: string; [key: string]: unknown }
+const { class: className = '', ...rest } = Astro.props;
 ---
-<ul class:list={['flex flex-wrap items-center justify-center gap-1', className]}>
+<ul class:list={['flex flex-wrap items-center justify-center gap-1', className]} {...rest}>
   {socials.map((s) => (
     <li>
       <a href={s.href} target={s.kind === 'email' ? undefined : '_blank'} rel="noopener" aria-label={s.kind === 'email' ? s.label : `${s.label} ${t.newTabShort}`} title={s.label}

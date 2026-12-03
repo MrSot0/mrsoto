@@ -190,7 +190,7 @@ const frame = 'overflow-hidden rounded-lg border border-line bg-white shadow-sm'
     </article>
 
     <!-- Datos -->
-    <div class="reveal grid grid-cols-3 divide-x divide-line rounded-xl border border-line bg-surface lg:col-span-5 lg:grid-cols-1 lg:divide-x-0 lg:divide-y">
+    <div data-stagger class="reveal grid grid-cols-3 divide-x divide-line rounded-xl border border-line bg-surface lg:col-span-5 lg:grid-cols-1 lg:divide-x-0 lg:divide-y">
       {b.facts(published).map((f) => (
         <div class="flex min-h-0 flex-col items-center justify-center px-3 py-8 text-center lg:py-2">
           <span class="display text-[clamp(1.75rem,min(3.5vw,6svh),2.75rem)] text-navy dark:text-sky">{f.n}</span>

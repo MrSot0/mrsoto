@@ -100,7 +100,6 @@ toggle?.addEventListener('click', () => {
 document.querySelectorAll<HTMLAnchorElement>('details nav a').forEach((a) =>
   a.addEventListener('click', () => a.closest('details')?.removeAttribute('open')),
 );
-document.querySelectorAll<HTMLButtonElement>('[data-print]').forEach((b) => b.addEventListener('click', () => window.print()));
 
 // Formulario de contacto: envío con fetch a FormSubmit; sin JS funciona como POST normal.
 const form = document.getElementById('contact-form') as HTMLFormElement | null;

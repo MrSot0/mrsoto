@@ -80,7 +80,7 @@ const rows = await Promise.all(steps.map(async (s) => ({ ...s, src: await img(me
               <p class="mt-2 font-medium text-accent">{s.org} · {s.type}</p>
               <p class="mt-5 text-muted">{s.bullets.join(' ')}</p>
               {s.tags.length > 0 && (
-                <ul class="mt-6 flex flex-wrap justify-center gap-2" aria-label={t.related}>
+                <ul data-stagger="pop" class="mt-6 flex flex-wrap justify-center gap-2" aria-label={t.related}>
                   {s.tags.map((tag) => <li class="rounded-md border border-line bg-surface px-2.5 py-1 font-mono text-xs">{tag}</li>)}
                 </ul>
               )}
