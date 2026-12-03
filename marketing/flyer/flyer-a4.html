@@ -19,18 +19,22 @@
 .tech img{width:4.6mm;height:4.6mm}
 
 .win .wbar{height:5mm;padding:0 2.2mm;font-size:7.5pt}
-.w1{width:82mm;left:calc(118mm + var(--b));top:calc(51mm + var(--b));transform:rotate(-3deg);z-index:2}
-.w2{width:58mm;left:calc(89mm + var(--b));top:calc(73mm + var(--b));transform:rotate(2.5deg);z-index:3;box-shadow:0 0 0 1mm var(--tinta)}
+.w1{width:90mm;left:calc(96mm + var(--b));top:calc(54mm + var(--b));transform:rotate(-3deg);z-index:2}
+.mob{width:31mm;height:62mm;left:calc(166mm + var(--b));top:calc(50mm + var(--b));transform:rotate(4deg);z-index:3;box-shadow:0 0 0 1mm var(--tinta)}
+.mob .tagm{bottom:-4.2mm;font-size:7.5pt;padding:.6mm 1.6mm}
 
-.main{padding-top:11mm;flex:1 0 auto !important}
+.main{padding-top:12mm;flex:1 0 auto !important}
 .head{padding-top:2.2mm}
 .head .label{font-size:9pt}
 .head .t{font-size:12.5pt}
-.services{column-gap:9mm;margin-top:2.5mm}
-.svc{padding:2.6mm 0 2.8mm}
-.svc h3{font-size:12pt;display:flex;gap:2.4mm;align-items:baseline}
-.svc h3 .num{font-size:9pt}
-.svc p{font-size:9.5pt;margin-top:.8mm;padding-left:7.4mm}
+.tiles{grid-template-columns:repeat(3,1fr);margin-top:3mm}
+.tile{padding:3.4mm 3.4mm 3.8mm 0}
+.tile:nth-child(3n+2),.tile:nth-child(3n){padding-left:3.4mm}
+.tile .ico{width:7mm;height:7mm}
+.tile .num{top:3.4mm;right:3.4mm;font-size:8.5pt}
+.tile h3{font-size:11.5pt;margin-top:2.4mm}
+.tile p{font-size:9.3pt;margin-top:1mm}
+.tile.go{padding-left:3.4mm}
 
 .process{margin-top:5mm}
 .steps{margin-top:3.6mm}
@@ -49,18 +53,17 @@
 .ctr .n{font-size:22pt}
 .ctr p{font-size:9.5pt;margin-top:1mm}
 
-.cta{padding-top:8mm;padding-bottom:calc(9mm + var(--b));gap:7mm}
+.cta{padding-top:8mm;padding-bottom:calc(9mm + var(--b));gap:8mm}
 .qr{width:34mm;height:34mm}
 .cta .txt{flex:1}
 .cta h2{font-size:19pt}
-.cta .url{font-size:13.5pt;margin-top:1.4mm}
-.cta .phone{font-size:15pt;margin-top:3.6mm;padding-top:3mm;border-top:.25mm solid var(--rule-dark)}
+.cta .url{font-size:14pt;margin-top:1.4mm}
+.cta .phone{font-size:16pt;margin-top:3.6mm;padding-top:3mm;border-top:.25mm solid var(--rule-dark)}
 .cta .phone .label{font-size:8.5pt;display:block;margin-bottom:.8mm}
-.cta .soft{font-size:9.5pt;margin-top:1.8mm}
-.me{flex-direction:column;align-items:center;text-align:center;width:40mm;gap:2.2mm;white-space:nowrap}
-.avatar{width:20mm;height:20mm}
-.me b{font-size:11pt}
-.me span{font-size:8.8pt}
+.sign{align-self:stretch;display:flex;flex-direction:column;justify-content:center;padding-left:6mm;width:52mm}
+.sign b{font-size:12.5pt}
+.sign span{font-size:9.5pt;margin-top:.6mm}
+.sign .mono{font-size:8.8pt;margin-top:3mm}
 </style>
 </head>
 <body>
@@ -69,19 +72,21 @@
     <div class="cols"></div>
     <div class="bar"><div class="logo">jesus<b>.</b>soto<b>_</b></div><div class="label">Desarrollo web · Zulia, Venezuela</div></div>
     <h1>Tu negocio,<br><em>en Google.</em></h1>
-    <p class="sub">Diseño, programo y posiciono <strong>sitios web a la medida</strong> para negocios del Zulia.</p>
+    <p class="sub">Diseño, programo y posiciono <strong>sitios web y tiendas en línea</strong> a la medida para negocios del Zulia.</p>
     <div class="tech" id="tech"><span class="label">Hecho con</span></div>
     <figure class="win w1"><div class="wbar"><span>SHIWCA</span><span>sitio corporativo</span></div><img src="assets/shiwca-0.jpg" alt=""></figure>
-    <figure class="win w2"><div class="wbar"><span>Holy Mochi</span><span>catálogo</span></div><img src="assets/holy-mochi-0.jpg" alt=""></figure>
+    <figure class="mob"><div class="screen"><img src="assets/holy-mochi-1.jpg" alt=""></div><span class="tagm">Holy Mochi · catálogo</span></figure>
   </section>
 
   <section class="main px">
     <div class="head"><span class="label">Servicios</span><span class="t">Lo que hago por tu negocio</span></div>
-    <div class="services">
-      <div class="svc"><h3><span class="num">01</span>Sitio web, landing o catálogo</h3><p>A tu medida, con cotización por WhatsApp.</p></div>
-      <div class="svc"><h3><span class="num">02</span>SEO</h3><p>Para que te encuentren cuando te buscan.</p></div>
-      <div class="svc"><h3><span class="num">03</span>Campañas de Google Ads</h3><p>Anuncios que llevan gente a tu WhatsApp.</p></div>
-      <div class="svc"><h3><span class="num">04</span>Automatizaciones con IA</h3><p>Menos tareas repetitivas en tu negocio.</p></div>
+    <div class="tiles">
+      <div class="tile"><i class="ico" data-icon="web"></i><span class="num">01</span><h3>Sitio web o landing</h3><p>Presenta tu negocio y recibe contactos por WhatsApp.</p></div>
+      <div class="tile"><i class="ico" data-icon="store"></i><span class="num">02</span><h3>Tienda en línea</h3><p>Vende por internet: catálogo, carrito y pedidos por WhatsApp.</p></div>
+      <div class="tile"><i class="ico" data-icon="seo"></i><span class="num">03</span><h3>SEO</h3><p>Para que te encuentren en Google cuando te buscan.</p></div>
+      <div class="tile"><i class="ico" data-icon="ads"></i><span class="num">04</span><h3>Campañas de Google Ads</h3><p>Anuncios que llevan gente a tu web o a tu WhatsApp.</p></div>
+      <div class="tile"><i class="ico" data-icon="ai"></i><span class="num">05</span><h3>Automatizaciones con IA</h3><p>Menos tareas repetitivas en tu negocio.</p></div>
+      <div class="tile go"><i class="ico" data-icon="arrow"></i><h3>¿Tienes una idea?</h3><p>Reviso tu sitio actual o tu idea, sin compromiso.</p></div>
     </div>
 
     <div class="process">
@@ -121,11 +126,12 @@
       <h2>Escanea y mira mis proyectos</h2>
       <div class="url">mrsoto.vercel.app</div>
       <div class="phone"><span class="label">Escríbeme por WhatsApp</span>0414-217-6981</div>
-      <p class="soft">Reviso tu sitio actual o tu idea, sin compromiso.</p>
     </div>
-    <div class="me">
-      <div class="avatar"><img src="assets/avatar.jpg" alt="Jesús Soto"></div>
-      <div><b>Jesús Soto</b><span>Desarrollador full stack<br>Marfil Labs</span></div>
+    <div class="sign">
+      <b>Jesús Soto</b>
+      <span>Desarrollador full stack</span>
+      <span>Marfil Labs · Zulia</span>
+      <span class="mono">mrsoto.dev@gmail.com</span>
     </div>
   </section>
 
@@ -133,6 +139,7 @@
   <i class="crop bl"><i class="h"></i><i class="v"></i></i><i class="crop br"><i class="h"></i><i class="v"></i></i>
 </div>
 <script src="assets/tech.js"></script>
+<script src="assets/icons.js"></script>
 <script>
   if (new URLSearchParams(location.search).has('bleed')) {
     document.documentElement.style.setProperty('--b', '3mm');

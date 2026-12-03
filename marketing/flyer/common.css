@@ -103,3 +103,28 @@ img{display:block}
 .crop i.v{width:.15mm;height:2.6mm;left:0}
 .crop.tl i.h,.crop.bl i.h{right:.4mm} .crop.tr i.h,.crop.br i.h{left:.4mm}
 .crop.tl i.v,.crop.tr i.v{bottom:.4mm} .crop.bl i.v,.crop.br i.v{top:.4mm}
+
+/* ---------- teléfono (captura real recortada) ---------- */
+.mob{position:absolute;background:#0B1A26;border:.3mm solid #2A4A63;border-radius:5mm;padding:1.3mm}
+.mob .screen{position:relative;width:100%;height:100%;border-radius:3.9mm;overflow:hidden;background:#fff}
+.mob .screen img{width:100%;height:100%;object-fit:cover;object-position:0 0}
+.mob .screen::before{content:"";position:absolute;z-index:2;top:1.2mm;left:50%;transform:translateX(-50%);width:28%;height:1.6mm;border-radius:1mm;background:#0B1A26}
+.mob .tagm{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-family:"JBM";font-weight:500;color:var(--navy);background:var(--frost);border:.25mm solid var(--line);border-radius:1mm}
+
+/* ---------- servicios en celdas con icono ---------- */
+.ico{display:block;color:var(--oceano)}
+.ico svg{width:100%;height:100%;display:block}
+.tiles{display:grid;gap:.25mm;background:var(--line);border-top:.25mm solid var(--line);border-bottom:.25mm solid var(--line)}
+.tile{background:var(--marfil);position:relative}
+.tile .num{position:absolute;font-family:"JBM";font-weight:500;color:var(--oceano)}
+.tile h3{font-weight:700;letter-spacing:-.015em;line-height:1.12}
+.tile p{color:var(--muted);line-height:1.28}
+.tile.go{background:var(--navy);color:var(--marfil)}
+.tile.go .ico{color:var(--sky)}
+.tile.go p{color:var(--frost)}
+
+/* ---------- firma sin foto ---------- */
+.sign{border-left:.25mm solid var(--rule-dark)}
+.sign b{display:block;font-weight:700;letter-spacing:-.01em}
+.sign span{display:block;color:var(--on-dark);line-height:1.3}
+.sign .mono{color:var(--on-dark)}

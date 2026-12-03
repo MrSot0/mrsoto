@@ -12,11 +12,11 @@ const out = (f) => path.join(DIR, f);
 execSync('python3 qr.py', { cwd: DIR, stdio: 'inherit' });
 const qrSvg = fs.readFileSync(out('qr.svg'), 'utf8');
 const { siWhatsapp } = require(path.join(DIR, '../../node_modules/simple-icons'));
-const waSvg = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${siWhatsapp.path}"/></svg>`;
+const waSvg = `<svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path d="${siWhatsapp.path}"/></svg>`;
 
 const src = fs.readFileSync(out('tarjeta.html'), 'utf8')
   .replace('{{QR}}', qrSvg)
-  .replace('{{WA}}', waSvg);
+  .replaceAll('{{WA}}', waSvg);
 const style = src.match(/<style>[\s\S]*?<\/style>/)[0];
 const head = src.match(/<head>[\s\S]*?<\/head>/)[0];
 const front = src.match(/<section class="side front">[\s\S]*?<\/section>/)[0];
