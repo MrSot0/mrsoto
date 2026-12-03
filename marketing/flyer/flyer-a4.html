@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Flyer A4 · Jesús Soto</title>
+<link rel="stylesheet" href="common.css">
+<style>
+.sheet{width:calc(210mm + 2*var(--b));height:calc(297mm + 2*var(--b))}
+
+.hero{height:calc(124mm + var(--b));padding-top:calc(10mm + var(--b))}
+.hero .bar{padding-bottom:3mm}
+.logo{font-size:15pt}
+.hero .bar .label{font-size:9pt}
+.hero h1{font-size:60pt;margin-top:8mm}
+.hero .sub{font-size:13pt;width:72mm;margin-top:8mm}
+.tech{gap:3mm 3.6mm;width:72mm;margin-top:6mm}
+.tech .label{width:100%;font-size:8.5pt;color:var(--on-dark)}
+.tech img{width:4.6mm;height:4.6mm}
+
+.win .wbar{height:5mm;padding:0 2.2mm;font-size:7.5pt}
+.w1{width:90mm;left:calc(108mm + var(--b));top:calc(56mm + var(--b));transform:rotate(-3deg);z-index:2}
+.w2{width:60mm;left:calc(89mm + var(--b));top:calc(84mm + var(--b));transform:rotate(2.5deg);z-index:3;box-shadow:0 0 0 1mm var(--tinta)}
+
+.main{padding-top:10mm}
+.head{padding-top:2.2mm}
+.head .label{font-size:9pt}
+.head .t{font-size:12.5pt}
+.services{column-gap:9mm;margin-top:2.5mm}
+.svc{padding:2.6mm 0 2.8mm}
+.svc h3{font-size:12pt;display:flex;gap:2.4mm;align-items:baseline}
+.svc h3 .num{font-size:9pt}
+.svc p{font-size:9.5pt;margin-top:.8mm;padding-left:7.4mm}
+
+.process{margin-top:5mm}
+.steps{margin-top:3.6mm}
+.steps::before{top:3.25mm}
+.step .dot{width:6.5mm;height:6.5mm;font-size:8.5pt}
+.step b{font-size:10.5pt;margin-top:2mm;padding-right:3mm}
+
+.proof{margin-top:7mm;padding-top:4.6mm;padding-bottom:5mm}
+.proof .head{border-top:0;padding-top:0}
+.proof .head .t{font-size:11pt;font-weight:500;color:var(--muted)}
+.proof .grid{column-gap:9mm;margin-top:3.4mm}
+.proof .k{font-size:8.5pt;color:var(--navy);margin-bottom:1.8mm}
+.score{padding:0 2.4mm}
+.score .n{font-size:22pt}
+.score .l{font-size:8.5pt;margin-top:1mm}
+.ctr .n{font-size:22pt}
+.ctr p{font-size:9.5pt;margin-top:1mm}
+
+.cta{padding-top:8mm;padding-bottom:calc(9mm + var(--b));gap:7mm}
+.qr{width:32mm;height:32mm}
+.cta .txt{flex:1}
+.cta h2{font-size:19pt}
+.cta .url{font-size:13.5pt;margin-top:1.4mm}
+.cta .phone{font-size:15pt;margin-top:3.6mm;padding-top:3mm;border-top:.25mm solid var(--rule-dark)}
+.cta .phone .label{font-size:8.5pt;display:block;margin-bottom:.8mm}
+.cta .soft{font-size:9.5pt;margin-top:1.8mm}
+.me{flex-direction:column;align-items:center;text-align:center;width:34mm;gap:2.2mm}
+.avatar{width:20mm;height:20mm}
+.me b{font-size:11pt}
+.me span{font-size:9pt}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <section class="hero px">
+    <div class="cols"></div>
+    <div class="bar"><div class="logo">jesus<b>.</b>soto<b>_</b></div><div class="label">Desarrollo web · Zulia, Venezuela</div></div>
+    <h1>Tu negocio,<br><em>en Google.</em></h1>
+    <p class="sub">Diseño, programo y posiciono <strong>sitios web a la medida</strong> para negocios del Zulia.</p>
+    <div class="tech" id="tech"><span class="label">Hecho con</span></div>
+    <figure class="win w1"><div class="wbar"><span>SHIWCA</span><span>sitio corporativo</span></div><img src="assets/shiwca-0.jpg" alt=""></figure>
+    <figure class="win w2"><div class="wbar"><span>Holy Mochi</span><span>catálogo</span></div><img src="assets/holy-mochi-0.jpg" alt=""></figure>
+  </section>
+
+  <section class="main px">
+    <div class="head"><span class="label">Servicios</span><span class="t">Lo que hago por tu negocio</span></div>
+    <div class="services">
+      <div class="svc"><h3><span class="num">01</span>Sitio web, landing o catálogo</h3><p>A la medida de tu marca, con cotización directa por WhatsApp.</p></div>
+      <div class="svc"><h3><span class="num">02</span>SEO</h3><p>Para que te encuentren en Google cuando buscan lo que vendes.</p></div>
+      <div class="svc"><h3><span class="num">03</span>Campañas de Google Ads</h3><p>Anuncios que llevan gente a tu web o a tu WhatsApp.</p></div>
+      <div class="svc"><h3><span class="num">04</span>Automatizaciones con IA</h3><p>Menos tareas repetitivas para ti y tu equipo.</p></div>
+    </div>
+
+    <div class="process">
+      <div class="head"><span class="label">Proceso</span><span class="t">Cuatro pasos, sin enredos</span></div>
+      <div class="steps">
+        <div class="step"><div class="dot">01</div><b>Hablamos</b></div>
+        <div class="step"><div class="dot">02</div><b>Diseño en Figma</b></div>
+        <div class="step"><div class="dot">03</div><b>Desarrollo y publicación</b></div>
+        <div class="step"><div class="dot">04</div><b>SEO y anuncios</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="proof px">
+    <div class="head"><span class="label">Caso real</span><span class="t">SHIWCA, empresa de ingeniería hidráulica</span></div>
+    <div class="grid">
+      <div>
+        <div class="label k">PageSpeed en móvil</div>
+        <div class="scores">
+          <div class="score"><div class="n">96</div><div class="l">Rendimiento</div></div>
+          <div class="score"><div class="n">100</div><div class="l">Accesibilidad</div></div>
+          <div class="score"><div class="n">100</div><div class="l">Buenas prácticas</div></div>
+          <div class="score"><div class="n">100</div><div class="l">SEO</div></div>
+        </div>
+      </div>
+      <div class="ctr">
+        <div class="label k">Google Ads</div>
+        <div class="n">9,35 %</div>
+        <p>de quienes vieron el anuncio <strong>hicieron clic</strong> (CTR): 412 clics del 23 nov al 1 dic 2026.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta px">
+    <div class="qr"><img src="assets/qr-portafolio.svg" alt="QR a mrsoto.vercel.app"></div>
+    <div class="txt">
+      <h2>Escanea y mira mis proyectos</h2>
+      <div class="url">mrsoto.vercel.app</div>
+      <div class="phone"><span class="label">Escríbeme por WhatsApp</span>0414-217-6980</div>
+      <p class="soft">Reviso tu sitio actual o tu idea, sin compromiso.</p>
+    </div>
+    <div class="me">
+      <div class="avatar"><img src="assets/avatar.jpg" alt="Jesús Soto"></div>
+      <div><b>Jesús Soto</b><span>Desarrollador web<br>Marfil Labs</span></div>
+    </div>
+  </section>
+
+  <i class="crop tl"><i class="h"></i><i class="v"></i></i><i class="crop tr"><i class="h"></i><i class="v"></i></i>
+  <i class="crop bl"><i class="h"></i><i class="v"></i></i><i class="crop br"><i class="h"></i><i class="v"></i></i>
+</div>
+<script src="assets/tech.js"></script>
+<script>
+  if (new URLSearchParams(location.search).has('bleed')) {
+    document.documentElement.style.setProperty('--b', '3mm');
+    document.documentElement.classList.add('bleed');
+  }
+</script>
+</body>
+</html>

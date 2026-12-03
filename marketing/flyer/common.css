@@ -1,0 +1,105 @@
+/* Estilos compartidos de todos los formatos. Unidades físicas (mm/pt):
+   los formatos sociales se dibujan a 210 mm de ancho y se escalan con zoom. */
+@font-face{font-family:"SG";font-weight:400;src:url("file:///home/user/mrsoto/node_modules/@fontsource/space-grotesk/files/space-grotesk-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"SG";font-weight:500;src:url("file:///home/user/mrsoto/node_modules/@fontsource/space-grotesk/files/space-grotesk-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:"SG";font-weight:700;src:url("file:///home/user/mrsoto/node_modules/@fontsource/space-grotesk/files/space-grotesk-latin-700-normal.woff2") format("woff2")}
+@font-face{font-family:"JBM";font-weight:400;src:url("file:///home/user/mrsoto/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"JBM";font-weight:500;src:url("file:///home/user/mrsoto/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2") format("woff2")}
+
+:root{
+  --navy:#003B5C; --tinta:#05141F; --oceano:#0F6B99; --sky:#5CC8F0;
+  --marfil:#F1F4EF; --frost:#E6F0F8; --line:#C9DAE7; --muted:#3E4E59;
+  --on-dark:#C9DAE7; --rule-dark:#1C3A50;
+  --b:0mm;            /* sangrado (3mm en la versión de imprenta) */
+  --m:14mm;           /* margen lateral */
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--marfil)}
+body{font-family:"SG",sans-serif;color:var(--tinta);-webkit-font-smoothing:antialiased;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.mono{font-family:"JBM",monospace}
+img{display:block}
+
+.sheet{position:relative;overflow:hidden;background:var(--marfil);display:flex;flex-direction:column}
+.px{padding-left:calc(var(--m) + var(--b));padding-right:calc(var(--m) + var(--b))}
+
+/* ---------- marca ---------- */
+.logo{font-family:"JBM";font-weight:500;letter-spacing:-.01em;color:var(--marfil)}
+.logo b{color:var(--sky);font-weight:500}
+.label{font-family:"JBM";font-weight:500;text-transform:uppercase;letter-spacing:.08em}
+
+/* ---------- bloque oscuro superior ---------- */
+.hero{position:relative;background:var(--tinta);color:var(--marfil)}
+.hero .cols{position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(90deg,var(--rule-dark) 1px,transparent 1px);
+  background-size:calc((100% - 2*var(--b)) / 6) 100%;background-position:var(--b) 0}
+.hero .bar{position:relative;display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--rule-dark)}
+.hero .bar .label{color:var(--on-dark)}
+.hero h1{position:relative;font-weight:700;letter-spacing:-.045em;line-height:.9}
+.hero h1 em{font-style:normal;color:var(--sky)}
+.hero .sub{position:relative;color:var(--on-dark);line-height:1.3;text-wrap:pretty}
+.hero .sub strong{color:var(--marfil);font-weight:500}
+
+/* ventanas de navegador */
+.win{position:absolute;background:#fff;border-radius:2mm;overflow:hidden;border:.3mm solid #0b2232}
+.win .wbar{display:flex;align-items:center;justify-content:space-between;background:var(--frost);border-bottom:.25mm solid var(--line);color:var(--navy);font-family:"JBM";font-weight:500}
+.win img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+
+/* stack de herramientas */
+.tech{position:relative;display:flex;align-items:center;flex-wrap:wrap}
+.tech img{opacity:.85}
+
+/* ---------- secciones claras ---------- */
+.head{display:flex;align-items:baseline;gap:3mm;border-top:.3mm solid var(--tinta)}
+.head .label{color:var(--oceano)}
+.head .t{font-weight:700;letter-spacing:-.02em}
+.num{font-family:"JBM";font-weight:500;color:var(--oceano)}
+
+.services{display:grid;grid-template-columns:1fr 1fr}
+.svc{border-top:.25mm solid var(--line)}
+.svc h3{font-weight:700;letter-spacing:-.015em;line-height:1.15}
+.svc p{color:var(--muted);line-height:1.3}
+
+.steps{display:grid;grid-template-columns:repeat(4,1fr);position:relative}
+.step{position:relative}
+.step .dot{display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--marfil);border:.35mm solid var(--navy);font-family:"JBM";font-weight:500;color:var(--navy);position:relative;z-index:1}
+.step:first-child .dot{background:var(--navy);color:var(--marfil)}
+.steps::before{content:"";position:absolute;left:0;right:0;border-top:.3mm solid var(--line)}
+.step b{display:block;font-weight:700;letter-spacing:-.01em;line-height:1.15}
+
+/* ---------- prueba ---------- */
+.proof{background:var(--frost);border-top:.25mm solid var(--line);border-bottom:.25mm solid var(--line)}
+.proof .grid{display:grid;grid-template-columns:1.15fr 1fr}
+.scores{display:flex}
+.score{flex:1;border-left:.25mm solid var(--line)}
+.score:first-child{border-left:0;padding-left:0 !important}
+.score .n{font-weight:700;letter-spacing:-.03em;line-height:1;color:var(--navy)}
+.score .l{color:var(--muted);line-height:1.15}
+.ctr .n{font-weight:700;letter-spacing:-.035em;line-height:1;color:var(--navy)}
+.ctr p{color:var(--muted);line-height:1.3}
+.ctr p strong{color:var(--tinta);font-weight:500}
+
+/* ---------- cierre ---------- */
+.cta{background:var(--tinta);color:var(--marfil);display:flex;align-items:center;margin-top:auto}
+.qr{flex:none;background:#fff;border-radius:1.5mm}
+.qr img{width:100%;height:100%}
+.cta h2{font-weight:700;letter-spacing:-.03em;line-height:1.05}
+.cta .url{font-family:"JBM";font-weight:500;color:var(--sky)}
+.cta .phone{font-weight:700;letter-spacing:-.02em}
+.cta .phone .label{color:var(--on-dark);font-weight:500}
+.cta .soft{color:var(--on-dark);line-height:1.3}
+.me{display:flex;align-items:center}
+.avatar{flex:none;border-radius:50%;overflow:hidden;border:.4mm solid var(--sky)}
+.avatar img{width:100%;height:100%;object-fit:cover;transform:scale(1.55);transform-origin:47% 40%}
+.me b{display:block;font-weight:700}
+.me span{color:var(--on-dark);line-height:1.25;display:block}
+
+/* ---------- marcas de corte (solo imprenta) ---------- */
+.crop{display:none}
+.bleed .crop{display:block;position:absolute;z-index:50;width:0;height:0}
+.bleed .crop i{position:absolute;background:#000;outline:.2mm solid #fff}
+.crop.tl{left:var(--b);top:var(--b)} .crop.tr{right:var(--b);top:var(--b)}
+.crop.bl{left:var(--b);bottom:var(--b)} .crop.br{right:var(--b);bottom:var(--b)}
+.crop i.h{height:.15mm;width:2.6mm;top:0}
+.crop i.v{width:.15mm;height:2.6mm;left:0}
+.crop.tl i.h,.crop.bl i.h{right:.4mm} .crop.tr i.h,.crop.br i.h{left:.4mm}
+.crop.tl i.v,.crop.tr i.v{bottom:.4mm} .crop.bl i.v,.crop.br i.v{top:.4mm}
