@@ -1,4 +1,4 @@
-// Máquina de escribir del hero: "Hola, soy Jesus Soto" y luego frases que se escriben y borran.
+// Máquina de escribir del hero: "Hola, soy Jesús Soto" y luego frases que se escriben y borran.
 // El texto completo ya está en el HTML (para SEO y lectores de pantalla); esto solo lo anima.
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;

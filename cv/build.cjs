@@ -21,7 +21,7 @@ const contact = {
 const data = {
   es: {
     lang: 'es',
-    title: 'Jesus Soto — CV',
+    title: 'Jesús Soto — CV',
     role: 'Desarrollador frontend · SEO · Software con IA',
     location: 'Zulia, Venezuela',
     h: { profile: 'Perfil', exp: 'Experiencia', projects: 'Proyectos seleccionados', edu: 'Educación', skills: 'Habilidades' },
@@ -31,7 +31,7 @@ const data = {
       {
         role: 'Fundador · Desarrollador frontend y SEO', org: 'Marfil Labs', type: '', period: '2025–actualidad',
         bullets: [
-          'Sitios para empresas e instituciones del Zulia: SHIWCA, Implanmed, FCV-LUZ y BLUD.',
+          'Sitios para empresas e instituciones del Zulia: SHIWCA, Implanmed y la Facultad de Ciencias Veterinarias de LUZ (FCV-LUZ).',
           'SHIWCA: sitio corporativo en Astro desplegado en Cloudflare Workers, con PageSpeed móvil de 96 en rendimiento y 100 en accesibilidad, buenas prácticas y SEO; Search Console: 5,39 mil impresiones en los últimos 28 días.',
           'Campaña de Google Ads para SHIWCA (23\u00a0nov\u00a0–\u00a01\u00a0dic\u00a02026): 412 clics y CTR de 9,35 % con 11,15 US$ de inversión (CPC medio de 0,03 US$).',
           'Auditorías SEO técnicas y on-page con Semrush y Google Search Console.',
@@ -53,10 +53,10 @@ const data = {
     ],
     projects: [
       { name: 'SHIWCA', text: 'Sitio corporativo de Sistemas Hidráulicos Wilko, C.A., empresa de ingeniería hidráulica del Zulia.', stack: 'Astro · Tailwind · Cloudflare', url: 'shiwca.online' },
-      { name: 'BLUD', text: 'Red de donación de sangre en tiempo real: solicitudes urgentes, test de elegibilidad y mapa de centros.', stack: 'Astro · Supabase', url: 'blud-alpha.vercel.app' },
+      { name: 'BLUD', text: 'Proyecto de tesis. Red de donación de sangre en tiempo real: solicitudes urgentes, test de elegibilidad y mapa de centros.', stack: 'Astro · Supabase', url: 'blud-alpha.vercel.app' },
       { name: 'FCV-LUZ', text: 'Sitio multipágina de la Facultad de Ciencias Veterinarias de la Universidad del Zulia, con mapas interactivos.', stack: 'Astro · TypeScript · Leaflet', url: 'fcvet.vercel.app' },
       { name: 'Implanmed', text: 'Catálogo de implantes médicos y quirúrgicos con formulario de cotización.', stack: 'Astro', url: 'mrsot0.github.io/implanmed/' },
-      { name: 'Holy Mochi', text: 'Landing de marca con ruleta interactiva y sistema de diseño documentado.', stack: 'Astro · Tailwind · TypeScript', url: 'holy-mochi.vercel.app' },
+      { name: 'Holy Mochi', text: 'Landing para un emprendimiento universitario de mochis, con ruleta interactiva y sistema de diseño documentado.', stack: 'Astro · Tailwind · TypeScript', url: 'holy-mochi.vercel.app' },
     ],
     edu: { degree: 'Ingeniería Informática', school: 'Universidad Rafael Belloso Chacín (URBE)', status: 'En curso · trimestre 11 de 12' },
     skills: [
@@ -70,7 +70,7 @@ const data = {
   },
   en: {
     lang: 'en',
-    title: 'Jesus Soto — Résumé',
+    title: 'Jesús Soto — Résumé',
     role: 'Frontend developer · SEO · AI software',
     location: 'Zulia, Venezuela',
     h: { profile: 'Profile', exp: 'Experience', projects: 'Selected projects', edu: 'Education', skills: 'Skills' },
@@ -80,7 +80,7 @@ const data = {
       {
         role: 'Founder · Frontend & SEO developer', org: 'Marfil Labs', type: '', period: '2025–present',
         bullets: [
-          'Websites for companies and institutions in Zulia: SHIWCA, Implanmed, FCV-LUZ and BLUD.',
+          'Websites for companies and institutions in Zulia: SHIWCA, Implanmed and the Faculty of Veterinary Sciences at LUZ (FCV-LUZ).',
           'SHIWCA: corporate website in Astro deployed on Cloudflare Workers, with a mobile PageSpeed score of 96 for performance and 100 for accessibility, best practices and SEO; Search Console: 5.39K impressions in 28 days.',
           'Google Ads campaign for SHIWCA (Nov\u00a023\u00a0–\u00a0Dec\u00a01,\u00a02026): 412 clicks and 9.35% CTR on a US$11.15 budget ($0.03 average CPC).',
           'Technical and on-page SEO audits with Semrush and Google Search Console.',
@@ -102,10 +102,10 @@ const data = {
     ],
     projects: [
       { name: 'SHIWCA', text: 'Corporate website for Sistemas Hidráulicos Wilko, C.A., a hydraulic engineering company in Zulia.', stack: 'Astro · Tailwind · Cloudflare', url: 'shiwca.online' },
-      { name: 'BLUD', text: 'Real-time blood donation network: urgent requests, eligibility quiz and donation center map.', stack: 'Astro · Supabase', url: 'blud-alpha.vercel.app' },
+      { name: 'BLUD', text: 'Thesis project. Real-time blood donation network: urgent requests, eligibility quiz and donation center map.', stack: 'Astro · Supabase', url: 'blud-alpha.vercel.app' },
       { name: 'FCV-LUZ', text: 'Multi-page website for the Faculty of Veterinary Sciences, University of Zulia, with interactive maps.', stack: 'Astro · TypeScript · Leaflet', url: 'fcvet.vercel.app' },
       { name: 'Implanmed', text: 'Catalog of medical and surgical implants with a quote request form.', stack: 'Astro', url: 'mrsot0.github.io/implanmed/' },
-      { name: 'Holy Mochi', text: 'Brand landing page with an interactive challenge wheel and a documented design system.', stack: 'Astro · Tailwind · TypeScript', url: 'holy-mochi.vercel.app' },
+      { name: 'Holy Mochi', text: 'Landing page for a university student startup selling mochis, with an interactive challenge wheel and a documented design system.', stack: 'Astro · Tailwind · TypeScript', url: 'holy-mochi.vercel.app' },
     ],
     edu: { degree: 'Computer Engineering', school: 'Rafael Belloso Chacín University (URBE)', status: 'In progress · term 11 of 12' },
     skills: [
@@ -160,7 +160,7 @@ const H = {
 
 function html(d) {
   const h2 = (icon, text) => `<h2><span class="hi">${icon}</span>${esc(text)}</h2>`;
-  return `<!doctype html><html lang="${d.lang}"><head><meta charset="utf-8"><meta name="author" content="Jesus Soto"><title>${esc(d.title)}</title>
+  return `<!doctype html><html lang="${d.lang}"><head><meta charset="utf-8"><meta name="author" content="Jesús Soto"><title>${esc(d.title)}</title>
 <style>
 ${[400, 500, 700].map((w) => `@font-face { font-family: 'SG'; src: url('${font(`@fontsource/space-grotesk/files/space-grotesk-latin-${w}-normal.woff2`)}') format('woff2'); font-weight: ${w}; }`).join('\n')}
 ${[400, 500].map((w) => `@font-face { font-family: 'JBM'; src: url('${font(`@fontsource/jetbrains-mono/files/jetbrains-mono-latin-${w}-normal.woff2`)}') format('woff2'); font-weight: ${w}; }`).join('\n')}
@@ -231,6 +231,7 @@ b.k { color: var(--navy); }
 
 .edu b { color: var(--navy); font-size: 9.4pt; display: block; line-height: 1.25; }
 .edu p { color: var(--muted); margin-top: .6mm; }
+.edu .thesis b { display: inline; font-size: inherit; }
 .bar { margin-top: 2mm; height: 1.6mm; border-radius: 1mm; background: var(--line); overflow: hidden; }
 .bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--sky)); }
 .edu small { display: block; margin-top: 1mm; font-family: 'JBM', monospace; font-size: 7.6pt; color: var(--accent); }
@@ -238,7 +239,7 @@ b.k { color: var(--navy); }
 <header>
   <div class="photo"><img src="${avatar}" alt=""></div>
   <div>
-    <h1>Jesus Soto</h1>
+    <h1>Jesús Soto</h1>
     <p class="role">${esc(d.role)}</p>
     <p class="contact">
       <span>${I.pin}${esc(d.location)}</span>
@@ -275,6 +276,7 @@ b.k { color: var(--navy); }
   <section class="edu">${h2(I.cap, d.h.edu)}
     <b>${esc(d.edu.degree)}</b>
     <p>${esc(d.edu.school)}</p>
+    <p class="thesis">${d.lang === 'es' ? 'Tesis' : 'Thesis'}: <b class="k">BLUD</b> — ${d.lang === 'es' ? 'red de donación de sangre en tiempo real' : 'real-time blood donation network'}</p>
     <div class="bar" aria-hidden="true"><i style="width:${(11 / 12) * 100}%"></i></div>
     <small>${esc(H[d.lang].progress(11, 12))} · ${d.lang === 'es' ? 'en curso' : 'in progress'}</small>
   </section>

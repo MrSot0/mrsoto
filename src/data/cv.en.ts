@@ -15,7 +15,7 @@ export const profileEn = {
   statement:
     'I design and build websites that load fast, show up on Google and solve a real business problem. I do it through my studio, Marfil Labs, while I finish my Computer Engineering degree.',
   location: 'Zulia, Venezuela',
-  whatsappText: 'Hi Jesus, I saw your portfolio and would like to talk about a project.',
+  whatsappText: 'Hi Jesús, I saw your portfolio and would like to talk about a project.',
 };
 
 export const servicesEn = [
@@ -31,9 +31,9 @@ export const experienceEn: Pick<Job, 'role' | 'org' | 'type' | 'period' | 'bulle
     org: 'Marfil Labs',
     type: 'Freelance',
     period: '2025 — now',
-    tags: ['Marfil Labs', 'SHIWCA', 'BLUD', 'FCV-LUZ', 'Implanmed', 'Holy Mochi', 'Alcamunero'],
+    tags: ['Marfil Labs', 'SHIWCA', 'FCV-LUZ', 'Implanmed', 'Holy Mochi', 'Alcamunero'],
     bullets: [
-      'Websites for companies and institutions in Zulia: SHIWCA, Implanmed, FCV-LUZ, BLUD.',
+      'Websites for companies and institutions in Zulia: SHIWCA, Implanmed and the Faculty of Veterinary Sciences at LUZ.',
       'Technical and on-page SEO audits with Semrush and Search Console.',
       'Google Ads campaigns and AI-assisted software development.',
     ],
@@ -68,6 +68,7 @@ export const educationEn = {
   degree: 'Computer Engineering',
   school: 'Rafael Belloso Chacín University (URBE)',
   status: 'In progress · final year',
+  thesis: 'Thesis: BLUD, a real-time blood donation network.',
 };
 
 export const projectsEn: Record<string, Pick<Project, 'kind' | 'summary' | 'details' | 'highlights'> & { title?: string; badge?: string }> = {
@@ -84,7 +85,7 @@ export const projectsEn: Record<string, Pick<Project, 'kind' | 'summary' | 'deta
     highlights: ['Deployed on Cloudflare Workers', 'In-browser PDF generation', 'Location with technical coordinates'],
   },
   blud: {
-    kind: 'Social platform',
+    kind: 'Thesis project',
     summary: 'Real-time blood donation network.',
     details: 'Connects volunteer donors with patients, blood banks and health centers in Maracaibo and San Francisco.',
     highlights: ['Real-time urgent requests', '20-question eligibility test', 'Donation center map and QR codes'],
@@ -102,9 +103,9 @@ export const projectsEn: Record<string, Pick<Project, 'kind' | 'summary' | 'deta
     highlights: ['Catalog by specialty', 'Quote request form', 'Direct contact via WhatsApp'],
   },
   'holy-mochi': {
-    kind: 'Brand landing page',
+    kind: 'University startup',
     summary: 'Mochis that sting, mochis that dare.',
-    details: 'Landing page for a brand of sweet and spicy mochis with challenges, with its own design system.',
+    details: 'Landing page for a university student startup selling sweet and spicy mochis with challenges, with its own design system.',
     highlights: ['Interactive challenge wheel', 'Mobile payment section', 'Documented design system'],
   },
   alcamunero: {

@@ -30,7 +30,7 @@ export interface Project {
 }
 
 export const profile = {
-  name: 'Jesus Soto',
+  name: 'Jesús Soto',
   role: 'Desarrollador frontend · SEO · Software con IA',
   // Frases que se escriben en el hero, una tras otra
   typed: [
@@ -48,7 +48,7 @@ export const profile = {
   email: 'mrsoto.dev@gmail.com',
   phone: '0414-217-6980',
   phoneIntl: '+584142176980',
-  whatsapp: 'https://wa.me/584142176980?text=' + encodeURIComponent('Hola Jesus, vi tu portafolio y quiero hablar de un proyecto.'),
+  whatsapp: 'https://wa.me/584142176980?text=' + encodeURIComponent('Hola Jesús, vi tu portafolio y quiero hablar de un proyecto.'),
 };
 
 // Puntuaciones reales de este portafolio (Lighthouse 12, escritorio de pruebas, 2026-11-30).
@@ -77,9 +77,9 @@ export const experience: Job[] = [
     type: 'Freelance',
     period: '2025 — hoy',
     icon: 'code',
-    tags: ['Marfil Labs', 'SHIWCA', 'BLUD', 'FCV-LUZ', 'Implanmed', 'Holy Mochi', 'Alcamunero'],
+    tags: ['Marfil Labs', 'SHIWCA', 'FCV-LUZ', 'Implanmed', 'Holy Mochi', 'Alcamunero'],
     bullets: [
-      'Sitios para empresas e instituciones del Zulia: SHIWCA, Implanmed, FCV-LUZ, BLUD.',
+      'Sitios para empresas e instituciones del Zulia: SHIWCA, Implanmed y la Facultad de Ciencias Veterinarias de LUZ.',
       'Auditorías SEO técnicas y on-page con Semrush y Search Console.',
       'Campañas de Google Ads y desarrollo de software apoyado en IA.',
     ],
@@ -118,6 +118,7 @@ export const education = {
   current: 11,
   total: 12,
   status: 'En curso · último año',
+  thesis: 'Tesis: BLUD, red de donación de sangre en tiempo real.',
 };
 
 // Cursos y certificaciones. Añade los tuyos; la lista solo se muestra si tiene elementos.
@@ -149,7 +150,7 @@ export const projects: Project[] = [
     stack: ['Astro', 'Tailwind', 'Cloudflare', 'jsPDF'], url: 'https://shiwca.online',
   },
   {
-    slug: 'blud', title: 'BLUD', kind: 'Plataforma social', shot: 'blud-0',
+    slug: 'blud', title: 'BLUD', kind: 'Proyecto de tesis', shot: 'blud-0',
     summary: 'Red de donación de sangre en tiempo real.',
     details: 'Conecta donantes voluntarios con pacientes, bancos de sangre y centros de salud de Maracaibo y San Francisco.',
     highlights: ['Solicitudes urgentes en tiempo real', 'Test de elegibilidad de 20 preguntas', 'Mapa de centros de donación y códigos QR'],
@@ -170,9 +171,9 @@ export const projects: Project[] = [
     stack: ['Astro'], url: 'https://mrsot0.github.io/implanmed/', repo: 'https://github.com/MrSot0/implanmed',
   },
   {
-    slug: 'holy-mochi', title: 'Holy Mochi', kind: 'Landing de marca', shot: 'holy-mochi-0',
+    slug: 'holy-mochi', title: 'Holy Mochi', kind: 'Emprendimiento universitario', shot: 'holy-mochi-0',
     summary: 'Mochis que pican, mochis que retan.',
-    details: 'Landing para una marca de mochis dulces y picantes con retos, con su propio sistema de diseño.',
+    details: 'Landing para un emprendimiento universitario de mochis dulces y picantes con retos, con su propio sistema de diseño.',
     highlights: ['Ruleta del reto interactiva', 'Sección de pago móvil', 'Sistema de diseño documentado'],
     stack: ['Astro', 'Tailwind', 'TypeScript'], url: 'https://holy-mochi.vercel.app', repo: 'https://github.com/MrSot0/holy-mochi',
   },
