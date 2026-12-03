@@ -58,7 +58,7 @@ const data = {
       { name: 'Implanmed', text: 'Catálogo de implantes médicos y quirúrgicos con formulario de cotización.', stack: 'Astro', url: 'mrsot0.github.io/implanmed/' },
       { name: 'Holy Mochi', text: 'Landing para un emprendimiento universitario de mochis, con ruleta interactiva y sistema de diseño documentado.', stack: 'Astro · Tailwind · TypeScript', url: 'holy-mochi.vercel.app' },
     ],
-    edu: { degree: 'Ingeniería Informática', school: 'Universidad Rafael Belloso Chacín (URBE)', status: 'En curso · trimestre 11 de 12' },
+    edu: { degree: 'Ingeniería Informática', school: 'URBE — Universidad Rafael Belloso Chacín', status: 'En curso · trimestre 11 de 12' },
     skills: [
       ['Lenguajes', 'TypeScript, JavaScript, Python, Kotlin, HTML, CSS'],
       ['Frontend y móvil', 'Astro, Tailwind CSS, Node.js, Android (Jetpack Compose)'],
@@ -75,14 +75,14 @@ const data = {
     location: 'Zulia, Venezuela',
     h: { profile: 'Profile', exp: 'Experience', projects: 'Selected projects', edu: 'Education', skills: 'Skills' },
     profile:
-      'Final-year Computer Engineering student at URBE, freelance web developer and founder of Marfil Labs. I design and build websites with Astro, TypeScript and Tailwind that load fast, show up on Google and solve concrete business problems. I complement development with SEO audits, Google Ads campaigns and AI-powered software.',
+      'Final-year Computer Engineering student at URBE, freelance web developer and founder of Marfil Labs. I design and build websites with Astro, TypeScript and Tailwind that load fast, show up on Google and solve concrete business problems. I also run SEO audits and Google Ads campaigns and build AI-powered software.',
     jobs: [
       {
         role: 'Founder · Frontend & SEO developer', org: 'Marfil Labs', type: '', period: '2025–present',
         bullets: [
           'Websites for companies and institutions in Zulia: SHIWCA, Implanmed and the Faculty of Veterinary Sciences at LUZ (FCV-LUZ).',
-          'SHIWCA: corporate website in Astro deployed on Cloudflare Workers, with a mobile PageSpeed score of 96 for performance and 100 for accessibility, best practices and SEO; Search Console: 5.39K impressions in 28 days.',
-          'Google Ads campaign for SHIWCA (Nov\u00a023\u00a0–\u00a0Dec\u00a01,\u00a02026): 412 clicks and 9.35% CTR on a US$11.15 budget ($0.03 average CPC).',
+          'SHIWCA: corporate website in Astro deployed on Cloudflare Workers, with a mobile PageSpeed score of 96 for performance and 100 for accessibility, best practices and SEO; Search Console: 5.39K impressions in the last 28 days.',
+          'Google Ads campaign for SHIWCA (Nov\u00a023\u00a0–\u00a0Dec\u00a01,\u00a02026): 412 clicks and 9.35% CTR with US$11.15 spent (US$0.03 average CPC).',
           'Technical and on-page SEO audits with Semrush and Google Search Console.',
         ],
       },
@@ -105,9 +105,9 @@ const data = {
       { name: 'BLUD', text: 'Thesis project. Real-time blood donation network: urgent requests, eligibility quiz and donation center map.', stack: 'Astro · Supabase', url: 'blud-alpha.vercel.app' },
       { name: 'FCV-LUZ', text: 'Multi-page website for the Faculty of Veterinary Sciences, University of Zulia, with interactive maps.', stack: 'Astro · TypeScript · Leaflet', url: 'fcvet.vercel.app' },
       { name: 'Implanmed', text: 'Catalog of medical and surgical implants with a quote request form.', stack: 'Astro', url: 'mrsot0.github.io/implanmed/' },
-      { name: 'Holy Mochi', text: 'Landing page for a university student startup selling mochis, with an interactive challenge wheel and a documented design system.', stack: 'Astro · Tailwind · TypeScript', url: 'holy-mochi.vercel.app' },
+      { name: 'Holy Mochi', text: 'Landing page for a university student startup selling mochis, with an interactive wheel and a documented design system.', stack: 'Astro · Tailwind · TypeScript', url: 'holy-mochi.vercel.app' },
     ],
-    edu: { degree: 'Computer Engineering', school: 'Rafael Belloso Chacín University (URBE)', status: 'In progress · term 11 of 12' },
+    edu: { degree: 'Computer Engineering', school: 'URBE — Rafael Belloso Chacín University', status: 'In progress · term 11 of 12' },
     skills: [
       ['Languages', 'TypeScript, JavaScript, Python, Kotlin, HTML, CSS'],
       ['Frontend & mobile', 'Astro, Tailwind CSS, Node.js, Android (Jetpack Compose)'],
@@ -141,7 +141,7 @@ const I = {
 };
 const logo = (icon) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="${icon.path}"/></svg>`;
 const skillGroups = (lang) => [
-  { label: { es: 'Lenguajes', en: 'Languages' }, items: [['TypeScript', si.siTypescript], ['JavaScript', si.siJavascript], ['Python', si.siPython], ['Kotlin', si.siKotlin], ['HTML', si.siHtml5], ['CSS', si.siCss]] },
+  { label: { es: 'Lenguajes de programación', en: 'Programming languages' }, items: [['TypeScript', si.siTypescript], ['JavaScript', si.siJavascript], ['Python', si.siPython], ['Kotlin', si.siKotlin], ['HTML', si.siHtml5], ['CSS', si.siCss]] },
   { label: { es: 'Frontend y móvil', en: 'Frontend & mobile' }, items: [['Astro', si.siAstro], ['Tailwind CSS', si.siTailwindcss], ['Node.js', si.siNodedotjs], ['Jetpack Compose', si.siJetpackcompose || si.siAndroid]] },
   { label: { es: 'Bases de datos', en: 'Databases' }, items: [['MySQL', si.siMysql], ['PostgreSQL', si.siPostgresql], ['Supabase', si.siSupabase]] },
   { label: { es: 'SEO y marketing', en: 'SEO & marketing' }, items: [[lang === 'es' ? 'SEO técnico' : 'Technical SEO', null, I.chart], ['Google Ads', si.siGoogleads], ['Semrush', si.siSemrush], ['Search Console', si.siGooglesearchconsole], ['Analytics', si.siGoogleanalytics]] },
@@ -172,13 +172,12 @@ body { font-family: 'SG', system-ui, sans-serif; color: var(--ink); font-size: 8
 a { color: inherit; text-decoration: none; }
 svg { display: block; }
 
-header { flex: none; position: relative; background: var(--navy); color: #f1f4ef; padding: 8.5mm 12mm 7.5mm; display: flex; gap: 6.5mm; align-items: center; overflow: hidden; }
-header::after { content: ''; position: absolute; right: -18mm; top: -22mm; width: 70mm; height: 70mm; border-radius: 50%; border: 1px solid rgb(92 200 240 / .25); box-shadow: 0 0 0 9mm rgb(92 200 240 / .05), 0 0 0 18mm rgb(92 200 240 / .04); }
+header { flex: none; background: var(--navy) radial-gradient(circle at 100% 0, transparent 30mm, rgb(92 200 240 / .22) 30.2mm, transparent 30.6mm, transparent 39mm, rgb(92 200 240 / .06) 39mm, transparent 48mm); color: #f1f4ef; padding: 8.5mm 12mm 7.5mm; display: flex; gap: 6.5mm; align-items: center; overflow: hidden; }
 .photo { width: 25mm; height: 25mm; border-radius: 50%; padding: 1mm; background: linear-gradient(140deg, #5cc8f0, #0f6b99); flex: none; }
 .photo img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: 50% 15%; display: block; }
 h1 { font-size: 25pt; line-height: 1; letter-spacing: -0.01em; font-weight: 700; }
 .role { margin-top: 1.8mm; font-size: 10.6pt; color: var(--sky); font-weight: 600; }
-.contact { margin-top: 3mm; display: flex; flex-wrap: wrap; gap: 1.4mm 3.6mm; font-size: 8pt; color: #dbe6ec; }
+.contact { margin-top: 3mm; display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 1.4mm 5mm; font-size: 8pt; color: #dbe6ec; }
 .contact span, .contact a { display: inline-flex; align-items: center; gap: 1.5mm; }
 .contact svg { width: 3.4mm; height: 3.4mm; color: var(--sky); flex: none; }
 
@@ -193,12 +192,10 @@ h2::after { content: ''; flex: 1; height: 1px; background: var(--line); margin-l
 
 .profile { color: var(--muted); }
 
-.timeline { position: relative; padding-left: 5mm; }
-.timeline::before { content: ''; position: absolute; left: 1.15mm; top: 1.6mm; bottom: 1mm; width: 1.5px; background: linear-gradient(var(--accent), var(--line)); }
-.job { position: relative; }
+.timeline { background: linear-gradient(var(--accent), var(--line)) 1.1mm 2mm / 1.5px calc(100% - 3mm) no-repeat; }
+.job { padding-left: 5mm; background: radial-gradient(circle, #fff 0 .7mm, var(--accent) .75mm 1.2mm, transparent 1.25mm) 0 .9mm / 2.6mm 2.6mm no-repeat; }
+.job:first-child { background-image: radial-gradient(circle, var(--accent) 0 1.2mm, transparent 1.25mm); }
 .job + .job { margin-top: 3mm; }
-.job::before { content: ''; position: absolute; left: -5mm; top: 1.15mm; width: 2.4mm; height: 2.4mm; border-radius: 50%; background: #fff; border: 2px solid var(--accent); }
-.job:first-child::before { background: var(--accent); box-shadow: 0 0 0 1mm rgb(15 107 153 / .15); }
 .job h3 { display: flex; justify-content: space-between; gap: 3mm; align-items: baseline; font-size: 9.8pt; color: var(--navy); font-weight: 700; }
 .org { display: block; color: var(--accent); font-weight: 500; font-size: 8.6pt; }
 .period { font-family: 'JBM', monospace; font-size: 7.8pt; font-weight: 500; color: var(--navy); background: #e3eef7; border-radius: 1mm; padding: .3mm 1.6mm; white-space: nowrap; }
@@ -218,13 +215,13 @@ b.k { color: var(--navy); }
 .group h3 { font-size: 7.6pt; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 700; margin-bottom: 1.2mm; }
 .chips { display: flex; flex-wrap: wrap; gap: 1.2mm; list-style: none; padding: 0; margin: 0; }
 .chips li { margin: 0; display: inline-flex; align-items: center; gap: 1.2mm; background: #fff; border: 1px solid var(--line); border-radius: 1.2mm; padding: .7mm 1.8mm; font-size: 8pt; color: var(--ink); }
-.chips svg { width: 3mm; height: 3mm; color: var(--navy); flex: none; }
+.chips svg { width: 3.3mm; height: 3.3mm; color: var(--navy); flex: none; }
 
 .langs { list-style: none; padding: 0; display: grid; gap: 1.8mm; }
 .langs li { margin: 0; }
 .langs .top { display: flex; justify-content: space-between; }
 .langs b { color: var(--navy); }
-.langs small { font-size: 7.8pt; color: var(--muted); }
+.langs small { font-size: 7.8pt; color: var(--navy); }
 .dots { display: flex; gap: 1mm; margin-top: .8mm; }
 .dots i { flex: 1; height: 1.4mm; border-radius: 1mm; background: var(--line); }
 .dots i.on { background: var(--accent); }
