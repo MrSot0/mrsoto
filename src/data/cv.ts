@@ -12,7 +12,7 @@ import {
 export type SocialKind = 'github' | 'linkedin' | 'instagram' | 'whatsapp' | 'email';
 export interface Social { kind: SocialKind; label: string; href: string }
 
-export interface Job { role: string; org: string; type: string; period: string; icon: 'code' | 'support'; bullets: string[]; tags: string[] }
+export interface Job { role: string; org: string; type: string; period: string; icon: 'code' | 'web' | 'support'; bullets: string[]; tags: string[] }
 export interface Tech { name: string; icon: SimpleIcon }
 
 export interface Project {
@@ -36,10 +36,11 @@ export const profile = {
   typed: [
     'desarrollo sitios con Astro y TypeScript.',
     'audito y mejoro el SEO de tu web.',
+    'hago webs a medida como freelance.',
     'gestiono campañas en Google Ads.',
     'construyo software con IA.',
   ],
-  intro: 'Ingeniero informático en formación (trimestre 11 de 12) y fundador de Marfil Labs.',
+  intro: 'Ingeniero informático en formación (trimestre 11 de 12), desarrollador web freelance y fundador de Marfil Labs.',
   statement:
     'Diseño y desarrollo sitios que cargan rápido, aparecen en Google y resuelven un problema concreto del negocio. Lo hago desde mi estudio, Marfil Labs, mientras termino Ingeniería Informática.',
   studio: { name: 'Marfil Labs', href: 'https://marfil-labs.com' },
@@ -81,6 +82,19 @@ export const experience: Job[] = [
       'Sitios para empresas e instituciones del Zulia: SHIWCA, Implanmed, FCV-LUZ, BLUD.',
       'Auditorías SEO técnicas y on-page con Semrush y Search Console.',
       'Campañas de Google Ads y desarrollo de software apoyado en IA.',
+    ],
+  },
+  {
+    role: 'Desarrollador web freelance',
+    org: 'Proyectos independientes',
+    type: 'Freelance',
+    period: '2025 — hoy',
+    icon: 'web',
+    tags: ['Astro', 'TypeScript', 'Tailwind', 'Figma', 'Vercel', 'GitHub Pages'],
+    bullets: [
+      'Sitios web a medida para clientes particulares y pequeños negocios.',
+      'Del diseño en Figma al despliegue en Vercel o GitHub Pages.',
+      'Landings, catálogos, portales de contenido y sitios institucionales.',
     ],
   },
   {

@@ -48,6 +48,20 @@
 }
 
 html { scroll-behavior: smooth; }
+
+/* Barra de desplazamiento azul (estándar + respaldo WebKit/Safari) */
+:root { --sb-thumb: #0f6b99; --sb-thumb-hover: #003b5c; --sb-track: #dbe8f2; }
+.dark { --sb-thumb: #2f8fbf; --sb-thumb-hover: #5cc8f0; --sb-track: #071825; }
+@supports (scrollbar-color: red blue) {
+  html { scrollbar-color: var(--sb-thumb) var(--sb-track); scrollbar-width: thin; }
+  .flow-canvas, dialog { scrollbar-color: #2f8fbf transparent; scrollbar-width: thin; }
+}
+@supports not (scrollbar-color: red blue) {
+  ::-webkit-scrollbar { width: 12px; height: 10px; }
+  ::-webkit-scrollbar-track { background: var(--sb-track); }
+  ::-webkit-scrollbar-thumb { background: var(--sb-thumb); border: 3px solid var(--sb-track); border-radius: 999px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--sb-thumb-hover); }
+}
 h1, h2, h3 { text-wrap: balance; }
 p, li { text-wrap: pretty; }
 ::selection { background: #5cc8f0; color: #05141f; }

@@ -8,14 +8,23 @@ const T = EN
 // Header al hacer scroll, sección activa, modales con View Transitions y "Descargar CV".
 const header = document.getElementById('site-header');
 const toTop = document.getElementById('to-top');
+let lastY = window.scrollY;
 const onScroll = () => {
-  const past = window.scrollY > window.innerHeight * 0.85;
+  const y = window.scrollY;
+  const past = y > window.innerHeight * 0.85;
   header?.toggleAttribute('data-scrolled', past);
+  // Se oculta al bajar y reaparece al subir (nunca con el menú abierto o con foco dentro)
+  if (Math.abs(y - lastY) > 6) {
+    const busy = !!header?.querySelector('details[open]') || !!header?.contains(document.activeElement);
+    header?.toggleAttribute('data-hidden', y > lastY && y > 160 && !busy);
+    lastY = y;
+  }
   toTop?.toggleAttribute('data-hidden', !past);
   toTop?.setAttribute('tabindex', past ? '0' : '-1');
 };
 onScroll();
 window.addEventListener('scroll', onScroll, { passive: true });
+header?.addEventListener('focusin', () => header.removeAttribute('data-hidden'));
 
 const links = document.querySelectorAll<HTMLAnchorElement>('[data-nav]');
 const byId = new Map<string, HTMLAnchorElement>();

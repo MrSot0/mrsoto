@@ -7,10 +7,11 @@ export const profileEn = {
   typed: [
     'build websites with Astro and TypeScript.',
     'audit and improve your site’s SEO.',
+    'build custom websites as a freelancer.',
     'run Google Ads campaigns.',
     'build AI-powered software.',
   ],
-  intro: 'Computer Engineering student (term 11 of 12) and founder of Marfil Labs.',
+  intro: 'Computer Engineering student (term 11 of 12), freelance web developer and founder of Marfil Labs.',
   statement:
     'I design and build websites that load fast, show up on Google and solve a real business problem. I do it through my studio, Marfil Labs, while I finish my Computer Engineering degree.',
   location: 'Zulia, Venezuela',
@@ -35,6 +36,18 @@ export const experienceEn: Pick<Job, 'role' | 'org' | 'type' | 'period' | 'bulle
       'Websites for companies and institutions in Zulia: SHIWCA, Implanmed, FCV-LUZ, BLUD.',
       'Technical and on-page SEO audits with Semrush and Search Console.',
       'Google Ads campaigns and AI-assisted software development.',
+    ],
+  },
+  {
+    role: 'Freelance web developer',
+    org: 'Independent projects',
+    type: 'Freelance',
+    period: '2025 — now',
+    tags: ['Astro', 'TypeScript', 'Tailwind', 'Figma', 'Vercel', 'GitHub Pages'],
+    bullets: [
+      'Custom websites for individual clients and small businesses.',
+      'From Figma design to deployment on Vercel or GitHub Pages.',
+      'Landing pages, catalogs, content portals and institutional sites.',
     ],
   },
   {
