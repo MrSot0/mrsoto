@@ -5,7 +5,7 @@ const { t, cv } = useI18n(Astro.currentLocale);
 const { education, courses } = cv;
 const pct = Math.round((education.current / education.total) * 100);
 ---
-<Section id="estudios" title={t.studiesTitle} class="bg-tint">
+<Section id="estudios" title={t.studiesTitle} class="bg-bg">
   <article class="reveal mx-auto max-w-3xl rounded-lg border border-line bg-surface p-8 sm:p-12">
     <svg class="mx-auto size-10 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5zM6 12v5c3 2 9 2 12 0v-5"/></svg>
     <h3 class="display mt-4 text-[clamp(2rem,4.5vw,3rem)] text-navy dark:text-ink">{education.degree}</h3>

@@ -12,7 +12,8 @@
   --muted: #4b5b66;
   --line: #d3dee6;
   --accent: #0f6b99;
-  --tint: #e2ecf2;        /* niebla azul para bandas */
+  --tint: #e2ecf2;        /* niebla azul: solo acentos pequeños */
+  --frost: #edf3f8;       /* blanco azulado para fondos de sección */
   color-scheme: light;
 }
 .dark {
@@ -23,6 +24,7 @@
   --line: #163550;
   --accent: #5cc8f0;
   --tint: #0a2030;
+  --frost: #081b29;
   color-scheme: dark;
 }
 
@@ -34,6 +36,7 @@
   --color-line: var(--line);
   --color-accent: var(--accent);
   --color-tint: var(--tint);
+  --color-frost: var(--frost);
   --color-ocean: #0f6b99;
   --color-ivory: #f1f4ef;
   --color-tinta: #05141f;
@@ -90,6 +93,31 @@ p, li { text-wrap: pretty; }
       animation-timeline: view();
       animation-range: entry 20% cover 55%;
     }
+  }
+}
+
+/* ── 2b. Trayectoria: línea que se dibuja, nodos que aparecen, fotos que se abren ── */
+@keyframes draw-line { from { scale: 1 0; } to { scale: 1 1; } }
+@keyframes node-pop { 0% { scale: .3; opacity: 0; } 70% { scale: 1.12; opacity: 1; } 100% { scale: 1; opacity: 1; } }
+@keyframes node-ring { from { box-shadow: 0 0 0 0 color-mix(in oklab, var(--accent) 45%, transparent); } to { box-shadow: 0 0 0 14px transparent; } }
+@keyframes open-left { from { clip-path: inset(0 0 0 100%); scale: 1.08; } to { clip-path: inset(0); scale: 1; } }
+@keyframes open-right { from { clip-path: inset(0 100% 0 0); scale: 1.08; } to { clip-path: inset(0); scale: 1; } }
+@keyframes rise { from { opacity: 0; translate: 0 1.75rem; } }
+@keyframes zoom-out { from { scale: 1.12; } to { scale: 1; } }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .traj-fill { transform-origin: top; animation: draw-line linear both; animation-timeline: --traj; animation-range: entry 30% exit 70%; }
+    .traj-list { view-timeline: --traj block; }
+    .traj-node { animation: node-pop linear both; animation-timeline: view(); animation-range: entry 60% cover 40%; }
+    .traj-node.is-on { animation: node-pop linear both, node-ring linear both; animation-timeline: view(), view(); animation-range: entry 60% cover 40%, cover 35% cover 60%; }
+    .traj-media[data-side="start"] > * { animation: open-left linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+    .traj-media[data-side="end"] > * { animation: open-right linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+    .traj-body > * { animation: rise linear both; animation-timeline: view(); animation-range: entry 10% cover 35%; }
+    .traj-body > :nth-child(2) { animation-range: entry 20% cover 40%; }
+    .traj-body > :nth-child(3) { animation-range: entry 30% cover 45%; }
+    .traj-body > :nth-child(n+4) { animation-range: entry 40% cover 50%; }
+    .collage-tile img { animation: zoom-out linear both; animation-timeline: view(); animation-range: entry 0% cover 60%; }
   }
 }
 

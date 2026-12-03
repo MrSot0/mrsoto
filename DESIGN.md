@@ -18,6 +18,7 @@ Base: la identidad de **Marfil Labs** (estudio de Jesus) llevada a tonos azules 
 | `surface` | `#FAFBF8` | `#0A2030` | Modal, superficies |
 | `ink` | `#05141F` | `#F1F4EF` | Texto principal |
 | `muted` | `#4B5B66` | `#9DB0BC` | Texto secundario |
+| `frost` | `#EDF3F8` blanco azulado | `#081B29` | Fondos de sección (Sobre mí, Contacto, filas de Trayectoria) |
 | `line` | `#D3DEE6` niebla azul | `#163550` | Separadores |
 | `accent` | `#0F6B99` océano | `#5CC8F0` celeste | Enlaces, acciones |
 | `navy` | `#003B5C` | `#003B5C` | Bloques de marca |
@@ -38,7 +39,9 @@ El hero es siempre oscuro (tinta) para que el collage y el nombre se lean en amb
 ## Forma
 - Radio: 6px (pequeño y preciso). Sin sombras decorativas; profundidad con capas de imagen.
 - Proyectos: filas horizontales a todo el ancho; captura a la izquierda, panel azul (navy/océano alternos) a la derecha.
-- El azul domina: header al hacer scroll, banda del stack, paneles de proyectos, contacto y footer en navy/océano; Trayectoria en niebla azul.
+- El azul no domina: se alternan marfil (`bg`), blanco (`surface`) y blanco azulado (`frost`); navy queda para títulos, etiquetas de fecha, el footer y paneles puntuales.
+- Sobre mí: collage de fotos (src/assets/about, ver LEEME.md) con ilustración de respaldo mientras falte la foto.
+- Trayectoria: filas a todo el ancho, imagen a media pantalla y contenido al lado; los nodos van en la costura (src/assets/trayectoria).
 
 ## Idiomas
 - Español en `/` e inglés en `/en/` (Astro i18n). Textos de interfaz en `src/i18n/ui.ts`; contenido en `src/data/cv.ts` (es) y `src/data/cv.en.ts` (en).
@@ -48,4 +51,5 @@ El hero es siempre oscuro (tinta) para que el collage y el nombre se lean en amb
 - Títulos y bloques: `animation-timeline: view()` (revelado al hacer scroll).
 - Frase de "Sobre mí": la tinta se rellena con el scroll (`background-clip: text` + view timeline).
 - Proyecto → modal: View Transitions API (la imagen viaja de la tarjeta al modal).
+- Trayectoria: la línea central se dibuja con el scroll, los nodos aparecen con un pulso, las imágenes se abren desde la costura y el texto sube en cascada.
 - Collage: tres filas en marquesina lenta, en sentidos alternos.
