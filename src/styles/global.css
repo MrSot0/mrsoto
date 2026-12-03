@@ -121,12 +121,14 @@ p, li { text-wrap: pretty; }
   }
 }
 
-/* ── 2c. Flujo de agentes (Sobre mí → IA): la señal recorre las líneas ── */
+/* ── 2c. Flujo n8n (Sobre mí → IA): lienzo con puntos y ejecución animada ── */
+.flow-canvas { background-image: radial-gradient(rgb(241 244 239 / .09) 1px, transparent 1px); background-size: 18px 18px; }
+.n8n-node > :first-child { fill: #0c2a3e; stroke: #7d8f9b; stroke-width: 1.5; }
 @keyframes flow-dash { to { stroke-dashoffset: -16; } }
-@keyframes flow-glow { 0%, 100% { border-color: rgb(241 244 239 / .2); } 50% { border-color: #5cc8f0; } }
+@keyframes node-run { 0%, 60%, 100% { stroke: #7d8f9b; } 20%, 40% { stroke: #5cc8f0; } }
 @media (prefers-reduced-motion: no-preference) {
-  .flow-line { stroke-dasharray: 4 4; animation: flow-dash .8s linear infinite; }
-  .flow li.flow-node { animation: flow-glow 2.4s ease-in-out var(--d, 0s) infinite; }
+  .flow-line { stroke-dasharray: 5 5; animation: flow-dash .9s linear infinite; }
+  .n8n-node > :first-child { animation: node-run 3s ease-in-out var(--d, 0s) infinite; }
 }
 
 /* ── 3. Collage del hero: marquesina infinita ─────────────────── */

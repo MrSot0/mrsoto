@@ -10,6 +10,7 @@ import { photo } from '../lib/photos';
 import seoShot from '../assets/about/seo.jpg';
 import adsShot from '../assets/about/ads.jpg';
 import adShot from '../assets/about/ads-anuncio.jpg';
+import psShot from '../assets/about/seo-pagespeed.jpg';
 
 const { t, cv } = useI18n(Astro.currentLocale);
 const { profile, services, projects } = cv;
@@ -24,6 +25,8 @@ const site = await webp(shot('shiwca-0'), 900);
 const seoImg = await webp(seoShot, 1000);
 const adsImg = await webp(adsShot, 1000);
 const adImg = await webp(adShot, 640);
+const psImg = await webp(psShot, 600);
+const nd = b.flowNodes;
 
 const tile = 'collage-tile reveal relative overflow-hidden rounded-xl border border-line bg-surface';
 const caption = 'px-6 pb-7 pt-5 text-center';
@@ -68,15 +71,18 @@ const frame = 'overflow-hidden rounded-lg border border-line bg-white shadow-sm'
       )}
     </article>
 
-    <!-- SEO: Search Console real -->
+    <!-- SEO: Search Console + PageSpeed reales de shiwca.online -->
     <article class:list={[tile, 'lg:col-span-5']}>
-      <div class="bg-frost p-5 sm:p-6">
+      <div class="relative bg-frost p-5 pb-14 sm:p-6 sm:pb-16">
         <figure class={frame}>
           <img src={seoImg} alt={b.seoAlt} width="880" height="432" loading="lazy" decoding="async" class="w-full" />
         </figure>
-        <p class="mt-3 text-center font-mono text-[11px] text-muted">{b.seoProof}</p>
+        <figure class="absolute inset-x-8 bottom-4 overflow-hidden rounded-lg bg-white shadow-xl ring-1 ring-black/10 sm:inset-x-12">
+          <img src={psImg} alt={b.psAlt} width="600" height="110" loading="lazy" decoding="async" class="w-full" />
+        </figure>
       </div>
-      <div class={caption}>
+      <p class="mt-3 px-6 text-center font-mono text-[11px] text-muted">{b.seoProof}</p>
+      <div class:list={[caption, 'pt-2']}>
         <h3 class={title}>{seo.title}</h3>
         <p class="mx-auto mt-1 max-w-[46ch] text-muted">{seo.text}</p>
       </div>
@@ -101,30 +107,81 @@ const frame = 'overflow-hidden rounded-lg border border-line bg-white shadow-sm'
 
     <!-- IA: flujo de agentes con Claude Code -->
     <article class:list={[tile, 'lg:col-span-7']}>
-      <div class="flow bg-tinta px-5 py-7 font-mono text-[12px] text-ivory sm:px-8" role="img" aria-label={`${b.flowTitle}: ${b.flowLead} → ${b.flowAgents.map((a) => a.n).join(', ')} → ${b.flowDone.join(', ')}`}>
-        <p class="text-ivory/85"><span class="text-sky">›</span> {b.flowPrompt}</p>
+      <div class="flow-canvas relative overflow-x-auto bg-tinta" tabindex="0" role="region" aria-label={b.flowTitle}>
+        <p class="sticky left-0 px-5 pt-5 font-mono text-[11px] text-ivory/70 sm:px-8">{b.flowNote}</p>
+        <svg viewBox="0 0 600 300" class="block w-full min-w-[34rem] px-3 pb-4" role="img"
+          aria-label={`${nd.hook} → ${nd.agent} (${nd.model}, ${nd.memory}, ${nd.tool}) → ${nd.ifn} → ${nd.yes} / ${nd.no}`}>
+          <g fill="none" stroke="#7d8f9b" stroke-width="2">
+            <path class="flow-line" d="M90 130H140" />
+            <path class="flow-line" d="M290 130H335" />
+            <path class="flow-line" d="M405 130C445 130 440 65 480 65" />
+            <path class="flow-line" d="M405 130C445 130 440 225 480 225" />
+          </g>
+          <g fill="none" stroke="#7d8f9b" stroke-width="1.5" stroke-dasharray="3 4">
+            <path d="M160 170V223M215 170V223M270 170V223" />
+          </g>
+          <g font-family="JetBrains Mono Variable, monospace" text-anchor="middle">
+            <text x="432" y="84" font-size="11" fill="#3ddc97">true</text>
+            <text x="432" y="186" font-size="11" fill="#ff9e8f">false</text>
+          </g>
 
-        <div class="mt-4 flex justify-center">
-          <span class="flow-node rounded-md border border-sky/50 bg-navy px-3 py-2 text-center"><span class="text-sky">◆</span> {b.flowLead}</span>
-        </div>
-        <!-- Conectores: uno baja del orquestador y se reparte en tres -->
-        <svg class="mx-auto h-8 w-full max-w-md" viewBox="0 0 300 32" preserveAspectRatio="none" aria-hidden="true">
-          <path class="flow-line" d="M150 0V12M50 12H250M50 12V32M150 12V32M250 12V32" fill="none" stroke="#5cc8f0" stroke-width="1.5" vector-effect="non-scaling-stroke" />
+          <!-- Nodos principales -->
+          <g class="n8n-node" style="--d:0s">
+            <path d="M55 95h25a10 10 0 0 1 10 10v50a10 10 0 0 1-10 10H55a35 35 0 0 1 0-70z" />
+            <path d="M58 112l-9 20h9l-4 16 13-22h-9l5-14z" fill="#ff8a65" stroke="none" />
+          </g>
+          <g class="n8n-node" style="--d:.5s">
+            <rect x="140" y="90" width="150" height="80" rx="10" />
+            <path d="M160 116l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#5cc8f0" stroke="none" />
+          </g>
+          <g class="n8n-node" style="--d:1s">
+            <rect x="335" y="95" width="70" height="70" rx="10" />
+            <path d="M356 118h10l8 12-8 12h-10M374 130h10" fill="none" stroke="#5cc8f0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+          </g>
+          <g class="n8n-node" style="--d:1.5s">
+            <rect x="480" y="30" width="70" height="70" rx="10" />
+            <path d="M500 50h30a5 5 0 0 1 5 5v18a5 5 0 0 1-5 5h-18l-8 7v-7h-4a5 5 0 0 1-5-5V55a5 5 0 0 1 5-5z" fill="none" stroke="#25d366" stroke-width="2.5" stroke-linejoin="round" /><path d="M505 61h20M505 67h13" stroke="#25d366" stroke-width="2.5" stroke-linecap="round" />
+          </g>
+          <g class="n8n-node" style="--d:1.5s">
+            <rect x="480" y="190" width="70" height="70" rx="10" />
+            <rect x="499" y="212" width="32" height="24" rx="3" fill="none" stroke="#ff9e8f" stroke-width="2.5" />
+            <path d="M500 214l15 11 15-11" fill="none" stroke="#ff9e8f" stroke-width="2.5" stroke-linejoin="round" />
+          </g>
+
+          <!-- Sub-nodos del agente -->
+          <g fill="#0c2a3e" stroke="#7d8f9b" stroke-width="1.5">
+            <circle cx="160" cy="245" r="21" /><circle cx="215" cy="245" r="21" /><circle cx="270" cy="245" r="21" />
+          </g>
+          <g fill="#c9d6de" stroke="none">
+            <path d="M160 235l2.5 6.5 6.5 2.5-6.5 2.5-2.5 6.5-2.5-6.5-6.5-2.5 6.5-2.5z" />
+            <ellipse cx="215" cy="238" rx="9" ry="3.5" /><path d="M206 238v13c0 2 4 3.5 9 3.5s9-1.5 9-3.5v-13c0 2-4 3.5-9 3.5s-9-1.5-9-3.5z" opacity=".7" />
+            <path d="M261 236h18v18h-18zM261 242h18M261 248h18M267 236v18" fill="none" stroke="#c9d6de" stroke-width="1.6" />
+          </g>
+
+          <!-- Comprobaciones de ejecución -->
+          <g fill="#3ddc97" stroke="none">
+            <circle cx="88" cy="97" r="7" /><circle cx="288" cy="92" r="7" /><circle cx="403" cy="97" r="7" /><circle cx="548" cy="32" r="7" />
+          </g>
+          <g fill="none" stroke="#05141f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M85 97l2 2 4-4M285 92l2 2 4-4M400 97l2 2 4-4M545 32l2 2 4-4" />
+          </g>
+
+          <g font-family="Space Grotesk Variable, sans-serif" text-anchor="middle" fill="#f1f4ef">
+            <text x="225" y="127" font-size="15" font-weight="700">{nd.agent}</text>
+            <text x="225" y="147" font-size="11" fill="#9db0bc">{nd.agentSub}</text>
+            <text x="55" y="188" font-size="13" font-weight="600">{nd.hook}</text>
+            <text x="55" y="204" font-size="11" fill="#9db0bc">{nd.hookSub}</text>
+            <text x="370" y="188" font-size="13" font-weight="600">{nd.ifn}</text>
+            <text x="370" y="204" font-size="11" fill="#9db0bc">{nd.ifSub}</text>
+            <text x="515" y="118" font-size="13" font-weight="600">{nd.yes}</text>
+            <text x="515" y="134" font-size="11" fill="#9db0bc">{nd.yesSub}</text>
+            <text x="515" y="278" font-size="13" font-weight="600">{nd.no}</text>
+            <text x="515" y="294" font-size="11" fill="#9db0bc">{nd.noSub}</text>
+            <text x="160" y="284" font-size="10.5" fill="#9db0bc">{nd.model}</text>
+            <text x="215" y="284" font-size="10.5" fill="#9db0bc">{nd.memory}</text>
+            <text x="270" y="284" font-size="10.5" fill="#9db0bc">{nd.tool}</text>
+          </g>
         </svg>
-        <ul class="grid grid-cols-3 gap-2">
-          {b.flowAgents.map((a, i) => (
-            <li class="flow-node rounded-md border border-ivory/20 bg-ivory/5 px-2 py-2.5 text-center" style={`--d:${i * 0.4}s`}>
-              <span class="block font-semibold text-ivory">{a.n}</span>
-              <span class="mt-0.5 block text-[11px] leading-tight text-ivory/70">{a.d}</span>
-            </li>
-          ))}
-        </ul>
-        <svg class="mx-auto h-8 w-full max-w-md" viewBox="0 0 300 32" preserveAspectRatio="none" aria-hidden="true">
-          <path class="flow-line" d="M50 0V20M150 0V20M250 0V20M50 20H250M150 20V32" fill="none" stroke="#5cc8f0" stroke-width="1.5" vector-effect="non-scaling-stroke" />
-        </svg>
-        <ul class="flex flex-wrap justify-center gap-2">
-          {b.flowDone.map((d) => <li class="rounded-full border border-[#3ddc97]/40 bg-[#3ddc97]/10 px-3 py-1 text-[11px] text-[#7ff0bf]">✓ {d}</li>)}
-        </ul>
       </div>
       <div class={caption}>
         <h3 class={title}>{ai.title}</h3>
