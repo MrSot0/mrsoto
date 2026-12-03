@@ -6,7 +6,7 @@ import type { SimpleIcon } from 'simple-icons';
 import {
   siKotlin, siJavascript, siTypescript, siPython, siHtml5, siCss,
   siAstro, siTailwindcss, siNodedotjs, siAndroid, siMysql, siPostgresql, siSupabase,
-  siFigma, siGoogleads, siSemrush, siGooglesearchconsole, siGoogleanalytics, siGit, siGithub,
+  siFigma, siCloudflare, siGoogleads, siSemrush, siGooglesearchconsole, siGoogleanalytics, siGit, siGithub,
 } from 'simple-icons';
 
 export type SocialKind = 'github' | 'linkedin' | 'instagram' | 'whatsapp' | 'email';
@@ -90,10 +90,10 @@ export const experience: Job[] = [
     type: 'Freelance',
     period: '2025 — hoy',
     icon: 'web',
-    tags: ['Astro', 'TypeScript', 'Tailwind', 'Figma', 'Vercel', 'GitHub Pages'],
+    tags: ['Astro', 'TypeScript', 'Tailwind', 'Figma', 'Cloudflare'],
     bullets: [
       'Sitios web a medida para clientes particulares y pequeños negocios.',
-      'Del diseño en Figma al despliegue en Vercel o GitHub Pages.',
+      'Del diseño en Figma al despliegue en Cloudflare.',
       'Landings, catálogos, portales de contenido y sitios institucionales.',
     ],
   },
@@ -130,7 +130,7 @@ export const stack: Tech[] = [
   t('HTML', siHtml5), t('CSS', siCss), t('Astro', siAstro), t('Tailwind', siTailwindcss),
   t('Node.js', siNodedotjs), t('Android', siAndroid), t('MySQL', siMysql), t('PostgreSQL', siPostgresql),
   t('Supabase', siSupabase), t('Figma', siFigma), t('Semrush', siSemrush), t('Google Ads', siGoogleads),
-  t('Search Console', siGooglesearchconsole), t('Analytics', siGoogleanalytics), t('Git', siGit), t('GitHub', siGithub),
+  t('Search Console', siGooglesearchconsole), t('Analytics', siGoogleanalytics), t('Cloudflare', siCloudflare), t('Git', siGit), t('GitHub', siGithub),
 ];
 
 export const projects: Project[] = [

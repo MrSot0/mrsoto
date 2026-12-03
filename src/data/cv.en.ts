@@ -43,10 +43,10 @@ export const experienceEn: Pick<Job, 'role' | 'org' | 'type' | 'period' | 'bulle
     org: 'Independent projects',
     type: 'Freelance',
     period: '2025 — now',
-    tags: ['Astro', 'TypeScript', 'Tailwind', 'Figma', 'Vercel', 'GitHub Pages'],
+    tags: ['Astro', 'TypeScript', 'Tailwind', 'Figma', 'Cloudflare'],
     bullets: [
       'Custom websites for individual clients and small businesses.',
-      'From Figma design to deployment on Vercel or GitHub Pages.',
+      'From Figma design to deployment on Cloudflare.',
       'Landing pages, catalogs, content portals and institutional sites.',
     ],
   },
