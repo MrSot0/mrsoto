@@ -10,7 +10,7 @@ Trabajo a diario con TypeScript, JavaScript, Astro, Tailwind CSS, Node.js y Supa
 
 En paralelo trabajo a medio tiempo en soporte técnico en el laboratorio de computación de la URBE. Atender a estudiantes y docentes me enseñó a explicar problemas técnicos con claridad y a resolverlos con orden, algo que llevo a cada proyecto.
 
-Pueden ver mi trabajo en marfil-labs.com y mi código en github.com/MrSot0. Me encantaría conversar sobre cómo puedo aportar a su equipo. Gracias por su tiempo.
+Pueden ver mi portafolio en mrsoto.vercel.app y mi código en github.com/MrSot0. Me encantaría conversar sobre cómo puedo aportar a su equipo. Gracias por su tiempo.
 
 Atentamente,
 Jesús Soto

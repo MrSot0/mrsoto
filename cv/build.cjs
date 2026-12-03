@@ -16,6 +16,7 @@ const contact = {
   phone: '+58 414-217-6980',
   github: 'github.com/MrSot0',
   studio: 'marfil-labs.com',
+  portfolio: 'mrsoto.vercel.app',
 };
 
 const data = {
@@ -242,6 +243,7 @@ b.k { color: var(--navy); }
       <span>${I.pin}${esc(d.location)}</span>
       <a href="mailto:${contact.email}">${I.mail}${contact.email}</a>
       <a href="https://wa.me/584142176980">${I.phone}${contact.phone}</a>
+      <a href="https://${contact.portfolio}">${I.web}${contact.portfolio}</a>
       <a href="https://${contact.github}">${I.github}${contact.github}</a>
       <a href="https://${contact.studio}">${I.web}${contact.studio}</a>
     </p>

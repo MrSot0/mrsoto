@@ -10,7 +10,7 @@ I work daily with TypeScript, JavaScript, Astro, Tailwind CSS, Node.js and Supab
 
 I also work part-time in IT support at the URBE computer lab. Helping students and faculty taught me to explain technical problems clearly and solve them methodically, and I bring that to every project. I speak Spanish natively and English at a C1 level.
 
-You can see my work at marfil-labs.com and my code at github.com/MrSot0. I would be glad to talk about how I can contribute to your team. Thank you for your time.
+You can see my portfolio at mrsoto.vercel.app and my code at github.com/MrSot0. I would be glad to talk about how I can contribute to your team. Thank you for your time.
 
 Sincerely,
 Jesús Soto

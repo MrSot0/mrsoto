@@ -3,7 +3,7 @@ import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  // site: 'https://tu-dominio.com', // ← ponlo al publicar: activa las URLs absolutas de hreflang
+  site: 'https://mrsoto.vercel.app', // activa canonical y hreflang absolutos
   i18n: {
     defaultLocale: 'es',
     locales: ['es', 'en'],
