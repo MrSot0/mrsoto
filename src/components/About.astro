@@ -28,18 +28,18 @@ const adImg = await webp(adShot, 640);
 const psImg = await webp(psShot, 600);
 const nd = b.flowNodes;
 
-const tile = 'collage-tile reveal relative overflow-hidden rounded-xl border border-line bg-surface';
-const caption = 'px-6 pb-7 pt-5 text-center';
-const title = 'text-xl font-bold text-navy dark:text-ink';
+const tile = 'collage-tile reveal relative flex min-h-0 flex-col overflow-hidden rounded-xl border border-line bg-surface';
+const caption = 'px-6 pb-7 pt-5 text-center lg:px-5 lg:pb-5 lg:pt-3';
+const title = 'text-xl font-bold text-navy lg:text-lg dark:text-ink';
 const frame = 'overflow-hidden rounded-lg border border-line bg-white shadow-sm';
 ---
 <Section id="sobre-mi" title={t.aboutTitle} class="bg-frost">
   <p class="ink-fill reveal mx-auto max-w-[34ch] text-[clamp(1.35rem,2.8vw,2.1rem)] font-semibold leading-snug">{profile.statement}</p>
 
-  <div class="mx-auto mt-14 grid max-w-6xl gap-4 text-left lg:grid-cols-12">
+  <div class="mx-auto mt-14 grid w-full max-w-[1800px] gap-4 text-left lg:h-[calc(100svh-6rem)] lg:min-h-[40rem] lg:grid-cols-12 lg:grid-rows-2">
 
     <!-- Frontend -->
-    <article class:list={[tile, 'flex flex-col lg:col-span-7 lg:row-span-2', front && 'min-h-[24rem]']}>
+    <article class:list={[tile, 'lg:col-span-6', front && 'min-h-[24rem]']}>
       {front ? (
         <>
           <img src={front} alt="" loading="lazy" decoding="async" class="absolute inset-0 size-full object-cover" />
@@ -50,66 +50,66 @@ const frame = 'overflow-hidden rounded-lg border border-line bg-white shadow-sm'
         </>
       ) : (
         <>
-          <div class="relative flex flex-1 flex-col bg-frost px-5 pt-6 sm:px-10 sm:pt-8">
-            <div class="flex flex-1 flex-col overflow-hidden rounded-t-lg border border-b-0 border-line bg-surface shadow-sm">
+          <div class="relative flex min-h-0 flex-1 flex-col bg-frost px-5 pt-6 sm:px-10 sm:pt-8">
+            <div class="flex min-h-0 flex-1 flex-col overflow-hidden rounded-t-lg border border-b-0 border-line bg-surface shadow-sm">
               <div class="flex items-center gap-1.5 border-b border-line px-3 py-2" aria-hidden="true">
                 <span class="size-2.5 rounded-full bg-[#ff5f57]"></span><span class="size-2.5 rounded-full bg-[#febc2e]"></span><span class="size-2.5 rounded-full bg-[#28c840]"></span>
                 <span class="ml-3 truncate rounded bg-bg px-3 py-0.5 font-mono text-[11px] text-muted">shiwca.online</span>
               </div>
-              <img src={site} alt="" width="900" height="562" loading="lazy" decoding="async" class="aspect-[16/9] w-full flex-1 object-cover object-top" />
+              <img src={site} alt="" width="900" height="562" loading="lazy" decoding="async" class="aspect-[16/9] min-h-0 w-full flex-1 object-cover object-top lg:aspect-auto" />
             </div>
-            <pre class="absolute bottom-4 right-4 hidden rounded-lg bg-tinta/95 p-4 font-mono text-[11px] leading-relaxed text-ivory shadow-xl sm:block" aria-hidden="true"><span class="text-sky">---</span>
+            <pre class="absolute bottom-4 right-4 hidden rounded-lg bg-tinta/95 p-4 font-mono text-[11px] lg:hidden leading-relaxed text-ivory shadow-xl sm:block" aria-hidden="true"><span class="text-sky">---</span>
 <span class="text-[#c792ea]">const</span> {'{'} title {'}'} = Astro.props;
 <span class="text-sky">---</span>
 <span class="text-[#89ddff]">&lt;h1</span> <span class="text-[#ffcb6b]">class</span>=<span class="text-[#c3e88d]">"text-5xl"</span><span class="text-[#89ddff]">&gt;</span>{'{'}title{'}'}<span class="text-[#89ddff]">&lt;/h1&gt;</span></pre>
           </div>
           <div class={caption}>
             <h3 class={title}>{frontend.title}</h3>
-            <p class="mx-auto mt-1 max-w-[46ch] text-muted">{frontend.text}</p>
+            <p class="mx-auto mt-1 max-w-[46ch] text-muted lg:text-sm">{frontend.text}</p>
           </div>
         </>
       )}
     </article>
 
     <!-- SEO: Search Console + PageSpeed reales de shiwca.online -->
-    <article class:list={[tile, 'lg:col-span-5']}>
-      <div class="relative bg-frost p-5 pb-14 sm:p-6 sm:pb-16">
+    <article class:list={[tile, 'lg:col-span-3']}>
+      <div class="flex min-h-0 flex-1 flex-col justify-center bg-frost p-5 sm:p-6">
         <figure class={frame}>
           <img src={seoImg} alt={b.seoAlt} width="880" height="432" loading="lazy" decoding="async" class="w-full" />
         </figure>
-        <figure class="absolute inset-x-8 bottom-4 overflow-hidden rounded-lg bg-white shadow-xl ring-1 ring-black/10 sm:inset-x-12">
+        <figure class="relative mx-6 -mt-6 overflow-hidden rounded-lg bg-white shadow-xl ring-1 ring-black/10 sm:mx-10">
           <img src={psImg} alt={b.psAlt} width="600" height="110" loading="lazy" decoding="async" class="w-full" />
         </figure>
       </div>
-      <p class="mt-3 px-6 text-center font-mono text-[11px] text-muted">{b.seoProof}</p>
+      <p class="mt-3 px-6 text-center font-mono text-[11px] text-muted lg:mt-2 lg:text-[10px]">{b.seoProof}</p>
       <div class:list={[caption, 'pt-2']}>
         <h3 class={title}>{seo.title}</h3>
-        <p class="mx-auto mt-1 max-w-[46ch] text-muted">{seo.text}</p>
+        <p class="mx-auto mt-1 max-w-[46ch] text-muted lg:text-sm">{seo.text}</p>
       </div>
     </article>
 
     <!-- Google Ads: campaña real + anuncio -->
-    <article class:list={[tile, 'lg:col-span-5']}>
-      <div class="relative bg-frost p-5 pb-16 sm:p-6 sm:pb-20">
+    <article class:list={[tile, 'lg:col-span-3']}>
+      <div class="flex min-h-0 flex-1 flex-col justify-center bg-frost p-5 sm:p-6">
         <figure class={frame}>
           <img src={adsImg} alt={b.adsAlt} width="1000" height="347" loading="lazy" decoding="async" class="w-full" />
         </figure>
-        <figure class="absolute inset-x-8 bottom-4 overflow-hidden rounded-lg shadow-xl ring-1 ring-black/10 sm:inset-x-12">
+        <figure class="relative mx-6 -mt-8 overflow-hidden rounded-lg shadow-xl ring-1 ring-black/10 sm:mx-10">
           <img src={adImg} alt={b.adAlt} width="640" height="176" loading="lazy" decoding="async" class="w-full" />
         </figure>
       </div>
-      <p class="mt-3 px-6 text-center font-mono text-[11px] text-muted">{b.adsProof}</p>
+      <p class="mt-3 px-6 text-center font-mono text-[11px] text-muted lg:mt-2 lg:text-[10px]">{b.adsProof}</p>
       <div class:list={[caption, 'pt-2']}>
         <h3 class={title}>{ads.title}</h3>
-        <p class="mx-auto mt-1 max-w-[46ch] text-muted">{ads.text}</p>
+        <p class="mx-auto mt-1 max-w-[46ch] text-muted lg:text-sm">{ads.text}</p>
       </div>
     </article>
 
     <!-- IA: flujo de agentes con Claude Code -->
     <article class:list={[tile, 'lg:col-span-7']}>
-      <div class="flow-canvas relative overflow-x-auto bg-tinta" tabindex="0" role="region" aria-label={b.flowTitle}>
-        <p class="sticky left-0 px-5 pt-5 font-mono text-[11px] text-ivory/70 sm:px-8">{b.flowNote}</p>
-        <svg viewBox="0 0 600 300" class="block w-full min-w-[34rem] px-3 pb-4" role="img"
+      <div class="flow-canvas relative flex min-h-0 flex-1 flex-col justify-center overflow-x-auto bg-tinta" tabindex="0" role="region" aria-label={b.flowTitle}>
+        <p class="sticky left-0 self-start px-5 pt-5 font-mono text-[11px] text-ivory/70 sm:px-8">{b.flowNote}</p>
+        <svg viewBox="0 0 600 300" class="block min-h-0 w-full min-w-[34rem] flex-1 px-3 pb-4 lg:min-w-0" role="img"
           aria-label={`${nd.hook} → ${nd.agent} (${nd.model}, ${nd.memory}, ${nd.tool}) → ${nd.ifn} → ${nd.yes} / ${nd.no}`}>
           <g fill="none" stroke="#7d8f9b" stroke-width="2">
             <path class="flow-line" d="M90 130H140" />
@@ -185,16 +185,16 @@ const frame = 'overflow-hidden rounded-lg border border-line bg-white shadow-sm'
       </div>
       <div class={caption}>
         <h3 class={title}>{ai.title}</h3>
-        <p class="mx-auto mt-1 max-w-[46ch] text-muted">{ai.text}</p>
+        <p class="mx-auto mt-1 max-w-[46ch] text-muted lg:text-sm">{ai.text}</p>
       </div>
     </article>
 
     <!-- Datos -->
     <div class="reveal grid grid-cols-3 divide-x divide-line rounded-xl border border-line bg-surface lg:col-span-5 lg:grid-cols-1 lg:divide-x-0 lg:divide-y">
       {b.facts(published).map((f) => (
-        <div class="flex flex-col items-center justify-center px-3 py-8 text-center">
-          <span class="display text-[clamp(1.75rem,3.5vw,2.75rem)] text-navy dark:text-sky">{f.n}</span>
-          <span class="mt-2 text-sm text-muted">{f.l}</span>
+        <div class="flex min-h-0 flex-col items-center justify-center px-3 py-8 text-center lg:py-2">
+          <span class="display text-[clamp(1.75rem,min(3.5vw,6svh),2.75rem)] text-navy dark:text-sky">{f.n}</span>
+          <span class="mt-2 text-sm text-muted lg:mt-1">{f.l}</span>
         </div>
       ))}
     </div>

@@ -21,7 +21,7 @@ const host = (u: string) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
     {items.map((p, i) => (
       <li class="reveal">
         <button type="button" data-open={p.slug} aria-haspopup="dialog" aria-labelledby={`c-${p.slug}`} aria-describedby={`d-${p.slug}`}
-          class:list={['group flex w-full flex-col border-b border-line text-center text-ink md:flex-row', i % 2 ? 'bg-bg' : 'bg-surface']}>
+          class:list={['group flex w-full flex-col border-b border-line text-center text-ink md:flex-row', i % 2 ? 'bg-frost' : 'bg-surface']}>
           <div class="relative overflow-hidden md:w-1/2 md:shrink-0">
             {p.card ? (
               <img data-media src={p.card.src} alt="" width="800" height="500" loading="lazy" decoding="async"
@@ -49,34 +49,35 @@ const host = (u: string) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
 
   {items.map((p) => (
     <dialog id={`dlg-${p.slug}`} aria-labelledby={`t-${p.slug}`}
-      class="m-auto max-h-[92svh] w-[min(94vw,52rem)] overflow-y-auto rounded-md border border-line bg-surface p-0 text-center text-ink">
-      <div class="sticky top-0 z-10 flex h-0 justify-end">
-        <button type="button" data-close autofocus aria-label={t.close}
-          class="m-3 grid size-11 place-items-center rounded-md bg-tinta/80 text-ivory backdrop-blur hover:bg-tinta">
-          <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
-        </button>
-      </div>
-      {p.wide ? (
-        <img data-media src={p.wide.src} alt={`${t.shotOf} ${p.title}`} width="1200" height="750" loading="lazy" decoding="async" class="aspect-[16/9] max-h-[42svh] w-full object-cover object-top" />
-      ) : (
-        <div data-media class="grid aspect-[16/5] w-full place-items-center bg-navy">
-          <svg viewBox="0 0 24 24" class="size-16 fill-sky/80" aria-hidden="true"><path d={siKotlin.path} /></svg>
-        </div>
-      )}
-      <div class="px-6 py-8 sm:px-12">
-        <p class="font-mono text-xs text-accent">{p.kind}{p.badge && ` · ${p.badge}`}</p>
-        <h3 id={`t-${p.slug}`} class="display mt-3 text-5xl">{p.title}</h3>
-        <p class="mx-auto mt-5 max-w-xl text-lg text-muted">{p.details}</p>
-        <ul class="mx-auto mt-6 max-w-md divide-y divide-line border-y border-line">
-          {p.highlights.map((h) => <li class="py-3">{h}</li>)}
-        </ul>
-        <p class="mt-6 text-sm font-medium text-muted">{p.stack.join(' · ')}</p>
-        {(p.url || p.repo) && (
-          <div class="mt-8 flex flex-wrap justify-center gap-3">
-            {p.url && <a href={p.url} target="_blank" rel="noopener" class="rounded-md bg-accent px-5 py-3 font-semibold text-bg hover:opacity-90">{t.visit} {host(p.url)} <span aria-hidden="true">↗</span><span class="sr-only"> {t.newTab}</span></a>}
-            {p.repo && <a href={p.repo} target="_blank" rel="noopener" class="rounded-md border border-line px-5 py-3 font-semibold hover:border-ink">{t.code} <span aria-hidden="true">↗</span><span class="sr-only"> {t.newTab}</span></a>}
+      class="m-auto max-h-[94svh] w-[min(94vw,72rem)] overflow-y-auto rounded-lg border border-line bg-surface p-0 text-center text-ink">
+      <button type="button" data-close autofocus aria-label={t.close}
+        class="absolute right-3 top-3 z-10 grid size-11 place-items-center rounded-md bg-tinta/80 text-ivory backdrop-blur hover:bg-tinta">
+        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <div class="grid md:grid-cols-[1.1fr_1fr]">
+        {p.wide ? (
+          <img data-media src={p.wide.src} alt={`${t.shotOf} ${p.title}`} width="1200" height="750" loading="lazy" decoding="async"
+            class="aspect-[16/9] max-h-[30svh] w-full object-cover object-top [@media(max-height:700px)]:max-h-[18svh] md:aspect-auto md:h-full md:max-h-none md:[@media(max-height:700px)]:max-h-none" />
+        ) : (
+          <div data-media class="grid aspect-[16/6] w-full place-items-center bg-navy md:aspect-auto md:h-full">
+            <svg viewBox="0 0 24 24" class="size-16 fill-sky/80" aria-hidden="true"><path d={siKotlin.path} /></svg>
           </div>
         )}
+        <div class="flex flex-col items-center justify-center px-6 py-6 sm:px-10 md:py-10 [@media(max-height:700px)]:py-4">
+          <p class="font-mono text-xs text-accent">{p.kind}{p.badge && ` · ${p.badge}`}</p>
+          <h3 id={`t-${p.slug}`} class="display mt-2 text-[clamp(2rem,4vw,3rem)] [@media(max-height:700px)]:text-[1.75rem] text-navy dark:text-ink">{p.title}</h3>
+          <p class="mx-auto mt-3 max-w-[48ch] text-muted [@media(max-height:700px)]:mt-2 [@media(max-height:700px)]:text-sm">{p.details}</p>
+          <ul class="mt-5 flex flex-wrap justify-center gap-2 [@media(max-height:700px)]:mt-3 [@media(max-height:700px)]:gap-1.5">
+            {p.highlights.map((h) => <li class="rounded-md border border-line bg-frost px-3 py-1.5 text-sm [@media(max-height:700px)]:py-1 [@media(max-height:700px)]:text-xs">{h}</li>)}
+          </ul>
+          <p class="mt-4 font-mono text-xs text-muted [@media(max-height:700px)]:mt-2">{p.stack.join(' · ')}</p>
+          {(p.url || p.repo) && (
+            <div class="mt-6 flex flex-wrap justify-center gap-3 [@media(max-height:700px)]:mt-3 [@media(max-height:700px)]:gap-2">
+              {p.url && <a href={p.url} target="_blank" rel="noopener" class="rounded-md bg-accent px-5 py-3 font-semibold [@media(max-height:700px)]:py-2.5 text-bg hover:opacity-90">{t.visit} {host(p.url)} <span aria-hidden="true">↗</span><span class="sr-only"> {t.newTab}</span></a>}
+              {p.repo && <a href={p.repo} target="_blank" rel="noopener" class="rounded-md border border-line px-5 py-3 font-semibold [@media(max-height:700px)]:py-2.5 hover:border-ink">{t.code} <span aria-hidden="true">↗</span><span class="sr-only"> {t.newTab}</span></a>}
+            </div>
+          )}
+        </div>
       </div>
     </dialog>
   ))}

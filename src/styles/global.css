@@ -10,10 +10,10 @@
   --surface: #fafbf8;
   --ink: #05141f;
   --muted: #4b5b66;
-  --line: #d3dee6;
+  --line: #c9dae7;
   --accent: #0f6b99;
-  --tint: #e2ecf2;        /* niebla azul: solo acentos pequeños */
-  --frost: #edf3f8;       /* blanco azulado para fondos de sección */
+  --tint: #d6e7f3;        /* azul claro para bandas */
+  --frost: #e6f0f8;       /* blanco azulado para fondos de sección */
   color-scheme: light;
 }
 .dark {
