@@ -17,6 +17,8 @@
 .tech{gap:3mm 3.6mm;width:72mm;margin-top:6mm}
 .tech .label{width:100%;font-size:8.5pt;color:var(--on-dark)}
 .tech img{width:4.6mm;height:4.6mm}
+.caption{font-size:7.5pt;width:76mm;margin-top:5mm;line-height:1.35}
+.hero{--tw:46mm;--cg:3.5mm}
 
 .win .wbar{height:5mm;padding:0 2.2mm;font-size:7.5pt}
 .w1{width:90mm;left:calc(96mm + var(--b));top:calc(54mm + var(--b));transform:rotate(-3deg);z-index:2}
@@ -69,11 +71,13 @@
 <body>
 <div class="sheet">
   <section class="hero px">
+    <div class="bg"><div class="collage" data-rows="5" data-per="7"></div><div class="veil"></div></div>
     <div class="cols"></div>
     <div class="bar"><div class="logo">jesus<b>.</b>soto<b>_</b></div><div class="label">Desarrollo web · Zulia, Venezuela</div></div>
     <h1>Tu negocio,<br><em>en Google.</em></h1>
     <p class="sub">Diseño, programo y posiciono <strong>sitios web y tiendas en línea</strong> a la medida para negocios del Zulia.</p>
     <div class="tech" id="tech"><span class="label">Hecho con</span></div>
+    <p class="caption">Proyectos reales al fondo: Marfil Labs, SHIWCA, BLUD, FCV-LUZ, Implanmed, Holy Mochi, Alcamunero, DropGames, Test de empanadas.</p>
     <figure class="win w1"><div class="wbar"><span>SHIWCA</span><span>sitio corporativo</span></div><img src="assets/shiwca-0.jpg" alt=""></figure>
     <figure class="mob"><div class="screen"><img src="assets/holy-mochi-1.jpg" alt=""></div><span class="tagm">Holy Mochi · catálogo</span></figure>
   </section>
@@ -140,6 +144,7 @@
 </div>
 <script src="assets/tech.js"></script>
 <script src="assets/icons.js"></script>
+<script src="assets/collage.js"></script>
 <script>
   if (new URLSearchParams(location.search).has('bleed')) {
     document.documentElement.style.setProperty('--b', '3mm');

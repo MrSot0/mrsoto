@@ -1,6 +1,6 @@
 # Tarjetas de presentación — Jesús Soto
 
-85 × 55 mm, frente (marfil) + reverso (navy con QR a https://mrsoto.vercel.app).
+85 × 55 mm, frente (marfil) + reverso (navy con QR a https://mrsoto.vercel.app). Teléfono/WhatsApp: 0414-217-6981 (formato local en ambas caras). Retícula de 5 mm en líneas de 0,15 mm: si la imprenta no garantiza líneas finas, pide prueba de color.
 
 ## Archivos
 - `tarjeta.html` — fuente (cada cara mide 91 × 61 mm con 3 mm de sangrado; zona segura 4 mm).
