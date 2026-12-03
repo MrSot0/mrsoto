@@ -7,3 +7,4 @@ dist/
 # HTML intermedio del CV (se regenera con cv/build.cjs)
 cv/*.html
 cartas/*.html
+marketing/og/*.html
