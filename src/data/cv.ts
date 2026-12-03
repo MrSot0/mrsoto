@@ -40,7 +40,7 @@ export const profile = {
     'gestiono campañas en Google Ads.',
     'construyo software con IA.',
   ],
-  intro: 'Ingeniero informático en formación (trimestre 11 de 12), desarrollador web freelance y fundador de Marfil Labs.',
+  intro: 'Ingeniero informático en formación (trimestre 11 de 12), desarrollador full stack freelance y fundador de Marfil Labs.',
   statement:
     'Diseño y desarrollo sitios que cargan rápido, aparecen en Google y resuelven un problema concreto del negocio. Lo hago desde mi estudio, Marfil Labs, mientras termino Ingeniería Informática.',
   studio: { name: 'Marfil Labs', href: 'https://marfil-labs.com' },
@@ -85,7 +85,7 @@ export const experience: Job[] = [
     ],
   },
   {
-    role: 'Desarrollador web freelance',
+    role: 'Desarrollador full stack freelance',
     org: 'Proyectos independientes',
     type: 'Freelance',
     period: '2025 — hoy',

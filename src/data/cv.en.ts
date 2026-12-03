@@ -11,7 +11,7 @@ export const profileEn = {
     'run Google Ads campaigns.',
     'build AI-powered software.',
   ],
-  intro: 'Computer Engineering student (term 11 of 12), freelance web developer and founder of Marfil Labs.',
+  intro: 'Computer Engineering student (term 11 of 12), freelance full stack developer and founder of Marfil Labs.',
   statement:
     'I design and build websites that load fast, show up on Google and solve a real business problem. I do it through my studio, Marfil Labs, while I finish my Computer Engineering degree.',
   location: 'Zulia, Venezuela',
@@ -39,7 +39,7 @@ export const experienceEn: Pick<Job, 'role' | 'org' | 'type' | 'period' | 'bulle
     ],
   },
   {
-    role: 'Freelance web developer',
+    role: 'Freelance full stack developer',
     org: 'Independent projects',
     type: 'Freelance',
     period: '2025 — now',

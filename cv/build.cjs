@@ -26,7 +26,7 @@ const data = {
     location: 'Zulia, Venezuela',
     h: { profile: 'Perfil', exp: 'Experiencia', projects: 'Proyectos seleccionados', edu: 'Educación', skills: 'Habilidades' },
     profile:
-      'Estudiante de último año de Ingeniería Informática en la URBE, desarrollador web freelance y fundador de Marfil Labs. Diseño y desarrollo sitios con Astro, TypeScript y Tailwind que cargan rápido, aparecen en Google y resuelven problemas concretos del negocio. Complemento el desarrollo con auditorías SEO, campañas de Google Ads y software que integra IA.',
+      'Estudiante de último año de Ingeniería Informática en la URBE, desarrollador full stack freelance y fundador de Marfil Labs. Diseño y desarrollo sitios con Astro, TypeScript y Tailwind que cargan rápido, aparecen en Google y resuelven problemas concretos del negocio. Complemento el desarrollo con auditorías SEO, campañas de Google Ads y software que integra IA.',
     jobs: [
       {
         role: 'Fundador · Desarrollador full stack y SEO', org: 'Marfil Labs', type: '', period: '2025–actualidad',
@@ -38,7 +38,7 @@ const data = {
         ],
       },
       {
-        role: 'Desarrollador web freelance', org: 'Proyectos independientes', type: '', period: '2025–actualidad',
+        role: 'Desarrollador full stack freelance', org: 'Proyectos independientes', type: '', period: '2025–actualidad',
         bullets: [
           'Landings, catálogos, portales de contenido y sitios institucionales a medida para clientes particulares y pequeños negocios, del diseño en Figma al despliegue en Cloudflare.',
         ],
@@ -75,7 +75,7 @@ const data = {
     location: 'Zulia, Venezuela',
     h: { profile: 'Profile', exp: 'Experience', projects: 'Selected projects', edu: 'Education', skills: 'Skills' },
     profile:
-      'Final-year Computer Engineering student at URBE, freelance web developer and founder of Marfil Labs. I design and build websites with Astro, TypeScript and Tailwind that load fast, show up on Google and solve concrete business problems. I also run SEO audits and Google Ads campaigns and build AI-powered software.',
+      'Final-year Computer Engineering student at URBE, freelance full stack developer and founder of Marfil Labs. I design and build websites with Astro, TypeScript and Tailwind that load fast, show up on Google and solve concrete business problems. I also run SEO audits and Google Ads campaigns and build AI-powered software.',
     jobs: [
       {
         role: 'Founder · Full stack & SEO developer', org: 'Marfil Labs', type: '', period: '2025–present',
@@ -87,7 +87,7 @@ const data = {
         ],
       },
       {
-        role: 'Freelance web developer', org: 'Independent projects', type: '', period: '2025–present',
+        role: 'Freelance full stack developer', org: 'Independent projects', type: '', period: '2025–present',
         bullets: [
           'Custom landing pages, catalogs, content portals and institutional sites for individual clients and small businesses, from Figma design to deployment on Cloudflare.',
         ],
