@@ -121,6 +121,14 @@ p, li { text-wrap: pretty; }
   }
 }
 
+/* ── 2c. Flujo de agentes (Sobre mí → IA): la señal recorre las líneas ── */
+@keyframes flow-dash { to { stroke-dashoffset: -16; } }
+@keyframes flow-glow { 0%, 100% { border-color: rgb(241 244 239 / .2); } 50% { border-color: #5cc8f0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .flow-line { stroke-dasharray: 4 4; animation: flow-dash .8s linear infinite; }
+  .flow li.flow-node { animation: flow-glow 2.4s ease-in-out var(--d, 0s) infinite; }
+}
+
 /* ── 3. Collage del hero: marquesina infinita ─────────────────── */
 @keyframes marquee { to { translate: -50% 0; } }
 .marquee { animation: marquee var(--dur, 90s) linear infinite; }
