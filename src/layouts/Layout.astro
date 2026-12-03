@@ -15,7 +15,7 @@ const jsonLd = {
   worksFor: { '@type': 'Organization', name: profile.studio.name, url: profile.studio.href },
   sameAs: socials.filter((s) => s.kind !== 'email').map((s) => s.href),
   alumniOf: { '@type': 'CollegeOrUniversity', name: cv.education.school },
-  knowsAbout: ['Frontend', 'SEO', 'Google Ads', 'AI', 'Astro', 'TypeScript', 'Kotlin'],
+  knowsAbout: ['Full stack development', 'SEO', 'Google Ads', 'AI', 'Astro', 'TypeScript', 'Kotlin'],
 };
 // hreflang: URLs absolutas cuando `site` está configurado en astro.config.mjs
 const abs = (p: string) => (Astro.site ? new URL(p, Astro.site).href : p);

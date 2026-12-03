@@ -22,14 +22,14 @@ const data = {
   es: {
     lang: 'es',
     title: 'Jesús Soto — CV',
-    role: 'Desarrollador frontend · SEO · Software con IA',
+    role: 'Desarrollador full stack · SEO · Software con IA',
     location: 'Zulia, Venezuela',
     h: { profile: 'Perfil', exp: 'Experiencia', projects: 'Proyectos seleccionados', edu: 'Educación', skills: 'Habilidades' },
     profile:
       'Estudiante de último año de Ingeniería Informática en la URBE, desarrollador web freelance y fundador de Marfil Labs. Diseño y desarrollo sitios con Astro, TypeScript y Tailwind que cargan rápido, aparecen en Google y resuelven problemas concretos del negocio. Complemento el desarrollo con auditorías SEO, campañas de Google Ads y software que integra IA.',
     jobs: [
       {
-        role: 'Fundador · Desarrollador frontend y SEO', org: 'Marfil Labs', type: '', period: '2025–actualidad',
+        role: 'Fundador · Desarrollador full stack y SEO', org: 'Marfil Labs', type: '', period: '2025–actualidad',
         bullets: [
           'Sitios para empresas e instituciones del Zulia: SHIWCA, Implanmed y la Facultad de Ciencias Veterinarias de LUZ (FCV-LUZ).',
           'SHIWCA: sitio corporativo en Astro desplegado en Cloudflare Workers, con PageSpeed móvil de 96 en rendimiento y 100 en accesibilidad, buenas prácticas y SEO; Search Console: 5,39 mil impresiones en los últimos 28 días.',
@@ -71,14 +71,14 @@ const data = {
   en: {
     lang: 'en',
     title: 'Jesús Soto — Résumé',
-    role: 'Frontend developer · SEO · AI software',
+    role: 'Full stack developer · SEO · AI software',
     location: 'Zulia, Venezuela',
     h: { profile: 'Profile', exp: 'Experience', projects: 'Selected projects', edu: 'Education', skills: 'Skills' },
     profile:
       'Final-year Computer Engineering student at URBE, freelance web developer and founder of Marfil Labs. I design and build websites with Astro, TypeScript and Tailwind that load fast, show up on Google and solve concrete business problems. I also run SEO audits and Google Ads campaigns and build AI-powered software.',
     jobs: [
       {
-        role: 'Founder · Frontend & SEO developer', org: 'Marfil Labs', type: '', period: '2025–present',
+        role: 'Founder · Full stack & SEO developer', org: 'Marfil Labs', type: '', period: '2025–present',
         bullets: [
           'Websites for companies and institutions in Zulia: SHIWCA, Implanmed and the Faculty of Veterinary Sciences at LUZ (FCV-LUZ).',
           'SHIWCA: corporate website in Astro deployed on Cloudflare Workers, with a mobile PageSpeed score of 96 for performance and 100 for accessibility, best practices and SEO; Search Console: 5.39K impressions in the last 28 days.',
@@ -142,7 +142,7 @@ const I = {
 const logo = (icon) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="${icon.path}"/></svg>`;
 const skillGroups = (lang) => [
   { label: { es: 'Lenguajes de programación', en: 'Programming languages' }, items: [['TypeScript', si.siTypescript], ['JavaScript', si.siJavascript], ['Python', si.siPython], ['Kotlin', si.siKotlin], ['HTML', si.siHtml5], ['CSS', si.siCss]] },
-  { label: { es: 'Frontend y móvil', en: 'Frontend & mobile' }, items: [['Astro', si.siAstro], ['Tailwind CSS', si.siTailwindcss], ['Node.js', si.siNodedotjs], ['Jetpack Compose', si.siJetpackcompose || si.siAndroid]] },
+  { label: { es: 'Frontend, backend y móvil', en: 'Frontend, backend & mobile' }, items: [['Astro', si.siAstro], ['Tailwind CSS', si.siTailwindcss], ['Node.js', si.siNodedotjs], ['Jetpack Compose', si.siJetpackcompose || si.siAndroid]] },
   { label: { es: 'Bases de datos', en: 'Databases' }, items: [['MySQL', si.siMysql], ['PostgreSQL', si.siPostgresql], ['Supabase', si.siSupabase]] },
   { label: { es: 'SEO y marketing', en: 'SEO & marketing' }, items: [[lang === 'es' ? 'SEO técnico' : 'Technical SEO', null, I.chart], ['Google Ads', si.siGoogleads], ['Semrush', si.siSemrush], ['Search Console', si.siGooglesearchconsole], ['Analytics', si.siGoogleanalytics]] },
   { label: { es: 'Herramientas', en: 'Tools' }, items: [['Figma', si.siFigma], ['Git', si.siGit], ['GitHub', si.siGithub], ['Cloudflare', si.siCloudflare]] },

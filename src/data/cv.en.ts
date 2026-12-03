@@ -3,7 +3,7 @@
 import type { Job, Project } from './cv';
 
 export const profileEn = {
-  role: 'Frontend developer · SEO · AI software',
+  role: 'Full stack developer · SEO · AI software',
   typed: [
     'build websites with Astro and TypeScript.',
     'audit and improve your site’s SEO.',
@@ -19,7 +19,7 @@ export const profileEn = {
 };
 
 export const servicesEn = [
-  { title: 'Frontend', text: 'Websites in Astro, TypeScript and Tailwind, from Figma to production.' },
+  { title: 'Full stack', text: 'Websites and apps with Astro, TypeScript, Node.js and Supabase, from Figma to production.' },
   { title: 'SEO', text: 'Technical and on-page audits with a prioritized action plan.' },
   { title: 'Google Ads', text: 'Measurable search campaigns focused on conversions.' },
   { title: 'AI', text: 'Software and automations that integrate language models.' },
@@ -27,7 +27,7 @@ export const servicesEn = [
 
 export const experienceEn: Pick<Job, 'role' | 'org' | 'type' | 'period' | 'bullets' | 'tags'>[] = [
   {
-    role: 'Founder · Frontend & SEO developer',
+    role: 'Founder · Full stack & SEO developer',
     org: 'Marfil Labs',
     type: 'Freelance',
     period: '2025 — now',

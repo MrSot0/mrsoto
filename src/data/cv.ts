@@ -31,7 +31,7 @@ export interface Project {
 
 export const profile = {
   name: 'Jesús Soto',
-  role: 'Desarrollador frontend · SEO · Software con IA',
+  role: 'Desarrollador full stack · SEO · Software con IA',
   // Frases que se escriben en el hero, una tras otra
   typed: [
     'desarrollo sitios con Astro y TypeScript.',
@@ -64,7 +64,7 @@ export const socials: Social[] = [
 ];
 
 export const services = [
-  { title: 'Frontend', text: 'Sitios en Astro, TypeScript y Tailwind, de Figma a producción.' },
+  { title: 'Full stack', text: 'Sitios y apps con Astro, TypeScript, Node.js y Supabase, de Figma a producción.' },
   { title: 'SEO', text: 'Auditorías técnicas y on-page con un plan priorizado.' },
   { title: 'Google Ads', text: 'Campañas de búsqueda medibles, orientadas a conversiones.' },
   { title: 'IA', text: 'Software y automatizaciones que integran modelos de lenguaje.' },
@@ -72,7 +72,7 @@ export const services = [
 
 export const experience: Job[] = [
   {
-    role: 'Fundador · Desarrollador frontend y SEO',
+    role: 'Fundador · Desarrollador full stack y SEO',
     org: 'Marfil Labs',
     type: 'Freelance',
     period: '2025 — hoy',
