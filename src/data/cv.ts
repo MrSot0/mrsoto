@@ -37,6 +37,7 @@ export const profile = {
     'desarrollo sitios con Astro y TypeScript.',
     'audito y mejoro el SEO de tu web.',
     'hago webs a medida como freelance.',
+    'creo tiendas en línea para tu negocio.',
     'gestiono campañas en Google Ads.',
     'construyo software con IA.',
   ],
@@ -46,9 +47,9 @@ export const profile = {
   studio: { name: 'Marfil Labs', href: 'https://marfil-labs.com' },
   location: 'Zulia, Venezuela',
   email: 'mrsoto.dev@gmail.com',
-  phone: '0414-217-6980',
-  phoneIntl: '+584142176980',
-  whatsapp: 'https://wa.me/584142176980?text=' + encodeURIComponent('Hola Jesús, vi tu portafolio y quiero hablar de un proyecto.'),
+  phone: '0414-217-6981',
+  phoneIntl: '+584142176981',
+  whatsapp: 'https://wa.me/584142176981?text=' + encodeURIComponent('Hola Jesús, vi tu portafolio y quiero hablar de un proyecto.'),
 };
 
 // Puntuaciones reales de este portafolio (Lighthouse 12, escritorio de pruebas, 2026-11-30).
@@ -59,7 +60,7 @@ export const socials: Social[] = [
   { kind: 'github', label: 'GitHub', href: 'https://github.com/MrSot0' },
   { kind: 'linkedin', label: 'LinkedIn', href: 'https://linkedin.com/in/tu-usuario' },
   { kind: 'instagram', label: 'Instagram', href: 'https://instagram.com/tu-usuario' },
-  { kind: 'whatsapp', label: 'WhatsApp', href: 'https://wa.me/584142176980' },
+  { kind: 'whatsapp', label: 'WhatsApp', href: 'https://wa.me/584142176981' },
   { kind: 'email', label: 'Correo', href: `mailto:${profile.email}` },
 ];
 
@@ -68,6 +69,7 @@ export const services = [
   { title: 'SEO', text: 'Auditorías técnicas y on-page con un plan priorizado.' },
   { title: 'Google Ads', text: 'Campañas de búsqueda medibles, orientadas a conversiones.' },
   { title: 'IA', text: 'Software y automatizaciones que integran modelos de lenguaje.' },
+  { title: 'E-commerce', text: 'Tiendas en línea con catálogo, carrito y pedidos.' },
 ];
 
 export const experience: Job[] = [
@@ -94,7 +96,7 @@ export const experience: Job[] = [
     bullets: [
       'Sitios web a medida para clientes particulares y pequeños negocios.',
       'Del diseño en Figma al despliegue en Cloudflare.',
-      'Landings, catálogos, portales de contenido y sitios institucionales.',
+      'Landings, catálogos, tiendas en línea, portales de contenido y sitios institucionales.',
     ],
   },
   {

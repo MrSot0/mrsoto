@@ -92,7 +92,7 @@ export function getCV(lang: Lang) {
   const profile = {
     ...es.profile,
     ...profileEn,
-    whatsapp: 'https://wa.me/584142176980?text=' + encodeURIComponent(profileEn.whatsappText),
+    whatsapp: 'https://wa.me/584142176981?text=' + encodeURIComponent(profileEn.whatsappText),
   };
   return {
     ...es,

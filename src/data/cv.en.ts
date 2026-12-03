@@ -8,6 +8,7 @@ export const profileEn = {
     'build websites with Astro and TypeScript.',
     'audit and improve your site’s SEO.',
     'build custom websites as a freelancer.',
+    'build online stores for your business.',
     'run Google Ads campaigns.',
     'build AI-powered software.',
   ],
@@ -23,6 +24,7 @@ export const servicesEn = [
   { title: 'SEO', text: 'Technical and on-page audits with a prioritized action plan.' },
   { title: 'Google Ads', text: 'Measurable search campaigns focused on conversions.' },
   { title: 'AI', text: 'Software and automations that integrate language models.' },
+  { title: 'E-commerce', text: 'Online stores with catalog, cart and orders.' },
 ];
 
 export const experienceEn: Pick<Job, 'role' | 'org' | 'type' | 'period' | 'bullets' | 'tags'>[] = [
@@ -47,7 +49,7 @@ export const experienceEn: Pick<Job, 'role' | 'org' | 'type' | 'period' | 'bulle
     bullets: [
       'Custom websites for individual clients and small businesses.',
       'From Figma design to deployment on Cloudflare.',
-      'Landing pages, catalogs, content portals and institutional sites.',
+      'Landing pages, catalogs, online stores, content portals and institutional sites.',
     ],
   },
   {

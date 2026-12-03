@@ -14,5 +14,5 @@ Pueden ver mi portafolio en mrsoto.vercel.app y mi código en github.com/MrSot0.
 
 Atentamente,
 Jesús Soto
-mrsoto.dev@gmail.com · +58 414-217-6980
+mrsoto.dev@gmail.com · +58 414-217-6981
 marfil-labs.com · github.com/MrSot0

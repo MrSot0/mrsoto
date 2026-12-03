@@ -13,7 +13,7 @@ const avatar = 'data:image/jpeg;base64,' + fs.readFileSync(path.join(root, 'src/
 
 const contact = {
   email: 'mrsoto.dev@gmail.com',
-  phone: '+58 414-217-6980',
+  phone: '+58 414-217-6981',
   github: 'github.com/MrSot0',
   studio: 'marfil-labs.com',
   portfolio: 'mrsoto.vercel.app',
@@ -41,7 +41,7 @@ const data = {
       {
         role: 'Desarrollador full stack freelance', org: 'Proyectos independientes', type: '', period: '2025–actualidad',
         bullets: [
-          'Landings, catálogos, portales de contenido y sitios institucionales a medida para clientes particulares y pequeños negocios, del diseño en Figma al despliegue en Cloudflare.',
+          'Landings, catálogos, tiendas en línea, portales de contenido y sitios institucionales a medida para clientes particulares y pequeños negocios, del diseño en Figma al despliegue en Cloudflare.',
         ],
       },
       {
@@ -90,7 +90,7 @@ const data = {
       {
         role: 'Freelance full stack developer', org: 'Independent projects', type: '', period: '2025–present',
         bullets: [
-          'Custom landing pages, catalogs, content portals and institutional sites for individual clients and small businesses, from Figma design to deployment on Cloudflare.',
+          'Custom landing pages, catalogs, online stores, content portals and institutional sites for individual clients and small businesses, from Figma design to deployment on Cloudflare.',
         ],
       },
       {
@@ -242,7 +242,7 @@ b.k { color: var(--navy); }
     <p class="contact">
       <span>${I.pin}${esc(d.location)}</span>
       <a href="mailto:${contact.email}">${I.mail}${contact.email}</a>
-      <a href="https://wa.me/584142176980">${I.phone}${contact.phone}</a>
+      <a href="https://wa.me/584142176981">${I.phone}${contact.phone}</a>
       <a href="https://${contact.portfolio}">${I.web}${contact.portfolio}</a>
       <a href="https://${contact.github}">${I.github}${contact.github}</a>
       <a href="https://${contact.studio}">${I.web}${contact.studio}</a>

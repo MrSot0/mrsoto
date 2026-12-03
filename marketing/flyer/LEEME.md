@@ -1,6 +1,6 @@
 # Flyer: desarrollo web (Jesús Soto)
 
-Flyer para conseguir clientes: impreso (repartir o pegar) y en redes. El QR y el enlace llevan a **mrsoto.vercel.app**; el WhatsApp 0414-217-6980 va como segundo contacto.
+Flyer para conseguir clientes: impreso (repartir o pegar) y en redes. El QR y el enlace llevan a **mrsoto.vercel.app**; el WhatsApp 0414-217-6981 va como segundo contacto.
 
 ## Archivos finales
 | Archivo | Uso |
