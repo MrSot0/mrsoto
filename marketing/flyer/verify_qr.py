@@ -4,7 +4,7 @@ import os, sys
 import cv2
 
 EXPECTED = "https://mrsoto.vercel.app"
-FILES = ["preview-a4.png", "preview-a5.png", "flyer-instagram.png", "flyer-instagram@2x.png"]
+FILES = ["preview-a4.png", "preview-a4-imprenta.png", "preview-a5.png", "flyer-instagram.png", "flyer-instagram@2x.png"]
 
 det = cv2.QRCodeDetector()
 ok = True

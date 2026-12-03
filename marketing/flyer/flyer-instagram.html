@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Flyer Instagram · Jesús Soto</title>
+<link rel="stylesheet" href="common.css">
+<style>
+/* 210 mm de ancho = 1080 px (zoom 1.3607). Texto mínimo 14pt ≈ 26 px en la imagen final. */
+html{zoom:1.36073}
+:root{--m:13mm}
+.sheet{width:210mm;height:262.5mm}
+.sheet>section{flex:none}
+
+.hero{height:136mm;padding-top:11mm}
+.hero .bar{padding-bottom:3mm}
+.logo{font-size:17pt}
+.hero .bar .label{font-size:12pt}
+.hero h1{font-size:68pt;margin-top:8mm}
+.hero .sub{font-size:15pt;width:80mm;margin-top:7mm}
+.win .wbar{height:6.4mm;padding:0 2.6mm;font-size:10pt}
+.w1{width:86mm;left:114mm;top:72mm;transform:rotate(-3deg);z-index:2}
+.w2{width:56mm;left:95mm;top:98mm;transform:rotate(2.5deg);z-index:3;box-shadow:0 0 0 1.2mm var(--tinta)}
+
+.svcs{flex:1 0 auto !important;padding-top:13mm;padding-bottom:6mm;display:grid;grid-template-columns:1fr 1fr;column-gap:8mm;align-content:start}
+.svcs div{display:flex;gap:2.4mm;align-items:baseline;padding:2.6mm 0;border-top:.3mm solid var(--line);font-weight:700;font-size:15pt;letter-spacing:-.015em}
+.svcs .num{font-size:12pt}
+
+.proof{padding-top:4.4mm;padding-bottom:5mm;display:grid;grid-template-columns:auto 1fr;column-gap:7mm;row-gap:1.4mm;align-items:baseline}
+.proof .k{grid-column:1/-1}
+.proof .k{font-size:12pt;color:var(--oceano)}
+.proof .it{font-size:14pt;color:var(--muted)}
+.proof .it b{font-size:20pt;font-weight:700;color:var(--navy);letter-spacing:-.03em;margin-right:1.4mm}
+
+.cta{padding-top:7mm;padding-bottom:8mm;gap:7mm}
+.qr{width:40mm;height:40mm}
+.cta .txt{flex:1}
+.cta h2{font-size:21pt}
+.cta .url{font-size:17pt;margin-top:1.6mm}
+.cta .phone{font-size:17pt;margin-top:3.6mm;padding-top:3mm;border-top:.3mm solid var(--rule-dark)}
+.cta .phone .label{font-size:12pt;display:inline;margin-right:2.4mm}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <section class="hero px">
+    <div class="cols"></div>
+    <div class="bar"><div class="logo">jesus<b>.</b>soto<b>_</b></div><div class="label">Desarrollo web · Zulia</div></div>
+    <h1>Tu negocio,<br><em>en Google.</em></h1>
+    <p class="sub">Diseño, programo y posiciono <strong>sitios web a la medida</strong> para negocios del Zulia.</p>
+    <figure class="win w1"><div class="wbar"><span>SHIWCA</span><span>corporativo</span></div><img src="assets/shiwca-0.jpg" alt=""></figure>
+    <figure class="win w2"><div class="wbar"><span>Holy Mochi</span><span>catálogo</span></div><img src="assets/holy-mochi-0.jpg" alt=""></figure>
+  </section>
+
+  <section class="svcs px">
+    <div><span class="num">01</span>Webs, landings y catálogos</div>
+    <div><span class="num">02</span>SEO para salir en Google</div>
+    <div><span class="num">03</span>Campañas de Google Ads</div>
+    <div><span class="num">04</span>Automatizaciones con IA</div>
+  </section>
+
+  <section class="proof px">
+    <span class="label k">Caso real · SHIWCA</span>
+    <span class="it"><b>96</b>PageSpeed móvil</span>
+    <span class="it"><b>9,35 %</b>de quienes vieron el anuncio hizo clic</span>
+  </section>
+
+  <section class="cta px">
+    <div class="qr"><img src="assets/qr-portafolio.svg" alt="QR a mrsoto.vercel.app"></div>
+    <div class="txt">
+      <h2>Escanea y mira mis proyectos</h2>
+      <div class="url">mrsoto.vercel.app</div>
+      <div class="phone"><span class="label">WhatsApp</span>0414-217-6980</div>
+    </div>
+  </section>
+</div>
+</body>
+</html>

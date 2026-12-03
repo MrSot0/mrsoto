@@ -63,7 +63,7 @@ fs.writeFileSync(out('assets/tech.js'),
   await browser.close();
 
   // 3) Vistas previas de los PDF y verificación del QR
-  for (const f of ['flyer-a4', 'flyer-a5']) {
+  for (const f of ['flyer-a4', 'flyer-a4-imprenta', 'flyer-a5']) {
     if (fs.existsSync(out(f + '.pdf'))) execSync(`pdftoppm -r 150 -png -singlefile ${f}.pdf preview-${f.replace('flyer-', '')}`, { cwd: dir });
   }
   execSync('python3 verify_qr.py', { cwd: dir, stdio: 'inherit' });

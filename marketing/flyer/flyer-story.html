@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Flyer historia · Jesús Soto</title>
+<link rel="stylesheet" href="common.css">
+<style>
+/* 210 mm de ancho = 1080 px (zoom 1.3607); 1920 px = 373.3 mm.
+   Zonas seguras: ~45 mm arriba y abajo quedan sin contenido clave (interfaz de Instagram/WhatsApp). */
+html{zoom:1.36073}
+:root{--m:13mm}
+.sheet{width:210mm;height:373.3mm}
+.sheet>section{flex:none}
+
+.hero{height:166mm;padding-top:32mm}
+.hero .bar{padding-bottom:3mm}
+.logo{font-size:17pt}
+.hero .bar .label{font-size:12pt}
+.hero h1{font-size:72pt;margin-top:8mm}
+.hero .sub{font-size:16pt;width:150mm;margin-top:6mm}
+.win .wbar{height:6.4mm;padding:0 2.6mm;font-size:10pt}
+.w1{width:104mm;left:92mm;top:114mm;transform:rotate(-3deg);z-index:2}
+.w2{width:70mm;left:24mm;top:126mm;transform:rotate(2.5deg);z-index:3;box-shadow:0 0 0 1.2mm var(--tinta)}
+
+.svcs{padding-top:20mm}
+.svcs .row{display:grid;grid-template-columns:auto 1fr;column-gap:3mm;padding:2mm 0;border-top:.3mm solid var(--line)}
+.svcs .num{font-size:12pt;grid-row:span 2}
+.svcs h3{font-size:16pt;font-weight:700;letter-spacing:-.015em;line-height:1.15}
+.svcs p{font-size:14pt;color:var(--muted);line-height:1.25;margin-top:.6mm}
+
+.proof{margin-top:3mm;padding-top:4.4mm;padding-bottom:5mm;display:grid;grid-template-columns:auto 1fr;column-gap:7mm;row-gap:1.4mm;align-items:baseline}
+.proof .k{grid-column:1/-1;font-size:12pt;color:var(--oceano)}
+.proof .it{font-size:14pt;color:var(--muted)}
+.proof .it b{font-size:20pt;font-weight:700;color:var(--navy);letter-spacing:-.03em;margin-right:1.4mm}
+
+.cta{flex-direction:column;align-items:stretch;padding-top:7mm;padding-bottom:30mm;gap:0;flex:1 0 auto !important}
+.cta h2{font-size:21pt;line-height:1.25}
+.cta h2 .url{display:block;font-size:22pt}
+.cta .url{font-size:21pt;margin-top:1.6mm}
+.cta .phone{font-size:18pt;margin-top:4mm;padding-top:3.4mm;border-top:.3mm solid var(--rule-dark)}
+.cta .phone .label{font-size:12pt;display:inline;margin-right:2.4mm}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <section class="hero px">
+    <div class="cols"></div>
+    <div class="bar"><div class="logo">jesus<b>.</b>soto<b>_</b></div><div class="label">Desarrollo web · Zulia</div></div>
+    <h1>Tu negocio,<br><em>en Google.</em></h1>
+    <p class="sub">Diseño, programo y posiciono <strong>sitios web a la medida</strong> para negocios del Zulia.</p>
+    <figure class="win w1"><div class="wbar"><span>SHIWCA</span><span>sitio corporativo</span></div><img src="assets/shiwca-0.jpg" alt=""></figure>
+    <figure class="win w2"><div class="wbar"><span>Holy Mochi</span><span>catálogo</span></div><img src="assets/holy-mochi-0.jpg" alt=""></figure>
+  </section>
+
+  <section class="svcs px">
+    <div class="row"><span class="num">01</span><h3>Sitio web, landing o catálogo</h3><p>A tu medida, con cotización por WhatsApp.</p></div>
+    <div class="row"><span class="num">02</span><h3>SEO</h3><p>Para que te encuentren cuando te buscan.</p></div>
+    <div class="row"><span class="num">03</span><h3>Campañas de Google Ads</h3><p>Anuncios que llevan gente a tu WhatsApp.</p></div>
+    <div class="row"><span class="num">04</span><h3>Automatizaciones con IA</h3><p>Menos tareas repetitivas en tu negocio.</p></div>
+  </section>
+
+  <section class="proof px">
+    <span class="label k">Caso real · SHIWCA</span>
+    <span class="it"><b>96</b>PageSpeed móvil</span>
+    <span class="it"><b>9,35 %</b>de quienes vieron el anuncio hizo clic</span>
+  </section>
+
+  <section class="cta px">
+    <h2>Mira mis proyectos en <span class="url">mrsoto.vercel.app</span></h2>
+    <div class="phone"><span class="label">WhatsApp</span>0414-217-6980</div>
+    <div class="me" style="gap:3.4mm;margin-top:6mm">
+      <div class="avatar" style="width:17mm;height:17mm"><img src="assets/avatar.jpg" alt="Jesús Soto"></div>
+      <div><b style="font-size:16pt">Jesús Soto</b><span style="font-size:14pt">Desarrollador full stack · Marfil Labs</span></div>
+    </div>
+  </section>
+</div>
+</body>
+</html>
