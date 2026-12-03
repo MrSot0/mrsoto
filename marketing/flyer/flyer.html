@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Flyer Jesús Soto</title>
+<style>
+@font-face{font-family:"SG";font-weight:400;src:url("file:///home/user/mrsoto/node_modules/@fontsource/space-grotesk/files/space-grotesk-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"SG";font-weight:500;src:url("file:///home/user/mrsoto/node_modules/@fontsource/space-grotesk/files/space-grotesk-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:"SG";font-weight:700;src:url("file:///home/user/mrsoto/node_modules/@fontsource/space-grotesk/files/space-grotesk-latin-700-normal.woff2") format("woff2")}
+@font-face{font-family:"JBM";font-weight:400;src:url("file:///home/user/mrsoto/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"JBM";font-weight:500;src:url("file:///home/user/mrsoto/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2") format("woff2")}
+
+:root{
+  --navy:#003B5C; --tinta:#05141F; --oceano:#0F6B99; --sky:#5CC8F0;
+  --marfil:#F1F4EF; --frost:#E6F0F8; --line:#C9DAE7; --muted:#4B5B66;
+  --pad:64px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--marfil)}
+body{font-family:"SG",sans-serif;color:var(--tinta);-webkit-font-smoothing:antialiased}
+.mono{font-family:"JBM",monospace}
+
+.page{width:1080px;height:1350px;display:flex;flex-direction:column;background:var(--marfil);overflow:hidden;position:relative}
+
+/* ---------- cabecera ---------- */
+.top{display:flex;justify-content:space-between;align-items:center;padding:56px var(--pad) 0}
+.logo{font-family:"JBM";font-weight:500;font-size:32px;letter-spacing:-.01em;color:var(--navy)}
+.logo b{color:var(--sky);font-weight:500}
+.tag{font-family:"JBM";font-size:22px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+
+/* ---------- mensaje ---------- */
+.msg{padding:44px var(--pad) 0}
+h1{font-weight:700;font-size:84px;line-height:.98;letter-spacing:-.04em;text-wrap:balance;color:var(--tinta)}
+h1 em{font-style:normal;color:var(--oceano)}
+.lead{margin-top:24px;font-size:29px;line-height:1.3;color:var(--muted);max-width:860px;text-wrap:pretty}
+.lead.types{margin-top:10px;color:var(--oceano);font-weight:500}
+.lead strong{color:var(--tinta);font-weight:500}
+
+/* ---------- trabajo real ---------- */
+.work{position:relative;flex:1;margin:36px var(--pad) 0;min-height:0;border-radius:12px;overflow:hidden}
+.panel{position:absolute;inset:0;background:var(--navy);border-radius:12px;overflow:hidden}
+.panel .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(92,200,240,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(92,200,240,.10) 1px,transparent 1px);background-size:48px 48px}
+.win{position:absolute;background:#fff;border-radius:8px;overflow:hidden;border:1px solid rgba(5,20,31,.25)}
+.win .bar{height:36px;display:flex;align-items:center;gap:8px;padding:0 16px;background:var(--frost);border-bottom:1px solid var(--line)}
+.win .bar span{font-family:"JBM";font-size:18px;color:var(--navy)}
+.win img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.w1{left:40px;top:40px;width:600px;z-index:2}
+.w2{right:32px;top:130px;width:360px;z-index:3;box-shadow:0 0 0 6px var(--navy)}
+.w3{display:none}
+.caption{position:absolute;left:36px;bottom:30px;z-index:4;font-family:"JBM";font-size:20px;color:var(--frost);letter-spacing:.04em;text-transform:uppercase}
+
+/* ---------- prueba ---------- */
+.proof{display:flex;align-items:baseline;gap:28px;padding:26px var(--pad) 0;font-size:26px;color:var(--muted)}
+.proof .k{font-family:"JBM";font-size:20px;letter-spacing:.06em;text-transform:uppercase;color:var(--oceano)}
+.proof b{font-weight:700;color:var(--tinta);font-size:34px;letter-spacing:-.02em}
+.proof .sep{width:1px;height:28px;background:var(--line);align-self:center}
+
+/* ---------- cierre ---------- */
+.cta{margin-top:28px;background:var(--tinta);color:var(--marfil);display:flex;align-items:center;justify-content:space-between;gap:32px;padding:40px var(--pad) 44px}
+.me{display:flex;align-items:center;gap:20px}
+.avatar{flex:none;width:120px;height:120px;border-radius:50%;overflow:hidden;border:2px solid var(--sky)}
+.avatar img{width:100%;height:100%;object-fit:cover;transform:scale(1.55);transform-origin:47% 40%}
+.cta .txt{flex:1}
+.cta .verb{font-family:"JBM";font-size:22px;letter-spacing:.06em;text-transform:uppercase;color:var(--sky)}
+.cta .phone{font-weight:700;font-size:60px;letter-spacing:-.03em;line-height:1.05;margin-top:6px}
+.cta .who{font-size:24px;color:#9DB0BC;margin-top:10px}
+.qr{flex:none;width:220px;text-align:center}
+.qr img{width:220px;height:220px;display:block;border-radius:6px}
+.qr p{font-family:"JBM";font-size:19px;white-space:nowrap;margin-top:10px;color:var(--frost)}
+.mail{display:none}
+.foot{font-family:"JBM";font-size:20px;color:#9DB0BC}
+
+/* =========== formato historia 1080x1920 =========== */
+.story .page{height:1920px}
+.story .top{padding-top:130px}
+.story .msg{padding-top:64px}
+.story h1{font-size:104px}
+.story .lead{font-size:34px}
+.story .work{margin-top:56px}
+.story .w1{width:680px;top:48px;left:40px}
+.story .w2{width:420px;top:250px;right:32px}
+
+.story .proof{padding-top:34px;font-size:30px}
+.story .proof b{font-size:40px}
+.story .cta{flex-direction:column;align-items:stretch;gap:36px;padding:56px var(--pad) 180px;margin-top:40px}
+.story .verb{display:none}
+.story .qr{display:none}
+.story .btn{display:flex;justify-content:space-between;align-items:center;background:var(--sky);color:var(--tinta);border-radius:10px;padding:30px 36px;font-weight:700;font-size:44px;letter-spacing:-.02em}
+.story .btn span{font-family:"JBM";font-weight:500;font-size:30px}
+
+/* =========== formato A4 (lienzo 1080x1527, se imprime con zoom) =========== */
+.a4 .page{height:1527px}
+.a4 .top{padding-top:72px}
+.a4 .msg{padding-top:56px}
+.a4 h1{font-size:104px}
+.a4 .work{margin-top:48px}
+.a4 .w1{width:680px}
+.a4 .w2{width:400px}
+.a4 .w2{top:200px}
+.a4 .mail{display:inline}
+.a4 .cta{padding-bottom:56px}
+.a4 .qr{width:250px}
+.a4 .qr img{width:250px;height:250px}
+
+.btn{display:none}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <div class="logo">jesus<b>.</b>soto<b>_</b></div>
+    <div class="tag">Desarrollo web · Zulia</div>
+  </header>
+
+  <section class="msg">
+    <h1>Tu web a la medida, rápida y <em>lista para Google.</em></h1>
+    <p class="lead">Diseño, programo y publico tu sitio. Luego lo posiciono con <strong>SEO y Google Ads</strong>.</p>
+    <p class="lead types">Landings · Sitios corporativos · Catálogos</p>
+  </section>
+
+  <section class="work">
+    <div class="panel"><div class="grid"></div></div>
+    <figure class="win w1"><div class="bar"><span>SHIWCA · sitio corporativo</span></div><img src="assets/shiwca-0.jpg" alt=""></figure>
+    <figure class="win w2"><div class="bar"><span>Implanmed</span></div><img src="assets/implanmed-0.jpg" alt=""></figure>
+    <figure class="win w3"><div class="bar"><span>Ciencias Veterinarias LUZ</span></div><img src="assets/fcvet-0.jpg" alt=""></figure>
+  </section>
+
+  <section class="proof">
+    <span class="k">Caso SHIWCA</span>
+    <span><b>96</b> PageSpeed móvil</span>
+    <span class="sep"></span>
+    <span><b>9,35 %</b> CTR en Google Ads</span>
+  </section>
+
+  <section class="cta">
+    <div class="me">
+      <div class="avatar"><img src="assets/avatar.jpg" alt="Jesús Soto"></div>
+      <div class="txt">
+        <div class="verb">Escríbeme por WhatsApp</div>
+        <div class="phone">0414-217-6980</div>
+        <div class="who">Jesús Soto · Marfil Labs · marfil-labs.com<span class="mail"><br>mrsoto.dev@gmail.com</span></div>
+      </div>
+    </div>
+    <a class="btn">Escríbeme por WhatsApp <span>→</span></a>
+    <div class="qr"><img src="assets/qr-whatsapp.svg" alt="QR a WhatsApp"><p>Escanea y escríbeme</p></div>
+  </section>
+</div>
+<script>
+  const f = new URLSearchParams(location.search).get('f');
+  if (f) document.documentElement.classList.add(f);
+</script>
+</body>
+</html>
