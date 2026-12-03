@@ -121,74 +121,165 @@ const data = {
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
+const si = require('simple-icons');
+const ic = (paths, extra = '') => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ${extra}>${paths}</svg>`;
+const I = {
+  mail: ic('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'),
+  phone: `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="${si.siWhatsapp.path}"/></svg>`,
+  github: `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="${si.siGithub.path}"/></svg>`,
+  web: ic('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/>'),
+  pin: ic('<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>'),
+  user: ic('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'),
+  brief: ic('<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>'),
+  code: ic('<path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>'),
+  cap: ic('<path d="M22 10 12 5 2 10l10 5 10-5zM6 12v5c3 2 9 2 12 0v-5"/>'),
+  layers: ic('<path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/>'),
+  lang: ic('<path d="M4 5h9M8.5 3v2M6 5c1 4 4 7 7 8M11 5c-1 4-4 7-7 8"/><path d="m13 21 4-9 4 9M14.5 18h5"/>'),
+  spark: ic('<path d="M12 3l2 5.5L19.5 10.5 14 12.5 12 18l-2-5.5L4.5 10.5 10 8.5z"/>'),
+  chart: ic('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'),
+  link: ic('<path d="M7 17 17 7M9 7h8v8"/>'),
+};
+const logo = (icon) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="${icon.path}"/></svg>`;
+const skillGroups = (lang) => [
+  { label: { es: 'Lenguajes', en: 'Languages' }, items: [['TypeScript', si.siTypescript], ['JavaScript', si.siJavascript], ['Python', si.siPython], ['Kotlin', si.siKotlin], ['HTML', si.siHtml5], ['CSS', si.siCss]] },
+  { label: { es: 'Frontend y móvil', en: 'Frontend & mobile' }, items: [['Astro', si.siAstro], ['Tailwind CSS', si.siTailwindcss], ['Node.js', si.siNodedotjs], ['Jetpack Compose', si.siJetpackcompose || si.siAndroid]] },
+  { label: { es: 'Bases de datos', en: 'Databases' }, items: [['MySQL', si.siMysql], ['PostgreSQL', si.siPostgresql], ['Supabase', si.siSupabase]] },
+  { label: { es: 'SEO y marketing', en: 'SEO & marketing' }, items: [[lang === 'es' ? 'SEO técnico' : 'Technical SEO', null, I.chart], ['Google Ads', si.siGoogleads], ['Semrush', si.siSemrush], ['Search Console', si.siGooglesearchconsole], ['Analytics', si.siGoogleanalytics]] },
+  { label: { es: 'Herramientas', en: 'Tools' }, items: [['Figma', si.siFigma], ['Git', si.siGit], ['GitHub', si.siGithub], ['Cloudflare', si.siCloudflare]] },
+  { label: { es: 'IA', en: 'AI' }, items: [[lang === 'es' ? 'Integración de LLM' : 'LLM integration', null, I.spark], [lang === 'es' ? 'Automatizaciones' : 'Automations', null, I.spark]] },
+].map((g) => ({ label: g.label[lang], items: g.items }));
+
+const languages = {
+  es: [['Español', 'Nativo', 5], ['Inglés', 'C1 · Avanzado', 4]],
+  en: [['Spanish', 'Native', 5], ['English', 'C1 · Advanced', 4]],
+};
+const H = {
+  es: { langs: 'Idiomas', progress: (c, t) => `Trimestre ${c} de ${t}` },
+  en: { langs: 'Languages', progress: (c, t) => `Term ${c} of ${t}` },
+};
+
 function html(d) {
+  const h2 = (icon, text) => `<h2><span class="hi">${icon}</span>${esc(text)}</h2>`;
   return `<!doctype html><html lang="${d.lang}"><head><meta charset="utf-8"><meta name="author" content="Jesus Soto"><title>${esc(d.title)}</title>
 <style>
 ${[400, 500, 700].map((w) => `@font-face { font-family: 'SG'; src: url('${font(`@fontsource/space-grotesk/files/space-grotesk-latin-${w}-normal.woff2`)}') format('woff2'); font-weight: ${w}; }`).join('\n')}
 ${[400, 500].map((w) => `@font-face { font-family: 'JBM'; src: url('${font(`@fontsource/jetbrains-mono/files/jetbrains-mono-latin-${w}-normal.woff2`)}') format('woff2'); font-weight: ${w}; }`).join('\n')}
 @page { size: A4; margin: 0; }
-:root { --ink: #05141f; --muted: #43525c; --navy: #003b5c; --accent: #0f6b99; --line: #c9dae7; --tint: #e6f0f8; }
+:root { --ink: #05141f; --muted: #43525c; --navy: #003b5c; --accent: #0f6b99; --sky: #5cc8f0; --line: #c9dae7; --side: #eaf2f8; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-body { font-family: 'SG', system-ui, sans-serif; color: var(--ink); font-size: 9pt; line-height: 1.44; width: 210mm; height: 297mm; overflow: hidden; }
+body { font-family: 'SG', system-ui, sans-serif; color: var(--ink); font-size: 8.8pt; line-height: 1.42; width: 210mm; height: 297mm; overflow: hidden; display: flex; flex-direction: column; }
 a { color: inherit; text-decoration: none; }
-header { background: var(--navy); color: #f1f4ef; padding: 9mm 14mm 7.5mm; display: flex; gap: 7mm; align-items: center; }
-header img { width: 23mm; height: 23mm; border-radius: 50%; object-fit: cover; object-position: 50% 15%; flex: none; }
-h1 { font-size: 24pt; line-height: 1; letter-spacing: -0.01em; font-weight: 700; }
-.role { margin-top: 2mm; font-size: 11pt; color: #5cc8f0; font-weight: 600; }
-.contact { margin-top: 2.6mm; font-size: 8.6pt; color: #d6e2e8; }
-.contact .sep { color: #5cc8f0; padding: 0 1.6mm; }
-main { padding: 6mm 14mm 12mm; }
-section + section { margin-top: 4.6mm; }
-h2 { font-size: 8.4pt; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); font-weight: 700; padding-bottom: 1.2mm; border-bottom: 1px solid var(--line); margin-bottom: 2.4mm; }
+svg { display: block; }
+
+header { flex: none; position: relative; background: var(--navy); color: #f1f4ef; padding: 8.5mm 12mm 7.5mm; display: flex; gap: 6.5mm; align-items: center; overflow: hidden; }
+header::after { content: ''; position: absolute; right: -18mm; top: -22mm; width: 70mm; height: 70mm; border-radius: 50%; border: 1px solid rgb(92 200 240 / .25); box-shadow: 0 0 0 9mm rgb(92 200 240 / .05), 0 0 0 18mm rgb(92 200 240 / .04); }
+.photo { width: 25mm; height: 25mm; border-radius: 50%; padding: 1mm; background: linear-gradient(140deg, #5cc8f0, #0f6b99); flex: none; }
+.photo img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: 50% 15%; display: block; }
+h1 { font-size: 25pt; line-height: 1; letter-spacing: -0.01em; font-weight: 700; }
+.role { margin-top: 1.8mm; font-size: 10.6pt; color: var(--sky); font-weight: 600; }
+.contact { margin-top: 3mm; display: flex; flex-wrap: wrap; gap: 1.4mm 3.6mm; font-size: 8pt; color: #dbe6ec; }
+.contact span, .contact a { display: inline-flex; align-items: center; gap: 1.5mm; }
+.contact svg { width: 3.4mm; height: 3.4mm; color: var(--sky); flex: none; }
+
+.cols { flex: 1; display: grid; grid-template-columns: 1fr 64mm; min-height: 0; }
+aside { background: var(--side); padding: 6.5mm 9mm 8mm 6mm; border-left: 1px solid var(--line); }
+main { padding: 6.5mm 7mm 8mm 12mm; }
+section + section { margin-top: 5mm; }
+h2 { display: flex; align-items: center; gap: 2mm; font-size: 9pt; text-transform: uppercase; letter-spacing: .07em; color: var(--navy); font-weight: 700; margin-bottom: 2.6mm; }
+h2::after { content: ''; flex: 1; height: 1px; background: var(--line); margin-left: 1mm; }
+.hi { width: 5.6mm; height: 5.6mm; border-radius: 1.4mm; background: var(--navy); color: var(--sky); display: grid; place-items: center; flex: none; }
+.hi svg { width: 3.4mm; height: 3.4mm; }
+
 .profile { color: var(--muted); }
-.job + .job { margin-top: 2.4mm; }
-.row { display: flex; justify-content: space-between; gap: 4mm; align-items: baseline; }
-.row .period { margin-left: auto; }
-.job h3, .proj b, .edu b { font-weight: 700; font-size: 10pt; color: var(--navy); }
-.org { color: var(--muted); font-weight: 500; }
-.period { font-family: 'JBM', monospace; font-size: 8pt; font-weight: 400; color: var(--accent); white-space: nowrap; }
-ul { margin-top: 1.2mm; padding-left: 4mm; }
-li { margin-top: .4mm; }
+
+.timeline { position: relative; padding-left: 5mm; }
+.timeline::before { content: ''; position: absolute; left: 1.15mm; top: 1.6mm; bottom: 1mm; width: 1.5px; background: linear-gradient(var(--accent), var(--line)); }
+.job { position: relative; }
+.job + .job { margin-top: 3mm; }
+.job::before { content: ''; position: absolute; left: -5mm; top: 1.15mm; width: 2.4mm; height: 2.4mm; border-radius: 50%; background: #fff; border: 2px solid var(--accent); }
+.job:first-child::before { background: var(--accent); box-shadow: 0 0 0 1mm rgb(15 107 153 / .15); }
+.job h3 { display: flex; justify-content: space-between; gap: 3mm; align-items: baseline; font-size: 9.8pt; color: var(--navy); font-weight: 700; }
+.org { display: block; color: var(--accent); font-weight: 500; font-size: 8.6pt; }
+.period { font-family: 'JBM', monospace; font-size: 7.8pt; font-weight: 500; color: var(--navy); background: #e3eef7; border-radius: 1mm; padding: .3mm 1.6mm; white-space: nowrap; }
+ul { margin-top: 1mm; padding-left: 3.6mm; }
+li { margin-top: .5mm; }
 li::marker { color: var(--accent); }
-.projects { list-style: none; padding: 0; margin: 0; }
-.projects li + li { margin-top: 1.8mm; }
-.proj { color: var(--muted); }
-.proj b { font-size: 9.4pt; }
-.meta { font-family: 'JBM', monospace; font-size: 7.8pt; color: var(--accent); white-space: nowrap; }
-.meta a { text-decoration: underline; text-underline-offset: 1.5px; }
-.skills { display: grid; grid-template-columns: 34mm 1fr; gap: .9mm 4mm; }
-.skills dt { font-weight: 700; color: var(--navy); }
-.skills dd { color: var(--muted); }
+b.k { color: var(--navy); }
+
+.projects { list-style: none; padding: 0; display: grid; gap: 2mm; }
+.proj { color: var(--muted); padding-left: 2.6mm; border-left: 2px solid var(--line); }
+.proj b { color: var(--navy); font-size: 9.2pt; }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0 2.4mm; font-family: 'JBM', monospace; font-size: 7.6pt; color: var(--accent); margin-top: .3mm; }
+.meta a { display: inline-flex; align-items: center; gap: .6mm; text-decoration: underline; text-underline-offset: 1.5px; }
+.meta a svg { width: 2.6mm; height: 2.6mm; }
+
+.group + .group { margin-top: 2.6mm; }
+.group h3 { font-size: 7.6pt; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 700; margin-bottom: 1.2mm; }
+.chips { display: flex; flex-wrap: wrap; gap: 1.2mm; list-style: none; padding: 0; margin: 0; }
+.chips li { margin: 0; display: inline-flex; align-items: center; gap: 1.2mm; background: #fff; border: 1px solid var(--line); border-radius: 1.2mm; padding: .7mm 1.8mm; font-size: 8pt; color: var(--ink); }
+.chips svg { width: 3mm; height: 3mm; color: var(--navy); flex: none; }
+
+.langs { list-style: none; padding: 0; display: grid; gap: 1.8mm; }
+.langs li { margin: 0; }
+.langs .top { display: flex; justify-content: space-between; }
+.langs b { color: var(--navy); }
+.langs small { font-size: 7.8pt; color: var(--muted); }
+.dots { display: flex; gap: 1mm; margin-top: .8mm; }
+.dots i { flex: 1; height: 1.4mm; border-radius: 1mm; background: var(--line); }
+.dots i.on { background: var(--accent); }
+
+.edu b { color: var(--navy); font-size: 9.4pt; display: block; line-height: 1.25; }
+.edu p { color: var(--muted); margin-top: .6mm; }
+.bar { margin-top: 2mm; height: 1.6mm; border-radius: 1mm; background: var(--line); overflow: hidden; }
+.bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--sky)); }
+.edu small { display: block; margin-top: 1mm; font-family: 'JBM', monospace; font-size: 7.6pt; color: var(--accent); }
 </style></head><body>
 <header>
-  <img src="${avatar}" alt="">
+  <div class="photo"><img src="${avatar}" alt=""></div>
   <div>
     <h1>Jesus Soto</h1>
-    <p class="role">${esc(d.role)} · ${esc(d.location)}</p>
-    <p class="contact"><a href="mailto:${contact.email}">${contact.email}</a><span class="sep">·</span><a href="https://wa.me/584142176980">${contact.phone}</a><span class="sep">·</span><a href="https://${contact.github}">${contact.github}</a><span class="sep">·</span><a href="https://${contact.studio}">${contact.studio}</a></p>
+    <p class="role">${esc(d.role)}</p>
+    <p class="contact">
+      <span>${I.pin}${esc(d.location)}</span>
+      <a href="mailto:${contact.email}">${I.mail}${contact.email}</a>
+      <a href="https://wa.me/584142176980">${I.phone}${contact.phone}</a>
+      <a href="https://${contact.github}">${I.github}${contact.github}</a>
+      <a href="https://${contact.studio}">${I.web}${contact.studio}</a>
+    </p>
   </div>
 </header>
+<div class="cols">
 <main>
-  <section><h2>${d.h.profile}</h2><p class="profile">${esc(d.profile)}</p></section>
-  <section><h2>${d.h.exp}</h2>
-    ${d.jobs.map((j) => `<div class="job">
-      <h3 class="row"><span>${esc(j.role)} <span class="org">· ${esc(j.org)}${j.type ? ` · ${esc(j.type)}` : ''}</span></span><span class="period">${esc(j.period)}</span></h3>
+  <section>${h2(I.user, d.h.profile)}<p class="profile">${esc(d.profile)}</p></section>
+  <section>${h2(I.brief, d.h.exp)}
+    <div class="timeline">${d.jobs.map((j) => `<div class="job">
+      <h3><span>${esc(j.role)}<span class="org">${esc(j.org)}${j.type ? ` · ${esc(j.type)}` : ''}</span></span><span class="period">${esc(j.period)}</span></h3>
       <ul>${j.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>
-    </div>`).join('')}
+    </div>`).join('')}</div>
   </section>
-  <section><h2>${d.h.projects}</h2>
+  <section>${h2(I.code, d.h.projects)}
     <ul class="projects">${d.projects.map((p) => `<li class="proj">
-      <b>${esc(p.name)}</b> — ${esc(p.text)} <span class="meta">${esc(p.stack)}${p.url ? ` · <a href="https://${p.url}">${esc(p.url.replace(/\/$/, ''))}</a>` : ''}</span>
+      <b>${esc(p.name)}</b> — ${esc(p.text)}
+      <span class="meta"><span>${esc(p.stack)}</span>${p.url ? `<a href="https://${p.url}">${esc(p.url.replace(/\/$/, ''))}${I.link}</a>` : ''}</span>
     </li>`).join('')}</ul>
   </section>
-  <section><h2>${d.h.edu}</h2>
-    <div class="row edu"><span><b>${esc(d.edu.degree)}</b> <span class="org">· ${esc(d.edu.school)}</span></span><span class="period">${esc(d.edu.status)}</span></div>
-  </section>
-  <section><h2>${d.h.skills}</h2>
-    <dl class="skills">${d.skills.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
-  </section>
 </main>
+<aside>
+  <section>${h2(I.layers, d.h.skills)}
+    ${skillGroups(d.lang).map((g) => `<div class="group"><h3>${esc(g.label)}</h3><ul class="chips">${g.items.map(([n, icon, svg]) => `<li>${icon ? logo(icon) : svg}${esc(n)}</li>`).join('')}</ul></div>`).join('')}
+  </section>
+  <section>${h2(I.lang, H[d.lang].langs)}
+    <ul class="langs">${languages[d.lang].map(([n, lvl, v]) => `<li><div class="top"><b>${n}</b><small>${lvl}</small></div><div class="dots" aria-hidden="true">${[1, 2, 3, 4, 5].map((k) => `<i class="${k <= v ? 'on' : ''}"></i>`).join('')}</div></li>`).join('')}</ul>
+  </section>
+  <section class="edu">${h2(I.cap, d.h.edu)}
+    <b>${esc(d.edu.degree)}</b>
+    <p>${esc(d.edu.school)}</p>
+    <div class="bar" aria-hidden="true"><i style="width:${(11 / 12) * 100}%"></i></div>
+    <small>${esc(H[d.lang].progress(11, 12))} · ${d.lang === 'es' ? 'en curso' : 'in progress'}</small>
+  </section>
+</aside>
+</div>
 </body></html>`;
 }
 
@@ -204,8 +295,8 @@ li::marker { color: var(--accent); }
     await page.evaluate(() => document.fonts.ready);
     // Comprueba que el contenido cabe en una página
     const overflow = await page.evaluate(() => {
-      const m = document.querySelector('main');
-      return m.getBoundingClientRect().bottom - document.body.getBoundingClientRect().bottom;
+      const els = [...document.querySelectorAll('main > section:last-child, aside > section:last-child')];
+      return Math.max(...els.map((e) => e.getBoundingClientRect().bottom)) - (document.body.getBoundingClientRect().bottom - 30);
     });
     if (overflow > -8) console.warn(`[${lang}] el contenido roza o pasa el final de la página (${overflow.toFixed(1)}px)`);
     await page.pdf({ path: path.join(out, `jesus-soto-cv-${lang}.pdf`), format: 'A4', printBackground: true, preferCSSPageSize: true });
