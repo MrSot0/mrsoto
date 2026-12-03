@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Flyer A5 · Jesús Soto</title>
+<link rel="stylesheet" href="common.css">
+<style>
+:root{--m:10mm}
+.sheet{width:148mm;height:210mm}
+.sheet>section{flex:none}
+
+.hero{height:76mm;padding-top:7mm}
+.hero .bar{padding-bottom:2.2mm}
+.logo{font-size:11.5pt}
+.hero .bar .label{font-size:7.5pt}
+.hero h1{font-size:40pt;margin-top:5mm}
+.hero .sub{font-size:10pt;width:50mm;margin-top:4.5mm}
+.win .wbar{height:4mm;padding:0 1.8mm;font-size:6.5pt}
+.w1{width:58mm;left:82mm;top:38mm;transform:rotate(-3deg);z-index:2}
+.w2{width:38mm;left:63mm;top:55mm;transform:rotate(2.5deg);z-index:3;box-shadow:0 0 0 .8mm var(--tinta)}
+
+.main{padding-top:10mm}
+.head{padding-top:1.8mm}
+.head .label{font-size:7.5pt}
+.head .t{font-size:10pt}
+.list{margin-top:1.5mm}
+.row{display:grid;grid-template-columns:52mm 1fr;align-items:baseline;gap:3mm;padding:1.7mm 0;border-top:.25mm solid var(--line)}
+.row:first-child{border-top:0}
+.row h3{font-size:9.5pt;font-weight:700;letter-spacing:-.01em;display:flex;gap:1.8mm;align-items:baseline;line-height:1.15}
+.row h3 .num{font-size:7.5pt}
+.row p{font-size:8.5pt;color:var(--muted);line-height:1.25}
+
+.process{margin-top:3mm}
+.steps{margin-top:2mm}
+.steps::before{display:none}
+.step{display:flex;gap:1.4mm;align-items:baseline;padding-right:2mm}
+.step .dot{display:inline;border:0;background:none !important;color:var(--oceano) !important;font-size:7.5pt;width:auto;height:auto}
+.step b{font-size:8.5pt}
+
+.proof{margin-top:4.5mm;padding-top:3.2mm;padding-bottom:3.4mm}
+.proof .head{border-top:0;padding-top:0}
+.proof .head .t{font-size:8.5pt;font-weight:500;color:var(--muted)}
+.proof .grid{grid-template-columns:1.5fr 1fr;column-gap:5mm;margin-top:2.2mm}
+.proof .k{font-size:7pt;color:var(--navy);margin-bottom:1.2mm}
+.score{padding:0 1.4mm}
+.score .n{font-size:15pt}
+.score .l{font-size:7pt;margin-top:.8mm;letter-spacing:-.01em}
+.ctr .n{font-size:15pt}
+.ctr p{font-size:7.5pt;margin-top:.8mm}
+
+.cta{padding-top:5.5mm;padding-bottom:6.5mm;gap:5mm;align-items:center}
+.qr{width:27mm;height:27mm}
+.cta .txt{flex:1}
+.cta h2{font-size:13.5pt}
+.cta .url{font-size:10.5pt;margin-top:1mm}
+.cta .phone{font-size:11.5pt;margin-top:2.6mm;padding-top:2.2mm;border-top:.25mm solid var(--rule-dark)}
+.cta .phone .label{font-size:7pt;display:block;margin-bottom:.5mm}
+.cta .soft{font-size:8pt;margin-top:1.4mm}
+.me{gap:2mm;margin-top:2.6mm}
+.avatar{width:9mm;height:9mm;border-width:.3mm}
+.me b{font-size:8.5pt}
+.me span{font-size:7.5pt}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <section class="hero px">
+    <div class="cols"></div>
+    <div class="bar"><div class="logo">jesus<b>.</b>soto<b>_</b></div><div class="label">Desarrollo web · Zulia</div></div>
+    <h1>Tu negocio,<br><em>en Google.</em></h1>
+    <p class="sub">Diseño, programo y posiciono <strong>sitios web a la medida</strong> para negocios del Zulia.</p>
+    <figure class="win w1"><div class="wbar"><span>SHIWCA</span><span>sitio corporativo</span></div><img src="assets/shiwca-0.jpg" alt=""></figure>
+    <figure class="win w2"><div class="wbar"><span>Holy Mochi</span><span>catálogo</span></div><img src="assets/holy-mochi-0.jpg" alt=""></figure>
+  </section>
+
+  <section class="main px">
+    <div class="head"><span class="label">Servicios</span><span class="t">Lo que hago por tu negocio</span></div>
+    <div class="list">
+      <div class="row"><h3><span class="num">01</span>Sitio web, landing o catálogo</h3><p>A tu medida, con cotización por WhatsApp.</p></div>
+      <div class="row"><h3><span class="num">02</span>SEO</h3><p>Para que te encuentren cuando te buscan.</p></div>
+      <div class="row"><h3><span class="num">03</span>Campañas de Google Ads</h3><p>Anuncios que llevan gente a tu WhatsApp.</p></div>
+      <div class="row"><h3><span class="num">04</span>Automatizaciones con IA</h3><p>Menos tareas repetitivas en tu negocio.</p></div>
+    </div>
+
+    <div class="process">
+      <div class="head"><span class="label">Proceso</span><span class="t">Cuatro pasos, sin enredos</span></div>
+      <div class="steps">
+        <div class="step"><div class="dot">01</div><b>Hablamos</b></div>
+        <div class="step"><div class="dot">02</div><b>Diseño en Figma</b></div>
+        <div class="step"><div class="dot">03</div><b>Desarrollo y publicación</b></div>
+        <div class="step"><div class="dot">04</div><b>SEO y anuncios</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="proof px">
+    <div class="head"><span class="label">Caso real</span><span class="t">SHIWCA, ingeniería hidráulica</span></div>
+    <div class="grid">
+      <div>
+        <div class="label k">PageSpeed en móvil</div>
+        <div class="scores">
+          <div class="score"><div class="n">96</div><div class="l">Rendimiento</div></div>
+          <div class="score"><div class="n">100</div><div class="l">Accesibilidad</div></div>
+          <div class="score"><div class="n">100</div><div class="l">Buenas prácticas</div></div>
+          <div class="score"><div class="n">100</div><div class="l">SEO</div></div>
+        </div>
+      </div>
+      <div class="ctr">
+        <div class="label k">Google Ads</div>
+        <div class="n">9,35 %</div>
+        <p>de quienes vieron el anuncio <strong>hicieron clic</strong> (CTR).</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta px">
+    <div class="qr"><img src="assets/qr-portafolio.svg" alt="QR a mrsoto.vercel.app"></div>
+    <div class="txt">
+      <h2>Escanea y mira mis proyectos</h2>
+      <div class="url">mrsoto.vercel.app</div>
+      <div class="phone"><span class="label">Escríbeme por WhatsApp</span>0414-217-6980</div>
+      <p class="soft">Reviso tu sitio actual o tu idea, sin compromiso.</p>
+    </div>
+  </section>
+</div>
+</body>
+</html>
