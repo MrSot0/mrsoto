@@ -3,3 +3,6 @@ dist/
 .astro/
 .env
 .DS_Store
+
+# HTML intermedio del CV (se regenera con cv/build.cjs)
+cv/*.html
