@@ -12,8 +12,10 @@ const jsonLd = {
   '@type': 'Person',
   name: profile.name,
   jobTitle: profile.role,
-  worksFor: { '@type': 'Organization', name: profile.studio.name, url: profile.studio.href },
-  sameAs: socials.filter((s) => s.kind !== 'email').map((s) => s.href),
+  url: Astro.site?.href,
+  image: Astro.site ? new URL('/og/og-es.jpg', Astro.site).href : undefined,
+  worksFor: { '@type': 'Organization', '@id': 'https://marfil-labs.com/#organization', name: profile.studio.name, url: profile.studio.href },
+  sameAs: [...socials.filter((s) => s.kind !== 'email' && !s.href.includes('tu-usuario') && !s.href.includes('wa.me')).map((s) => s.href), 'https://marfil-labs.com/nosotros/'],
   alumniOf: { '@type': 'CollegeOrUniversity', name: cv.education.school },
   knowsAbout: ['Full stack development', 'SEO', 'Google Ads', 'AI', 'Astro', 'TypeScript', 'Kotlin'],
 };

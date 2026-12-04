@@ -77,7 +77,7 @@ const rows = await Promise.all(steps.map(async (s) => ({ ...s, src: await img(me
             <div class="traj-body max-w-[44ch] text-center">
               <p class:list={['inline-block rounded-full px-3 py-1 font-mono text-xs font-semibold', s.future ? 'border border-dashed border-accent/60 text-accent' : 'bg-navy text-ivory dark:bg-sky dark:text-tinta']}>{s.period}</p>
               <h3 class="display mt-5 text-[clamp(1.75rem,3.2vw,2.5rem)] text-navy dark:text-ink">{s.role}</h3>
-              <p class="mt-2 font-medium text-accent">{s.org} · {s.type}</p>
+              <p class="mt-2 font-medium text-accent">{s.org === cv.profile.studio.name ? <a href={cv.profile.studio.href} class="underline decoration-accent/40 underline-offset-4 hover:decoration-accent">{s.org}</a> : s.org} · {s.type}</p>
               <p class="mt-5 text-muted">{s.bullets.join(' ')}</p>
               {s.tags.length > 0 && (
                 <ul data-stagger="pop" class="mt-6 flex flex-wrap justify-center gap-2" aria-label={t.related}>
