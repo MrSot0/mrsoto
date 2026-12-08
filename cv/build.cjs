@@ -32,16 +32,16 @@ const data = {
       {
         role: 'Fundador · Desarrollador full stack y SEO', org: 'Marfil Labs', type: '', period: '2025–actualidad',
         bullets: [
-          'Sitios para empresas e instituciones del Zulia: SHIWCA, Implanmed y la Facultad de Ciencias Veterinarias de LUZ (FCV-LUZ).',
+          'Clientes: SHIWCA (web corporativa y Google Ads), Implanmed (landing, hoy en ampliación), Dra. Rocío Añez (E-Card; landing en desarrollo) y el Colegio Aplicación (periódico digital).',
           'SHIWCA: sitio corporativo en Astro desplegado en Cloudflare Workers, con PageSpeed móvil de 96 en rendimiento y 100 en accesibilidad, buenas prácticas y SEO; Search Console: 5,39 mil impresiones en los últimos 28 días.',
           'Campaña de Google Ads para SHIWCA (23\u00a0nov\u00a0–\u00a01\u00a0dic\u00a02026): 412 clics y CTR de 9,35 % con 11,15 US$ de inversión (CPC medio de 0,03 US$).',
           'Auditorías SEO técnicas y on-page con Semrush y Google Search Console.',
         ],
       },
       {
-        role: 'Desarrollador full stack freelance', org: 'Proyectos independientes', type: '', period: '2025–actualidad',
+        role: 'Desarrollador full stack', org: 'Proyectos propios y universitarios', type: '', period: '2025–actualidad',
         bullets: [
-          'Landings, catálogos, tiendas en línea, portales de contenido y sitios institucionales a medida para clientes particulares y pequeños negocios, del diseño en Figma al despliegue en Cloudflare.',
+          'Proyectos propios y universitarios: BLUD (tesis), propuesta de sitio para la FCV-LUZ (en desarrollo), Holy Mochi (proyecto universitario) y DropGames, del diseño en Figma al despliegue en Cloudflare.',
         ],
       },
       {
@@ -53,11 +53,11 @@ const data = {
       },
     ],
     projects: [
-      { name: 'SHIWCA', text: 'Sitio corporativo de Sistemas Hidráulicos Wilko, C.A., empresa de ingeniería hidráulica del Zulia.', stack: 'Astro · Tailwind · Cloudflare', url: 'shiwca.online' },
+      { name: 'SHIWCA', text: 'Cliente. Sitio corporativo de Sistemas Hidráulicos Wilko, C.A., empresa de ingeniería hidráulica del Zulia.', stack: 'Astro · Tailwind · Cloudflare', url: 'shiwca.online' },
       { name: 'BLUD', text: 'Proyecto de tesis. Red de donación de sangre en tiempo real: solicitudes urgentes, test de elegibilidad y mapa de centros.', stack: 'Astro · Supabase', url: 'blud-alpha.vercel.app' },
-      { name: 'FCV-LUZ', text: 'Sitio multipágina de la Facultad de Ciencias Veterinarias de la Universidad del Zulia, con mapas interactivos.', stack: 'Astro · TypeScript · Leaflet', url: 'fcvet.vercel.app' },
-      { name: 'Implanmed', text: 'Catálogo de implantes médicos y quirúrgicos con formulario de cotización.', stack: 'Astro', url: 'mrsot0.github.io/implanmed/' },
-      { name: 'Holy Mochi', text: 'Landing para un emprendimiento universitario de mochis, con ruleta interactiva y sistema de diseño documentado.', stack: 'Astro · Tailwind · TypeScript', url: 'holy-mochi.vercel.app' },
+      { name: 'FCV-LUZ', text: 'Proyecto propio, en desarrollo. Propuesta de sitio multipágina para la Facultad de Ciencias Veterinarias de LUZ, con mapas interactivos.', stack: 'Astro · TypeScript · Leaflet', url: 'fcvet.vercel.app' },
+      { name: 'Implanmed', text: 'Cliente. Landing con catálogo de implantes médicos y cotización; hoy en ampliación.', stack: 'Astro', url: 'mrsot0.github.io/implanmed/' },
+      { name: 'Holy Mochi', text: 'Proyecto universitario. Landing de una marca de mochis, con ruleta interactiva y sistema de diseño documentado.', stack: 'Astro · Tailwind · TypeScript', url: 'holy-mochi.vercel.app' },
     ],
     edu: { degree: 'Ingeniería Informática', school: 'URBE — Universidad Rafael Belloso Chacín', status: 'En curso · trimestre 11 de 12' },
     skills: [
@@ -81,16 +81,16 @@ const data = {
       {
         role: 'Founder · Full stack & SEO developer', org: 'Marfil Labs', type: '', period: '2025–present',
         bullets: [
-          'Websites for companies and institutions in Zulia: SHIWCA, Implanmed and the Faculty of Veterinary Sciences at LUZ (FCV-LUZ).',
+          'Clients: SHIWCA (corporate website and Google Ads), Implanmed (landing page, now being expanded), Dr. Rocío Añez (digital card; landing page in progress) and Colegio Aplicación (school newspaper).',
           'SHIWCA: corporate website in Astro deployed on Cloudflare Workers, with a mobile PageSpeed score of 96 for performance and 100 for accessibility, best practices and SEO; Search Console: 5.39K impressions in the last 28 days.',
           'Google Ads campaign for SHIWCA (Nov\u00a023\u00a0–\u00a0Dec\u00a01,\u00a02026): 412 clicks and 9.35% CTR with US$11.15 spent (US$0.03 average CPC).',
           'Technical and on-page SEO audits with Semrush and Google Search Console.',
         ],
       },
       {
-        role: 'Freelance full stack developer', org: 'Independent projects', type: '', period: '2025–present',
+        role: 'Full stack developer', org: 'Personal and university projects', type: '', period: '2025–present',
         bullets: [
-          'Custom landing pages, catalogs, online stores, content portals and institutional sites for individual clients and small businesses, from Figma design to deployment on Cloudflare.',
+          'Personal and university projects: BLUD (thesis), a website proposal for FCV-LUZ (in progress), Holy Mochi (university project) and DropGames, from Figma design to deployment on Cloudflare.',
         ],
       },
       {
@@ -102,11 +102,11 @@ const data = {
       },
     ],
     projects: [
-      { name: 'SHIWCA', text: 'Corporate website for Sistemas Hidráulicos Wilko, C.A., a hydraulic engineering company in Zulia.', stack: 'Astro · Tailwind · Cloudflare', url: 'shiwca.online' },
+      { name: 'SHIWCA', text: 'Client. Corporate website for Sistemas Hidráulicos Wilko, C.A., a hydraulic engineering company in Zulia.', stack: 'Astro · Tailwind · Cloudflare', url: 'shiwca.online' },
       { name: 'BLUD', text: 'Thesis project. Real-time blood donation network: urgent requests, eligibility quiz and donation center map.', stack: 'Astro · Supabase', url: 'blud-alpha.vercel.app' },
-      { name: 'FCV-LUZ', text: 'Multi-page website for the Faculty of Veterinary Sciences, University of Zulia, with interactive maps.', stack: 'Astro · TypeScript · Leaflet', url: 'fcvet.vercel.app' },
-      { name: 'Implanmed', text: 'Catalog of medical and surgical implants with a quote request form.', stack: 'Astro', url: 'mrsot0.github.io/implanmed/' },
-      { name: 'Holy Mochi', text: 'Landing page for a university student startup selling mochis, with an interactive wheel and a documented design system.', stack: 'Astro · Tailwind · TypeScript', url: 'holy-mochi.vercel.app' },
+      { name: 'FCV-LUZ', text: 'Personal project, in progress. Multi-page website proposal for the Faculty of Veterinary Sciences at LUZ, with interactive maps.', stack: 'Astro · TypeScript · Leaflet', url: 'fcvet.vercel.app' },
+      { name: 'Implanmed', text: 'Client. Landing page with a medical implant catalog and quote requests; now being expanded.', stack: 'Astro', url: 'mrsot0.github.io/implanmed/' },
+      { name: 'Holy Mochi', text: 'University project. Landing page for a mochi brand, with an interactive wheel and a documented design system.', stack: 'Astro · Tailwind · TypeScript', url: 'holy-mochi.vercel.app' },
     ],
     edu: { degree: 'Computer Engineering', school: 'URBE — Rafael Belloso Chacín University', status: 'In progress · term 11 of 12' },
     skills: [
